@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haluvatech Design System</title><meta name="description" content="Katalog komponen, tema dan instalasi Haluvatech Design System.">
+<style>
+:root{font:15px/1.55 Inter,system-ui,sans-serif;color:#17251e;background:#fcfcf9;--line:#d6dfd8;--green:#164f38;--muted:#45574c;--wash:#eef4ee}*{box-sizing:border-box}body{margin:0}a{color:inherit}h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #297a55;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1250px;margin:auto;padding:0 30px}.top{border-bottom:1px solid var(--line);background:white}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:64px}.brand{font-weight:750;text-decoration:none}.brand span{display:inline-grid;place-items:center;background:#193e2d;color:white;width:30px;height:30px;border-radius:7px;margin-right:9px}.links{display:flex;gap:20px;flex-wrap:wrap}.links a{text-decoration:none;font-size:14px}.links a:hover{text-decoration:underline}.hero{padding:62px 0 35px;border-bottom:1px solid var(--line)}h1{font-size:clamp(40px,7vw,76px);line-height:1.03;letter-spacing:-.065em}.hero p{margin-top:16px;color:var(--muted);font-size:17px;max-width:590px}.layout{display:grid;grid-template-columns:185px minmax(0,1fr);gap:34px;padding-top:27px;padding-bottom:60px}.side{position:sticky;top:22px;align-self:start;display:grid;gap:5px}.side strong{font-size:13px;margin-bottom:5px}.side a{display:block;padding:8px 10px;text-decoration:none;border-radius:7px}.side a:hover{background:var(--wash)}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px}.search{width:min(100%,350px);border:1px solid #89998c;border-radius:8px;padding:9px 12px;background:white;color:inherit}.group{scroll-margin-top:18px;margin-bottom:34px}.section-title{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.component{background:white;border:1px solid var(--line);border-radius:11px;min-width:0;overflow:hidden}.feature{grid-column:span 2}.stage{display:flex;align-items:center;justify-content:center;gap:8px;min-height:122px;padding:14px;background:var(--wash);border-bottom:1px solid var(--line)}.stage>*{max-width:100%}.info{padding:12px}.info h3{font-size:15px}.info p,.small{color:var(--muted);font-size:13px}.state{font-size:11px;color:#604906;background:#f9efce;border-radius:5px;padding:3px 6px;white-space:nowrap}.action{background:#194b35;color:white;border:1px solid #194b35;border-radius:6px;padding:5px 10px}.secondary{background:white;color:#19382a;border-color:#829487}.badge{background:#dceee1;color:#1c5435;border-radius:5px;padding:2px 6px;font-size:12px}.badge.wait{background:#f5eaca;color:#604606}.field{font-size:13px;display:grid;gap:5px;width:100%}.field :is(input,select,textarea){min-width:0;width:100%;background:white;color:#17251e;border:1px solid #819084;border-radius:6px;padding:4px 8px}.mini{width:100%;border-collapse:collapse;background:white;font-size:12px}.mini th,.mini td{padding:5px 7px;border:1px solid #d1dbd2;text-align:left}.mini th{background:#f5f6f3}.shell{width:100%;border:1px solid #bacabb;border-radius:8px;background:#fafbf9;overflow:hidden;font-size:12px}.shell header{border-bottom:1px solid #cbd8cc;padding:5px 9px;font-weight:650}.shell section{display:grid;grid-template-columns:48px 1fr}.shell aside{background:#e6eee6;padding:5px;color:#335443}.shell section div{padding:7px}.inline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.docs{border-top:1px solid var(--line);padding-top:25px}.docs details{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:white}.docs summary{padding:11px 14px;cursor:pointer;font-weight:650}.doc-body{padding:0 14px 14px}.doc-body p{margin:8px 0}.code{position:relative;margin:9px 0}pre{margin:0;overflow:auto;padding:12px 80px 12px 12px;background:#192820;color:#eaffed;border-radius:7px;font:12px/1.55 ui-monospace,monospace}.copy{position:absolute;top:6px;right:6px;border:1px solid #678175;background:#263c30;color:white;border-radius:5px;font-size:12px;padding:3px 6px}.foot{border-top:1px solid var(--line);padding:20px 0}.foot a{font-size:13px}
+@media(max-width:930px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:148px minmax(0,1fr);gap:20px}}@media(max-width:630px){.wrap{padding-inline:16px}.hero{padding:36px 0 24px}.layout{display:block}.side{position:static;display:flex;flex-wrap:wrap;gap:2px;margin-bottom:14px}.side strong{display:none}.side a{padding:5px;font-size:13px}.cards{grid-template-columns:minmax(0,1fr)}.feature{grid-column:auto}.links{gap:8px}.brand span{display:none}.toolbar{flex-wrap:wrap}}
+</style>
+<body><header class="top"><div class="wrap"><a class="brand" href="#"><span aria-hidden="true">H</span>Haluvatech Design System</a><nav class="links" aria-label="Utama"><a href="#katalog">Komponen</a><a href="#instalasi">Instalasi</a><a href="https://github.com/haluvatech/design-system">GitHub</a></nav></div></header>
+<div class="wrap"><section class="hero"><h1>Komponen</h1><p>Katalog UI Haluvatech untuk Laravel Blade, React, dan Next.js. Jelajahi komponen per kategori atau langsung buka panduan instalasi.</p></section>
+<div class="layout"><nav class="side" aria-label="Kategori"><strong>Kategori</strong><a href="#layout">Layout &amp; navigasi</a><a href="#data">Tampilan data</a><a href="#form">Form &amp; aksi</a><a href="#fondasi">Fondasi</a><a href="#instalasi">Instalasi &amp; tema</a></nav>
+<main id="katalog"><div class="toolbar"><input class="search" type="search" placeholder="Cari komponen…" aria-label="Cari komponen"><span id="count" class="small" role="status"></span></div><p id="empty" hidden>Tidak ada komponen yang cocok.</p>
+<div id="groups"></div>
+<section class="docs" id="instalasi"><h2 class="section-title">Instalasi &amp; tema</h2><p class="small">Paket diambil dari repo GitHub private. Pastikan mesin developer dan CI punya akses baca melalui SSH. Contoh instalasi dikunci ke commit yang tersedia.</p><div id="guides"></div><p><a href="https://github.com/haluvatech/design-system#readme">Buka README dan API komponen</a></p></section>
+</main></div></div><footer class="foot"><div class="wrap"><a href="https://github.com/haluvatech/design-system">Haluvatech Design System di GitHub</a></div></footer>
+<script>
+const sha='4432e1e72a7d05a11687672051b61b886e57734d';
+const groups=[
+ ['layout','Layout & navigasi',[
+ ['App Shell','Header, rail, panel konteks, dan area konten.','<div class="shell"><header>Haluva · Semua Tiket</header><section><aside>Menu</aside><div><strong>Semua Tiket</strong><p>Daftar percakapan tim</p></div></section></div>'],
+ ['Nav Item','Tautan navigasi dengan indikator halaman aktif.','<div class="inline"><span class="badge">Tiket</span><span>Kontak</span></div>']]],
+ ['data','Tampilan data',[
+ ['Data Grid','Komposisi Semua Tiket. Sumber Omni-channel tersedia di repo.','<table class="mini"><tr><th>Kontak</th><th>Status</th><th>SLA</th><th>Agen</th></tr><tr><td>Ayu Prameswari</td><td><span class="badge wait">Terbuka</span></td><td>Sesuai target</td><td>Belum ditugaskan</td></tr><tr><td>Bagas Saputra</td><td><span class="badge wait">Terbuka</span></td><td>Terlampaui</td><td>Belum ditugaskan</td></tr></table>',true],
+ ['Badge','Label status dan kategori.','<span class="badge">Aktif</span><span class="badge wait">Menunggu</span>'],
+ ['Card','Wadah dengan bagian header, isi, dan footer.','<div class="shell"><header>Profil workspace</header><section style="display:block"><div>Kelola informasi workspace.</div></section></div>']]],
+ ['form','Form & aksi',[
+ ['Button','Variasi aksi utama dan sekunder.','<button class="action" type="button">Simpan</button><button type="button" class="action secondary">Batal</button>'],
+ ['Input','Field dengan label, hint, dan error.','<label class="field">Nama workspace<input placeholder="Studio Nusantara"></label>'],
+ ['Select','Pilihan native dengan label.','<label class="field">Peran<select><option>Editor</option><option>Admin</option><option>Viewer</option></select></label>'],
+ ['Textarea','Input untuk teks beberapa baris.','<label class="field">Catatan<textarea rows="2" placeholder="Tambahkan catatan"></textarea></label>']]],
+ ['fondasi','Fondasi',[
+ ['Text','Skala ukuran, line height, dan letter spacing.','<div><strong style="font-size:24px;letter-spacing:-.03em">Judul halaman</strong><p>Isi teks · 14 px</p><small>Caption · 12 px</small></div>'],
+ ['Theme tokens','Produk menentukan warna dan keluarga font.','<div class="inline"><span class="badge">Surface</span><span class="badge wait">Status</span><span class="action">Action</span></div>']]]];
+const catalog=document.querySelector('#groups');
+catalog.innerHTML=groups.map(([id,title,items])=>'<section class="group" id="'+id+'"><h2 class="section-title">'+title+'</h2><div class="cards">'+items.map(([name,desc,preview,ref])=>'<article class="component'+(ref?' feature':'')+'"><div class="stage">'+preview+'</div><div class="info"><div class="inline"><h3>'+name+'</h3>'+(ref?'<span class="state">Referensi sumber</span>':'')+'</div><p>'+desc+'</p>'+(ref?'<a class="small" href="https://github.com/haluvatech/design-system/tree/main/reference/omni-channel">Lihat sumber Data Grid</a> · <a class="small" href="semua-tiket.html">Buka preview</a>':'')+'</div></article>').join('')+'</div></section>').join('');
+const search=document.querySelector('.search');
+function filter(){
+  const term=search.value.trim().toLowerCase();
+  let total=0;
+  for(const section of catalog.children){
+    let shown=0;
+    for(const card of section.querySelectorAll('.component')){
+      card.hidden=!card.querySelector('.info').textContent.toLowerCase().includes(term);
+      if(!card.hidden)shown++;
+    }
+    section.hidden=shown===0;
+    total+=shown;
+  }
+  document.querySelector('#count').textContent=total+' entri';
+  document.querySelector('#empty').hidden=total!==0;
+}
+search.addEventListener('input',filter);
+filter();
+const install='npm install "git+ssh://git@github.com/haluvatech/design-system.git#'+sha+'"';
+const guides=[
+ ['React',[['Pasang package dari GitHub',install],['Impor CSS sekali di entry point dan contohkan Button.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport function SaveAction() {\n  return <Button type=\"submit\">Simpan</Button>;\n}"]]],
+ ['Next.js App Router',[['Pasang package React yang sama.',install],['Impor CSS di app/layout.tsx. Letakkan handler seperti onClick dan state pada Client Component.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport default function Page() {\n  return <Button>Simpan</Button>;\n}"]]],
+ ['Laravel Blade',[['Daftarkan repository Composer dan pasang package.','composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git\ncomposer require "haluvatech/design-system:dev-main#'+sha+'"'],['Publikasikan stylesheet. Gunakan --force saat memperbarui aset.','php artisan vendor:publish --tag=haluvatech-design-system-assets'],['Muat stylesheet di layout dan pakai komponen Blade.',"<link rel=\"stylesheet\" href=\"{{ asset('vendor/haluvatech-design-system/index.css') }}\">\n<x-haluva::button type=\"submit\">Simpan</x-haluva::button>"]]],
+ ['Tema produk',[['Muat CSS tema setelah CSS library dan terapkan pada wrapper produk.',".tema-produk {\n  --haluva-font-family: system-ui, sans-serif;\n  --haluva-action: #194b35;\n  --haluva-on-action: #ffffff;\n  --haluva-surface: #ffffff;\n  --haluva-text-color: #17251e;\n  --haluva-border: #829487;\n  --haluva-focus: #297a55;\n}"]]]];
+for(const [title,steps] of guides){
+ const details=document.createElement('details');
+ details.open=title==='React';
+ const summary=document.createElement('summary');
+ summary.textContent=title;details.append(summary);
+ const body=document.createElement('div');body.className='doc-body';details.append(body);
+ for(const [label,example] of steps){
+  const p=document.createElement('p');p.textContent=label;
+  const block=document.createElement('div');block.className='code';
+  const pre=document.createElement('pre');const code=document.createElement('code');code.textContent=example;pre.append(code);
+  const button=document.createElement('button');button.type='button';button.className='copy';button.textContent='Salin';
+  button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(example);button.textContent='Disalin';}catch{const selection=getSelection();const range=document.createRange();range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);button.textContent='Teks dipilih';}});
+  block.append(pre,button);body.append(p,block);
+ }
+ document.querySelector('#guides').append(details);
+}
+</script></body></html>
