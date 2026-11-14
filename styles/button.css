@@ -1,0 +1,31 @@
+.haluva-button {
+    box-sizing: border-box;
+    font-family: var(--tk-v2-font);
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    max-width: 100%; height: var(--tk-v2-button-height-md); padding: 0 var(--tk-v2-button-padding-md);
+    gap: var(--tk-v2-button-gap-md); border: 0; border-radius: var(--tk-v2-radius-sm);
+    background: var(--tk-v2-primary); color: var(--tk-v2-on-primary);
+    font-weight: 500; font-size: var(--tk-v2-text-sm); line-height: var(--tk-v2-control-line-height);
+    white-space: nowrap; cursor: pointer;
+    transition: background var(--tk-v2-duration), box-shadow var(--tk-v2-duration), transform var(--tk-v2-duration);
+}
+.haluva-button[data-size='sm'] {
+    height: var(--tk-v2-button-height-sm); padding-inline: var(--tk-v2-button-padding-sm);
+    gap: var(--tk-v2-button-gap-sm); font-size: var(--tk-v2-text-xs); line-height: var(--tk-v2-line-height-sm);
+}
+.haluva-button[data-size='lg'] { height: var(--tk-v2-button-height-lg); padding-inline: var(--tk-v2-button-padding-lg); gap: var(--tk-v2-button-gap-lg); }
+.haluva-button--block { width: 100%; }
+.haluva-button:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-primary-strong); }
+.haluva-button:active:not(:disabled, [aria-busy='true']) { transform: scale(.97); }
+.haluva-button:disabled { opacity: .5; cursor: not-allowed; }
+.haluva-button[data-variant='secondary'] { background: var(--tk-v2-secondary); color: var(--tk-v2-on-secondary); box-shadow: inset 0 0 0 1px var(--tk-v2-border), var(--tk-v2-shadow-input); }
+.haluva-button[data-variant='secondary']:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-secondary-strong); box-shadow: inset 0 0 0 1px var(--tk-v2-border-hover), var(--tk-v2-shadow-input-hover); }
+.haluva-button[data-variant='ghost'] { background: transparent; color: var(--tk-v2-muted); }
+.haluva-button[data-variant='ghost']:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-border-soft); color: var(--tk-v2-text); }
+.haluva-button[data-variant='destructive'] { background: var(--tk-v2-danger-soft); color: var(--tk-v2-danger); }
+.haluva-button[data-variant='destructive']:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-danger-border); }
+.haluva-button:focus-visible { outline: 2px solid var(--tk-v2-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .haluva-button { transition: none; }
+}

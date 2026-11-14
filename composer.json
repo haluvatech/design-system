@@ -1,0 +1,22 @@
+{
+  "name": "haluvatech/design-system",
+  "description": "Shared Haluvatech UI components for Laravel Blade",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "illuminate/support": "^11.0 || ^12.0 || ^13.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Haluvatech\\DesignSystem\\": "laravel/src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Haluvatech\\DesignSystem\\DesignSystemServiceProvider"
+      ]
+    }
+  }
+}
