@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactElement } from 'react';
+import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react';
 
 export interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
     variant?: 'primary' | 'secondary' | 'ghost' | 'destructive';
@@ -7,3 +7,50 @@ export interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
 }
 
 export function Button(props: ButtonProps): ReactElement;
+
+
+export function Text(props: ComponentPropsWithoutRef<'p'> & {
+    as?: 'p' | 'span' | 'div' | 'label' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+    variant?: 'body' | 'caption' | 'label' | 'title' | 'display';
+    muted?: boolean;
+    htmlFor?: string;
+}): ReactElement;
+
+export function Badge(props: ComponentPropsWithoutRef<'span'> & {
+    variant?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+}): ReactElement;
+
+export function Card(props: ComponentPropsWithoutRef<'section'> & {
+    header?: ReactNode;
+    footer?: ReactNode;
+}): ReactElement;
+
+interface FieldProps {
+    label: string;
+    hint?: string;
+    error?: string;
+}
+
+export function Input(props: Omit<ComponentPropsWithoutRef<'input'>, 'children'> & FieldProps): ReactElement;
+export function Select(props: ComponentPropsWithoutRef<'select'> & FieldProps): ReactElement;
+export function Textarea(props: ComponentPropsWithoutRef<'textarea'> & FieldProps): ReactElement;
+
+export function AppShell(props: ComponentPropsWithoutRef<'div'> & {
+    brand?: ReactNode;
+    actions?: ReactNode;
+    navigation?: ReactNode;
+    contextNavigation?: ReactNode;
+    mobileNavigation?: ReactNode;
+    heading?: ReactNode;
+    contentId?: string;
+    navigationLabel?: string;
+    contextLabel?: string;
+    menuLabel?: string;
+    skipLabel?: string;
+}): ReactElement;
+
+export function NavItem(props: ComponentPropsWithoutRef<'a'> & {
+    href: string;
+    icon?: ReactNode;
+    active?: boolean;
+}): ReactElement;

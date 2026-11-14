@@ -1,31 +1,34 @@
 .haluva-button {
     box-sizing: border-box;
-    font-family: var(--tk-v2-font);
+    font-family: var(--haluva-font-family, inherit);
     display: inline-flex; align-items: center; justify-content: center; flex: none;
-    max-width: 100%; height: var(--tk-v2-button-height-md); padding: 0 var(--tk-v2-button-padding-md);
-    gap: var(--tk-v2-button-gap-md); border: 0; border-radius: var(--tk-v2-radius-sm);
-    background: var(--tk-v2-primary); color: var(--tk-v2-on-primary);
-    font-weight: 500; font-size: var(--tk-v2-text-sm); line-height: var(--tk-v2-control-line-height);
+    max-width: 100%; height: var(--haluva-button-height-md); padding: 0 var(--haluva-button-padding-md);
+    gap: var(--haluva-button-gap-md); border: 0; border-radius: var(--haluva-radius-sm);
+    background: var(--haluva-action, ButtonFace); color: var(--haluva-on-action, ButtonText);
+    font-weight: 500; font-size: var(--haluva-font-size-label); line-height: var(--haluva-line-height-control);
     white-space: nowrap; cursor: pointer;
-    transition: background var(--tk-v2-duration), box-shadow var(--tk-v2-duration), transform var(--tk-v2-duration);
+    transition: background var(--haluva-duration), box-shadow var(--haluva-duration), transform var(--haluva-duration);
 }
 .haluva-button[data-size='sm'] {
-    height: var(--tk-v2-button-height-sm); padding-inline: var(--tk-v2-button-padding-sm);
-    gap: var(--tk-v2-button-gap-sm); font-size: var(--tk-v2-text-xs); line-height: var(--tk-v2-line-height-sm);
+    height: var(--haluva-button-height-sm); padding-inline: var(--haluva-button-padding-sm);
+    gap: var(--haluva-button-gap-sm); font-size: var(--haluva-font-size-caption); line-height: var(--haluva-line-height-compact);
 }
-.haluva-button[data-size='lg'] { height: var(--tk-v2-button-height-lg); padding-inline: var(--tk-v2-button-padding-lg); gap: var(--tk-v2-button-gap-lg); }
+.haluva-button[data-size='lg'] { height: var(--haluva-button-height-lg); padding-inline: var(--haluva-button-padding-lg); gap: var(--haluva-button-gap-lg); }
 .haluva-button--block { width: 100%; }
-.haluva-button:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-primary-strong); }
+.haluva-button:hover:not(:disabled, [aria-busy='true']) { background: var(--haluva-action-hover, var(--haluva-action, ButtonFace)); }
 .haluva-button:active:not(:disabled, [aria-busy='true']) { transform: scale(.97); }
 .haluva-button:disabled { opacity: .5; cursor: not-allowed; }
-.haluva-button[data-variant='secondary'] { background: var(--tk-v2-secondary); color: var(--tk-v2-on-secondary); box-shadow: inset 0 0 0 1px var(--tk-v2-border), var(--tk-v2-shadow-input); }
-.haluva-button[data-variant='secondary']:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-secondary-strong); box-shadow: inset 0 0 0 1px var(--tk-v2-border-hover), var(--tk-v2-shadow-input-hover); }
-.haluva-button[data-variant='ghost'] { background: transparent; color: var(--tk-v2-muted); }
-.haluva-button[data-variant='ghost']:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-border-soft); color: var(--tk-v2-text); }
-.haluva-button[data-variant='destructive'] { background: var(--tk-v2-danger-soft); color: var(--tk-v2-danger); }
-.haluva-button[data-variant='destructive']:hover:not(:disabled, [aria-busy='true']) { background: var(--tk-v2-danger-border); }
-.haluva-button:focus-visible { outline: 2px solid var(--tk-v2-focus); outline-offset: 2px; }
+.haluva-button[data-variant='secondary'] { background: transparent; color: var(--haluva-text-color, CanvasText); box-shadow: inset 0 0 0 1px var(--haluva-border, GrayText), var(--haluva-shadow-input); }
+.haluva-button[data-variant='secondary']:hover:not(:disabled, [aria-busy='true']) { background: var(--haluva-hover-surface, ButtonFace); box-shadow: inset 0 0 0 1px var(--haluva-focus, Highlight), var(--haluva-shadow-input-hover); }
+.haluva-button[data-variant='ghost'] { background: transparent; color: var(--haluva-muted-text, CanvasText); }
+.haluva-button[data-variant='ghost']:hover:not(:disabled, [aria-busy='true']) { background: var(--haluva-hover-surface, ButtonFace); color: var(--haluva-text-color, CanvasText); }
+.haluva-button[data-variant='destructive'] { background: var(--haluva-danger-surface, ButtonFace); color: var(--haluva-danger-text, ButtonText); }
+.haluva-button[data-variant='destructive']:hover:not(:disabled, [aria-busy='true']) { background: var(--haluva-danger-hover, var(--haluva-danger-surface, ButtonFace)); }
+.haluva-button:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
     .haluva-button { transition: none; }
 }
+
+
+.haluva-button[aria-busy='true'] { cursor: progress; }

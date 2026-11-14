@@ -13,3 +13,4 @@
     data-size="{{ $size }}"
     @disabled($disabled)
 >{{ $slot }}</button>
+

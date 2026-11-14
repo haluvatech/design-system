@@ -1,11 +1,11 @@
 # Haluvatech Design System
 
-Library UI internal Haluvatech. Implementasi awal membawa Button dari Omni-channel v2 ke Blade, React, dan Next.js. Ketiganya menggunakan token dan CSS yang sama.
+Library UI internal Haluvatech. App shell dan komponen bersama diadaptasi dari Omni-channel v2 untuk Blade, React, dan Next.js. Ketiganya menggunakan token dan CSS yang sama.
 
 | Bagian | Lokasi |
 | --- | --- |
 | Token warna, tipografi, ruang, dan radius | `styles/tokens.css` |
-| Gaya Button | `styles/button.css` |
+| Gaya komponen dan app shell | `styles/button.css`, `styles/primitives.css`, `styles/app-shell.css` |
 | React dan Next.js | `react/` |
 | Laravel Blade | `laravel/` |
 
@@ -51,16 +51,62 @@ php artisan vendor:publish --tag=haluvatech-design-system-assets
 <x-haluva::button type="submit" variant="secondary">Simpan</x-haluva::button>
 ```
 
-Gunakan kelas `haluva-theme` pada wrapper untuk mewariskan token ke elemen lain atau menerapkan tema produk. Import `@haluvatech/design-system/tokens.css` bila hanya membutuhkan token.
+## Tema produk dan tipografi
 
-## Kontrak Button
+Library menyediakan ukuran, line height, letter spacing, bobot, spacing, radius, dan ukuran kontrol. Keluarga font dan warna produk diisi oleh aplikasi. Semua token CSS library memakai prefix `--haluva-`. Tanpa tema, kontrol memakai warna sistem browser dan font yang diwariskan. Muat stylesheet library sebelum stylesheet tema.
 
-- `variant`: `primary` (default), `secondary`, `ghost`, `destructive`.
-- `size`: `sm`, `md` (default), `lg`.
-- `disabled` memakai atribut HTML native. `block` mengatur lebar penuh.
-- Tipe default `button`. Setel `type="submit"` secara eksplisit untuk mengirim form.
-- Font mengikuti `--font-geist` jika aplikasi mendefinisikannya, dengan fallback system UI.
+| Token CSS yang diisi produk | Pemakaian |
+| --- | --- |
+| `--haluva-font-family` | Keluarga font UI |
+| `--haluva-action`, `--haluva-on-action`, `--haluva-action-hover` | Tombol primary |
+| `--haluva-surface`, `--haluva-shell-surface`, `--haluva-field-surface` | Panel, app shell, field |
+| `--haluva-text-color`, `--haluva-muted-text`, `--haluva-border` | Teks, teks sekunder, garis |
+| `--haluva-hover-surface`, `--haluva-nav-active-surface`, `--haluva-focus` | Interaksi dan navigasi |
+| `--haluva-badge-surface`, `--haluva-badge-text` | Badge netral |
+| `--haluva-{success,warning,danger,info}-{surface,text}`, `--haluva-danger-hover` | Status dan aksi berisiko |
 
-## Pengembangan
+Definisikan token tema pada wrapper produk atau root aplikasi. `@haluvatech/design-system/tokens.css` menyediakan skala dasar tanpa stylesheet komponen. Untuk memakai token skala di markup sendiri, tambahkan kelas `haluva-theme` di wrapper.
 
-Sumber awal adalah `resources/css/tk-tokens.css` dan aturan Button di `resources/css/design-system/v2.css` milik [Omni-channel](https://github.com/haluvatech/omni-channel). Adapter awal mencakup Button berlabel. Komponen berikutnya dapat menggunakan pola yang sama: gaya dan state bersama, markup sesuai framework, contoh penggunaan, dan perbandingan visual dengan katalog Omni-channel. Gunakan tag versi yang sama untuk npm dan Composer setelah integrasi aplikasi pertama tervalidasi.
+## Katalog komponen
+
+| Blade | React / Next.js | Perilaku |
+| --- | --- | --- |
+| `x-haluva::app-shell` | `AppShell` | Topbar, rail desktop, panel konteks, menu mobile, heading dan area konten |
+| `x-haluva::nav-item` | `NavItem` | Tautan navigasi dengan state halaman aktif dan slot ikon |
+| `x-haluva::text` | `Text` | Body 14 px, caption 12 px, label 13 px, title 20 px, display 24 px pada root 16 px. Pilih tag semantik lewat `as`. |
+| `x-haluva::button` | `Button` | Primary, secondary, ghost, destructive. Ukuran 24/28/32 px. |
+| `x-haluva::badge` | `Badge` | Neutral, success, warning, danger, info. Gunakan teks status yang bermakna. |
+| `x-haluva::card` | `Card` | Header dan footer opsional, isi utama |
+| `x-haluva::input`, `select`, `textarea` | `Input`, `Select`, `Textarea` | Kontrol native dengan label, hint, error dan dukungan atribut HTML |
+
+```tsx
+import { AppShell, NavItem, Text, Card, Input } from '@haluvatech/design-system/react';
+
+export function SettingsPage() {
+    const navigation = <NavItem href="/settings" active>Pengaturan</NavItem>;
+    return (
+        <AppShell brand="Produk" navigation={navigation} mobileNavigation={navigation}
+                  heading={<Text as="h1" variant="title">Pengaturan</Text>}>
+            <Card><Input name="workspace" label="Nama workspace" required /></Card>
+        </AppShell>
+    );
+}
+```
+
+```blade
+<x-haluva::app-shell>
+    <x-slot:brand>Produk</x-slot:brand>
+    <x-slot:navigation><x-haluva::nav-item href="/settings" active>Pengaturan</x-haluva::nav-item></x-slot:navigation>
+    <x-slot:mobile-navigation><x-haluva::nav-item href="/settings" active>Pengaturan</x-haluva::nav-item></x-slot:mobile-navigation>
+    <x-slot:heading><x-haluva::text as="h1" variant="title">Pengaturan</x-haluva::text></x-slot:heading>
+    <x-haluva::card><x-haluva::input name="workspace" label="Nama workspace" required /></x-haluva::card>
+</x-haluva::app-shell>
+```
+
+Isi slot navigasi mobile bila menyediakan navigasi desktop. Shell memakai disclosure native dan menerima menu, branding, dan aksi dari aplikasi. Konten dan rute diatur oleh aplikasi. Gunakan ID konten berbeda jika merender lebih dari satu shell pada halaman yang sama.
+
+## Sumber dan migrasi
+
+Sumber desain adalah [Omni-channel v2](https://github.com/haluvatech/omni-channel), terutama `resources/css/tk-tokens.css`, `resources/css/design-system/v2.css`, `resources/css/design-system/workspace.css`, dan katalog `/app/design-system`. Adaptasi ini mencakup kerangka workspace serta primitive di atas. Rail yang bisa diperluas, drawer asli, password toggle, tombol loading dengan Livewire, dan primitive interaktif seperti dropdown, modal, tab, tabel, toast, serta OTP masih membutuhkan adaptasi dan verifikasi.
+
+Produk yang mengambil versi starter sebelumnya perlu memindahkan warna workspace dan konfigurasi font ke kontrak tema saat upgrade. Lihat katalog Omni-channel untuk membandingkan komponen sebelum migrasi layar.

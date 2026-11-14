@@ -1,0 +1,112 @@
+.haluva-text {
+    margin: 0;
+    font-family: var(--haluva-font-family, inherit);
+    font-size: var(--haluva-font-size-body);
+    font-weight: 400;
+    line-height: var(--haluva-line-body);
+    letter-spacing: var(--haluva-tracking-body);
+    overflow-wrap: anywhere;
+}
+
+.haluva-text[data-variant='caption'] {
+    font-size: var(--haluva-font-size-caption);
+    line-height: var(--haluva-line-caption);
+}
+
+.haluva-text[data-variant='label'] {
+    font-size: var(--haluva-font-size-label);
+    font-weight: 500;
+}
+
+.haluva-text:is([data-variant='title'], [data-variant='display']) {
+    font-size: var(--haluva-font-size-title);
+    font-weight: 550;
+    line-height: var(--haluva-line-heading);
+    letter-spacing: var(--haluva-tracking-title);
+}
+
+.haluva-text[data-variant='display'] {
+    font-size: var(--haluva-font-size-display);
+    font-weight: 600;
+    letter-spacing: var(--haluva-tracking-display);
+}
+
+.haluva-text[data-muted] { color: var(--haluva-muted-text, inherit); }
+
+.haluva-card {
+    background: var(--haluva-surface, Canvas);
+    color: var(--haluva-text-color, CanvasText);
+    border: 1px solid var(--haluva-border, GrayText);
+    border-radius: var(--haluva-radius);
+}
+
+.haluva-card__header, .haluva-card__body, .haluva-card__footer {
+    padding: var(--haluva-space-4);
+}
+
+.haluva-card__header { border-bottom: 1px solid var(--haluva-border, GrayText); }
+.haluva-card__footer { border-top: 1px solid var(--haluva-border, GrayText); }
+
+.haluva-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    padding-inline: 6px;
+    border-radius: var(--haluva-radius-sm);
+    background: var(--haluva-badge-surface, ButtonFace);
+    color: var(--haluva-badge-text, ButtonText);
+    font-family: var(--haluva-font-family, inherit);
+    font-size: var(--haluva-font-size-caption);
+    font-weight: 500;
+}
+
+.haluva-badge[data-variant='success'] {
+    background: var(--haluva-success-surface, var(--haluva-badge-surface, ButtonFace));
+    color: var(--haluva-success-text, var(--haluva-badge-text, ButtonText));
+}
+
+.haluva-badge[data-variant='warning'] {
+    background: var(--haluva-warning-surface, var(--haluva-badge-surface, ButtonFace));
+    color: var(--haluva-warning-text, var(--haluva-badge-text, ButtonText));
+}
+
+.haluva-badge[data-variant='danger'] {
+    background: var(--haluva-danger-surface, var(--haluva-badge-surface, ButtonFace));
+    color: var(--haluva-danger-text, var(--haluva-badge-text, ButtonText));
+}
+
+.haluva-badge[data-variant='info'] {
+    background: var(--haluva-info-surface, var(--haluva-badge-surface, ButtonFace));
+    color: var(--haluva-info-text, var(--haluva-badge-text, ButtonText));
+}
+
+.haluva-field {
+    display: grid;
+    gap: var(--haluva-space-2);
+    min-width: 0;
+    font-family: var(--haluva-font-family, inherit);
+}
+
+.haluva-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 32px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: var(--haluva-font-size-body);
+    color: var(--haluva-text-color, FieldText);
+    background: var(--haluva-field-surface, Field);
+    border: 1px solid var(--haluva-border, GrayText);
+    border-radius: var(--haluva-radius);
+    box-shadow: var(--haluva-shadow-input);
+}
+
+textarea.haluva-control { padding-block: 6px; resize: vertical; }
+.haluva-control:disabled { opacity: .5; cursor: not-allowed; }
+.haluva-control[aria-invalid='true'] { border-color: var(--haluva-danger-text, FieldText); }
+.haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
+.haluva-field__error { color: var(--haluva-danger-text, inherit); }
+
+@media (max-width: 640px) {
+    .haluva-control { font-size: 1rem; }
+}

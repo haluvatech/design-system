@@ -16,3 +16,4 @@ class DesignSystemServiceProvider extends ServiceProvider
         ], 'haluvatech-design-system-assets');
     }
 }
+
