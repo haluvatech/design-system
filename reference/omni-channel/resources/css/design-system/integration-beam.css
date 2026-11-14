@@ -1,0 +1,62 @@
+/* Affect UI Integration Beam adapted to a fixed SVG scene for Blade/Alpine.
+   Logos retain their own colors; all application colors come from v2 tokens. */
+.tk-v2-beam {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding-bottom: var(--tk-v2-space-8);
+  color: var(--tk-v2-text);
+  font-family: var(--tk-v2-font);
+}
+.tk-v2-beam::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6% -4% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 53%, var(--tk-v2-beam-gold-haze), transparent 65%),
+    radial-gradient(ellipse at 72% 35%, var(--tk-v2-beam-paper-haze), transparent 62%);
+  content: "";
+  pointer-events: none;
+}
+.tk-v2-beam__scene { display: block; width: 100%; height: auto; overflow: visible; }
+.tk-v2-beam__grid-dot { fill: var(--tk-v2-beam-grid); }
+.tk-v2-beam__line { fill: none; stroke: var(--tk-v2-beam-line); stroke-width: 1.25; stroke-linecap: round; }
+.tk-v2-beam__pulse { pointer-events: none; }
+.tk-v2-beam__pulse path { fill: none; stroke-linecap: round; }
+.tk-v2-beam__core { stroke-width: 1.8; }
+.tk-v2-beam__glow { stroke-width: 5; opacity: .55; }
+.tk-v2-beam__tail { stop-color: var(--tk-v2-beam-pulse); stop-opacity: 0; }
+.tk-v2-beam__body { stop-color: var(--tk-v2-beam-pulse); stop-opacity: .85; }
+.tk-v2-beam__tip { stop-color: var(--tk-v2-beam-pulse-tip); }
+.tk-v2-beam__tile, .tk-v2-beam__hub-tile {
+  fill: var(--tk-v2-beam-surface);
+  stroke: var(--tk-v2-border-soft);
+  stroke-width: 1;
+}
+.tk-v2-beam__tile { filter: drop-shadow(0 4px 5px var(--tk-v2-beam-tile-shadow)); }
+.tk-v2-beam__hub-tile { filter: drop-shadow(0 8px 9px var(--tk-v2-beam-hub-shadow-color)); }
+.tk-v2-beam__hub-halo { fill: none; stroke: var(--tk-v2-beam-hub-ring); stroke-width: 1; }
+.tk-v2-beam__arrival { fill: none; stroke: var(--tk-v2-beam-pulse); stroke-width: 2; opacity: 0; }
+.tk-v2-beam__logo { fill: currentColor; }
+.tk-v2-beam__outline { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.tk-v2-beam__channel[data-channel="whatsapp"] { color: var(--tk-v2-beam-whatsapp); }
+.tk-v2-beam__channel[data-channel="instagram"] { color: var(--tk-v2-beam-instagram); }
+.tk-v2-beam__channel[data-channel="messenger"] { color: var(--tk-v2-beam-messenger); }
+.tk-v2-beam__channel[data-channel="telegram"] { color: var(--tk-v2-beam-telegram); }
+.tk-v2-beam__channel[data-channel="email"] { color: var(--tk-v2-beam-email); }
+.tk-v2-beam__channel[data-channel="chat"] { color: var(--tk-v2-beam-chat); }
+.tk-v2-beam__product-mark { fill: var(--tk-brand); }
+.tk-v2-beam__product-initials { fill: var(--tk-v2-on-primary); font-size: 17px; font-weight: 650; letter-spacing: -.5px; }
+.tk-v2-beam__controls { position: absolute; inset-inline-end: 0; bottom: 0; }
+.tk-v2-beam__controls .tk-v2-button { color: var(--tk-v2-muted); }
+.tk-v2-beam__control-content { display: inline-flex; align-items: center; gap: 5px; }
+.tk-v2-beam__control-content > span { display: inline-flex; }
+.tk-v2-beam[data-motion="paused"] .tk-v2-beam__pulse,
+.tk-v2-beam[data-motion="paused"] .tk-v2-beam__arrival,
+.tk-v2-beam[data-motion="reduced"] .tk-v2-beam__pulse,
+.tk-v2-beam[data-motion="reduced"] .tk-v2-beam__arrival { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .tk-v2-beam__pulse, .tk-v2-beam__arrival { visibility: hidden; }
+}

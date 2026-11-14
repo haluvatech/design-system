@@ -1,0 +1,61 @@
+/* Editorial illustration, independent of providers, tenant state, and app runtime. */
+.tk-v2 .tk-v2-challenge-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+.tk-v2 .tk-v2-convergence { margin: 0; min-width: 0; --light-trail-play-state: paused; }
+.tk-v2 .tk-v2-convergence[data-paused='false'] { --light-trail-play-state: running; }
+.tk-v2 .tk-v2-convergence__scene { position: relative; display: grid; grid-template-columns: .7fr 40px 1.3fr; align-items: center; min-height: 420px; gap: 12px; }
+.tk-v2 .tk-v2-convergence__source, .tk-v2 .tk-v2-convergence__destination { min-width: 0; }
+.tk-v2 .tk-v2-convergence__source > .tk-v2-public-label, .tk-v2 .tk-v2-convergence__destination > .tk-v2-public-label { display: block; margin-bottom: 20px; text-align: center; }
+.tk-v2 .tk-v2-convergence__wheel { position: relative; height: 270px; perspective: 500px; mask-image: linear-gradient(transparent, black 25%, black 75%, transparent); }
+.tk-v2 .tk-v2-convergence__app { position: absolute; top: 108px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 8px; height: 46px; border-radius: 8px; color: var(--tk-v2-marketing-muted); font-size: 13px; transform: translateY(calc(var(--row-offset) * 52px)) rotateX(calc(var(--row-offset) * -18deg)); opacity: .48; }
+.tk-v2 .tk-v2-convergence__app[data-active='true'] { background: var(--tk-v2-border-soft); opacity: 1; color: var(--tk-v2-text); }
+.tk-v2 .tk-v2-convergence__app svg { flex-shrink: 0; }
+.tk-v2 .tk-v2-convergence [data-channel='whatsapp'] { color: var(--tk-v2-beam-whatsapp); }
+.tk-v2 .tk-v2-convergence [data-channel='instagram'] { color: var(--tk-v2-beam-instagram); }
+.tk-v2 .tk-v2-convergence [data-channel='telegram'] { color: var(--tk-v2-beam-telegram); }
+.tk-v2 .tk-v2-convergence [data-channel='messenger'] { color: var(--tk-v2-beam-messenger); }
+.tk-v2 .tk-v2-convergence [data-channel='email'] { color: var(--tk-v2-beam-email); }
+.tk-v2 .tk-v2-convergence [data-channel='chat'] { color: var(--tk-v2-beam-chat); }
+.tk-v2 .tk-v2-convergence__app > span { color: var(--tk-v2-text); }
+.tk-v2 .tk-v2-convergence__bridge { padding-top: 36px; }
+.tk-v2 .tk-v2-convergence__bridge svg { display: block; width: 100%; }
+.tk-v2 .tk-v2-convergence__inbox { position: relative; border: 1px solid var(--tk-v2-marketing-line); border-radius: 12px; background: var(--tk-v2-canvas); box-shadow: var(--tk-v2-marketing-shadow); }
+.tk-v2 .tk-v2-convergence__header { display: flex; align-items: center; gap: 10px; padding: 16px; border-bottom: 1px solid var(--tk-v2-marketing-line); }
+.tk-v2 .tk-v2-convergence__header > div { min-width: 0; }
+.tk-v2 .tk-v2-convergence__header strong { display: block; font-size: 12px; font-weight: 550; line-height: 1.5; }
+.tk-v2 .tk-v2-convergence__header > svg { margin-left: auto; flex-shrink: 0; color: var(--tk-v2-marketing-muted); }
+.tk-v2 .tk-v2-convergence__header > div > span { display: block; font-size: 11px; color: var(--tk-v2-marketing-muted); }
+.tk-v2 .tk-v2-convergence__message { display: flex; gap: 10px; padding: 16px 12px; align-items: center; border-bottom: 1px solid var(--tk-v2-marketing-line); }
+.tk-v2 .tk-v2-convergence__channel { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border: 1px solid var(--tk-v2-marketing-line); border-radius: 8px; }
+.tk-v2 .tk-v2-convergence__message > div { min-width: 0; }
+.tk-v2 .tk-v2-convergence__message strong { display: block; font-size: 12px; font-weight: 550; margin-bottom: 4px; }
+.tk-v2 .tk-v2-convergence__message > div > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--tk-v2-marketing-muted); font-size: 11px; }
+.tk-v2 .tk-v2-convergence__message time { font-size: 10px; color: var(--tk-v2-marketing-muted); margin-left: auto; align-self: flex-start; padding-top: 2px; }
+.tk-v2 .tk-v2-convergence__cursor { position: absolute; left: 24%; top: 51%; color: var(--tk-v2-text); filter: drop-shadow(0 2px 3px var(--tk-v2-marketing-line)); }
+.tk-v2 .tk-v2-convergence__click { position: absolute; left: 25%; top: 52%; width: 20px; height: 20px; border: 1px solid var(--tk-v2-primary); border-radius: 50%; opacity: 0; }
+.tk-v2 .tk-v2-convergence[data-phase='unified'] .tk-v2-convergence__cursor { left: 60%; top: 27%; }
+.tk-v2 .tk-v2-convergence[data-phase='unified'] .tk-v2-convergence__click { left: 61%; top: 28%; }
+.tk-v2 .tk-v2-convergence__caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--tk-v2-marketing-line); padding-top: 20px; }
+.tk-v2 .tk-v2-convergence__caption strong { font-size: 14px; font-weight: 550; }
+.tk-v2 .tk-v2-convergence__caption p { margin-top: 6px; }
+.tk-v2 .tk-v2-convergence__caption > button { flex-shrink: 0; }
+@media (prefers-reduced-motion: no-preference) {
+ .tk-v2 .tk-v2-convergence__app { transition: transform 650ms cubic-bezier(.22,1,.36,1), opacity 650ms ease, background 300ms ease; }
+ .tk-v2 .tk-v2-convergence__cursor, .tk-v2 .tk-v2-convergence__click { transition: left 650ms cubic-bezier(.22,1,.36,1), top 650ms cubic-bezier(.22,1,.36,1); }
+ .tk-v2 .tk-v2-convergence[data-paused='false'] .tk-v2-convergence__click { animation: tk-v2-convergence-click 2s ease-out infinite; }
+ @keyframes tk-v2-convergence-click { 0%, 32%, 100% { opacity: 0; transform: scale(.4); } 42% { opacity: .65; } 65% { opacity: 0; transform: scale(1.6); } }
+}
+@media (max-width: 1100px) { .tk-v2 .tk-v2-challenge-layout { grid-template-columns: 1fr; gap: 40px; } .tk-v2 .tk-v2-challenge-layout > .tk-v2-convergence { grid-row: 1; } .tk-v2 .tk-v2-convergence { width: min(620px, 100%); margin-inline: auto; } }
+@media (max-width: 600px) {
+ .tk-v2 .tk-v2-convergence__scene { grid-template-columns: .8fr 24px 1.2fr; gap: 6px; min-height: 350px; }
+ .tk-v2 .tk-v2-convergence__app { font-size: 11px; gap: 6px; }
+ .tk-v2 .tk-v2-convergence__app svg { width: 16px; height: 16px; }
+ .tk-v2 .tk-v2-convergence__header { padding: 12px 10px; gap: 6px; }
+ .tk-v2 .tk-v2-convergence__header .tk-v2-public-brand__mark { width: 24px; height: 24px; font-size: 10px; }
+ .tk-v2 .tk-v2-convergence__header > svg, .tk-v2 .tk-v2-convergence__message time { display: none; }
+ .tk-v2 .tk-v2-convergence__header strong { font-size: 10px; }
+ .tk-v2 .tk-v2-convergence__message { padding: 14px 8px; gap: 6px; }
+ .tk-v2 .tk-v2-convergence__channel { width: 22px; height: 22px; border: 0; }
+ .tk-v2 .tk-v2-convergence__channel svg { width: 16px; height: 16px; }
+ .tk-v2 .tk-v2-convergence__message strong { font-size: 11px; }
+ .tk-v2 .tk-v2-convergence__caption { flex-wrap: wrap; gap: 10px; }
+}

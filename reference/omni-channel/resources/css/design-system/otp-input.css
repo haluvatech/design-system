@@ -1,0 +1,238 @@
+/* Adapted from Affect UI OTP Input Clean registry. Styling is isolated to v2. */
+
+/* Colors, size and motion as variables – override them on .tk-v2-otp-input */
+.tk-v2-otp-input {
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: grid;
+  justify-self: stretch; /* it sizes the boxes from its own width, so it must never shrink to fit them */
+  width: 100%;
+  font-family: var(--tk-v2-font);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--tk-v2-otp-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.tk-v2-otp-input *, .tk-v2-otp-input *::before, .tk-v2-otp-input *::after { box-sizing: border-box; }
+:where(.tk-v2-otp-input) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.tk-v2-otp-input[data-align="center"] { justify-items: center; text-align: center; }
+.tk-v2-otp-input[data-disabled] { opacity: 0.55; }
+
+.tk-v2-otp-input__field { display: flex; min-width: 0; padding: 3px 0; }
+.tk-v2-otp-input[data-align="center"] .tk-v2-otp-input__field { justify-content: center; }
+
+/* The cells scale down to fit their container (phones at 320px), up to --tk-v2-otp-box */
+.tk-v2-otp-input__slots {
+  --size: min(var(--tk-v2-otp-box), calc((100cqi - 6px - (var(--n) - 1) * var(--tk-v2-otp-gap) - var(--sep-w)) / var(--n)));
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--tk-v2-otp-gap);
+}
+/* White cells with the card's hairline shadow */
+.tk-v2-otp-input__box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: calc(var(--size) * 1.1);
+  overflow: hidden;
+  border-radius: calc(var(--size) * 0.2);
+  background: var(--tk-v2-otp-card);
+  box-shadow: var(--tk-v2-otp-shadow);
+  font-size: min(15px, calc(var(--size) * 0.375));
+  line-height: 24px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--tk-v2-otp-ink);
+  transition: box-shadow 220ms ease, background-color 220ms ease, color 220ms ease, transform 380ms var(--tk-v2-otp-ease), opacity 260ms ease;
+}
+.tk-v2-otp-input__sep { flex: none; width: 8px; height: 1px; border-radius: 1px; background: var(--tk-v2-otp-faint); transition: opacity 200ms ease; }
+
+/* Digits pop in – a small lift out of a blur, no bounce */
+.tk-v2-otp-input__char { display: block; animation: tk-v2-otp-input-pop 280ms var(--tk-v2-otp-ease) both; }
+.tk-v2-otp-input__slots[data-clearing] .tk-v2-otp-input__char { animation: tk-v2-otp-input-out 240ms ease both; animation-delay: calc((var(--n) - var(--i)) * 22ms) !important; }
+
+/* One accent outline glides from cell to cell; its thin caret blinks softly in an empty cell */
+.tk-v2-otp-input__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--size) * 0.2);
+  box-shadow: 0 0 0 0.5px var(--tk-v2-otp-accent), 0 0 0 2px var(--tk-v2-otp-focus);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 260ms var(--tk-v2-otp-ease), width 260ms var(--tk-v2-otp-ease), opacity 180ms ease, box-shadow 220ms ease;
+}
+.tk-v2-otp-input__ring[data-show] { opacity: 1; }
+.tk-v2-otp-input__caret { width: 1px; height: 18px; max-height: 42%; border-radius: 1px; background: var(--tk-v2-otp-accent); opacity: 0; }
+.tk-v2-otp-input__caret[data-show] { animation: tk-v2-otp-input-blink 1.1s ease-in-out infinite; }
+
+/* The real input lies over the cells, invisible – it takes taps, keys, paste and SMS autofill */
+.tk-v2-otp-input .tk-v2-otp-input__input, .tk-v2 .tk-v2-otp-input__input:focus-visible {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none; box-shadow: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  font-size: 16px; /* iOS doesn't zoom into inputs of 16px and up */
+  letter-spacing: -1em;
+  cursor: text;
+  appearance: none;
+}
+.tk-v2-otp-input__input::selection { background: transparent; }
+.tk-v2-otp-input__input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px transparent inset; transition: background-color 9999s; }
+.tk-v2-otp-input__input[readonly], .tk-v2-otp-input__input:disabled { cursor: default; }
+
+/* Verifying: the digits turn gray and a lighter band passes over the cells, one after another */
+.tk-v2-otp-input__box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--tk-v2-otp-shine) 50%, transparent 80%);
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+.tk-v2-otp-input[data-status="verifying"] .tk-v2-otp-input__box::after { opacity: 1; animation: tk-v2-otp-input-shimmer 1.3s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms); }
+.tk-v2-otp-input[data-status="verifying"] .tk-v2-otp-input__box { background: var(--tk-v2-otp-wash); box-shadow: 0 0 0 0.5px var(--tk-v2-otp-line); color: var(--tk-v2-otp-text); }
+
+/* Error: no red strokes – the cells get a faint red fill and the digits turn red */
+.tk-v2-otp-input[data-error] .tk-v2-otp-input__box { background: var(--tk-v2-otp-danger-tint); color: var(--tk-v2-otp-danger); }
+
+/* Success: the cells slide together and fade while one frame morphs into the "Verified" chip */
+.tk-v2-otp-input__pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: calc(var(--size) * 1.1);
+  overflow: hidden;
+  border-radius: calc(var(--size) * 0.2);
+  background: var(--tk-v2-otp-card);
+  box-shadow: var(--tk-v2-otp-shadow);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: width 300ms var(--tk-v2-otp-ease), background-color 300ms ease, opacity 160ms ease 140ms;
+}
+.tk-v2-otp-input__pill-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 0 12px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--tk-v2-otp-ink);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.tk-v2-otp-input__check { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--tk-v2-otp-success); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tk-v2-otp-input__check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 120ms ease; }
+.tk-v2-otp-input[data-status="success"] .tk-v2-otp-input__box {
+  transform: translateX(calc(((var(--n) - 1) / 2 - var(--i)) * (var(--size) + var(--tk-v2-otp-gap)))) scale(0.7);
+  opacity: 0;
+  transition: transform 340ms var(--tk-v2-otp-ease), opacity 220ms ease 120ms;
+}
+.tk-v2-otp-input[data-status="success"] .tk-v2-otp-input__sep { opacity: 0; }
+.tk-v2-otp-input[data-status="success"] .tk-v2-otp-input__pill {
+  background: var(--tk-v2-otp-success-tint);
+  opacity: 1;
+  transition: width 460ms var(--tk-v2-otp-ease) 220ms, background-color 300ms ease 300ms, opacity 160ms ease 120ms;
+}
+.tk-v2-otp-input[data-status="success"] .tk-v2-otp-input__pill-inner { opacity: 1; transition: opacity 240ms ease 460ms; }
+.tk-v2-otp-input[data-status="success"] .tk-v2-otp-input__check path { stroke-dashoffset: 0; transition: stroke-dashoffset 380ms var(--tk-v2-otp-ease) 560ms; }
+
+/* The error message grows in below, then folds away */
+.tk-v2-otp-input__msg { display: grid; grid-template-rows: 0fr; width: 100%; transition: grid-template-rows 300ms var(--tk-v2-otp-ease); }
+.tk-v2-otp-input__msg[data-show] { grid-template-rows: 1fr; }
+.tk-v2-otp-input__msg-inner { min-height: 0; overflow: hidden; }
+.tk-v2-otp-input__msg-text {
+  margin: 0;
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  text-wrap: balance;
+  color: var(--tk-v2-otp-text);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform 300ms var(--tk-v2-otp-ease);
+}
+.tk-v2-otp-input__msg[data-show] .tk-v2-otp-input__msg-text { opacity: 1; transform: none; transition-delay: 60ms; }
+/* The icon sits inline, so a wrapped message stays centered with it */
+.tk-v2-otp-input__alert { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -3px; fill: none; stroke: var(--tk-v2-otp-danger); stroke-width: 1.7; stroke-linecap: round; }
+
+/* Resend: a countdown that turns into a tab-style button */
+.tk-v2-otp-input__resend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 28px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tk-v2-otp-muted);
+  transition: opacity 220ms ease;
+}
+.tk-v2-otp-input[data-align="center"] .tk-v2-otp-input__resend { justify-content: center; }
+.tk-v2-otp-input__resend[data-hidden] { opacity: 0; visibility: hidden; transition: opacity 220ms ease, visibility 0s 220ms; }
+.tk-v2-otp-input__swap { display: inline-block; animation: tk-v2-otp-input-in 260ms var(--tk-v2-otp-ease) both; }
+.tk-v2-otp-input__wait { color: var(--tk-v2-otp-text); }
+.tk-v2-otp-input__time { display: inline-block; min-width: 3.4ch; text-align: left; color: var(--tk-v2-otp-ink); }
+.tk-v2-otp-input__resend-btn {
+  position: relative;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 0.5px var(--tk-v2-otp-line);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--tk-v2-otp-text);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.tk-v2-otp-input__resend-btn:hover { background: var(--tk-v2-otp-wash); color: var(--tk-v2-otp-ink); }
+.tk-v2-otp-input__resend-btn:active { background: var(--tk-v2-otp-fill); }
+.tk-v2-otp-input__resend-btn:focus-visible { outline: 2px solid var(--tk-v2-otp-focus); outline-offset: 1px; }
+.tk-v2-otp-input__resend-btn:disabled { color: var(--tk-v2-otp-faint); background: none; cursor: default; }
+.tk-v2-otp-input__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes tk-v2-otp-input-pop { from { opacity: 0; transform: translateY(4px) scale(0.7); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes tk-v2-otp-input-out { to { opacity: 0; transform: translateY(-4px) scale(0.8); filter: blur(2px); } }
+@keyframes tk-v2-otp-input-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes tk-v2-otp-input-shimmer { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
+@keyframes tk-v2-otp-input-in { from { opacity: 0; transform: translateY(3px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Narrow containers (phones): tighter gaps, the question before "Resend" drops first */
+@container (max-width: 340px) {
+  .tk-v2-otp-input__sep { width: 6px; }
+}
+@container (max-width: 250px) {
+  .tk-v2-otp-input__resend-q { display: none; }
+}
+/* Touch screens: a taller Resend button */
+@media (hover: none) and (pointer: coarse) {
+  .tk-v2-otp-input__resend-btn { padding: 7px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-v2-otp-input *, .tk-v2-otp-input *::before, .tk-v2-otp-input *::after { animation: none !important; transition: none !important; }
+  .tk-v2-otp-input__caret[data-show] { opacity: 1; }
+}

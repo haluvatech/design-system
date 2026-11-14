@@ -1,0 +1,9 @@
+/* Informational channel identity, never a connection-status indicator. */
+.tk-v2 .tk-v2-channel-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid; border-radius: var(--tk-v2-radius); font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: -.1px; white-space: nowrap; }
+.tk-v2 .tk-v2-channel-badge > svg { flex-shrink: 0; }
+.tk-v2 .tk-v2-channel-badge[data-channel='whatsapp'] { color: var(--tk-v2-channel-whatsapp-ink); background: var(--tk-v2-channel-whatsapp-surface); border-color: var(--tk-v2-channel-whatsapp-border); }
+.tk-v2 .tk-v2-channel-badge[data-channel='instagram'] { color: var(--tk-v2-channel-instagram-ink); background: var(--tk-v2-channel-instagram-surface); border-color: var(--tk-v2-channel-instagram-border); }
+.tk-v2 .tk-v2-channel-badge[data-channel='messenger'] { color: var(--tk-v2-channel-messenger-ink); background: var(--tk-v2-channel-messenger-surface); border-color: var(--tk-v2-channel-messenger-border); }
+.tk-v2 .tk-v2-channel-badge[data-channel='telegram'] { color: var(--tk-v2-channel-telegram-ink); background: var(--tk-v2-channel-telegram-surface); border-color: var(--tk-v2-channel-telegram-border); }
+.tk-v2 .tk-v2-channel-badge[data-channel='email'] { color: var(--tk-v2-channel-email-ink); background: var(--tk-v2-channel-email-surface); border-color: var(--tk-v2-channel-email-border); }
+.tk-v2 .tk-v2-channel-badge[data-channel='chat'] { color: var(--tk-v2-channel-chat-ink); background: var(--tk-v2-channel-chat-surface); border-color: var(--tk-v2-channel-chat-border); }

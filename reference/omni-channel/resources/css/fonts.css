@@ -1,0 +1,12 @@
+/* Shared local typography and product identity; no CDN or global reset. */
+@import '@fontsource-variable/geist';
+@import './brand.css';
+
+:root {
+    --font-geist: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-geist);
+}
+
+:where(button, input, select, textarea) {
+    font-family: inherit;
+}

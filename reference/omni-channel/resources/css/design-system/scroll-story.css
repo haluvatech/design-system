@@ -1,0 +1,51 @@
+/* The narrative belongs to the page: never create a nested scroll viewport. */
+.tk-v2 .tk-v2-scroll-story { position: relative; }
+.tk-v2 .tk-v2-scroll-story__layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: start; }
+.tk-v2 .tk-v2-scroll-story__copy { min-width: 0; }
+.tk-v2 .tk-v2-scroll-story__hint { display: flex; align-items: center; gap: 8px; color: var(--tk-v2-marketing-muted); font-size: 12px; margin: 0 0 24px; }
+.tk-v2 .tk-v2-scroll-story__list { list-style: none; margin: 0; padding: 0; }
+.tk-v2 .tk-v2-scroll-story__step { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; padding-block: 80px; border-bottom: 1px solid var(--tk-v2-marketing-line); }
+.tk-v2 .tk-v2-scroll-story__step:last-child { border-bottom: 0; }
+.tk-v2 .tk-v2-scroll-story__step h3 { font-size: 24px; line-height: 1.4; font-weight: 550; letter-spacing: -.5px; margin: 20px 0 12px; text-wrap: balance; }
+.tk-v2 .tk-v2-scroll-story__step[aria-current='step'] > .tk-v2-eyebrow { color: var(--tk-v2-accent-ink); }
+.tk-v2 .tk-v2-scroll-story__outcome { color: var(--tk-v2-marketing-muted); font-size: 14px; line-height: 1.75; padding-left: 16px; border-left: 2px solid var(--tk-v2-marketing-line); margin-top: 24px; }
+.tk-v2 .tk-v2-scroll-story__preview { position: sticky; top: 96px; min-width: 0; border: 1px solid var(--tk-v2-marketing-line); border-radius: 12px; background: var(--tk-v2-canvas); box-shadow: var(--tk-v2-marketing-shadow); overflow: hidden; }
+.tk-v2 .tk-v2-scroll-story__bar { display: flex; align-items: center; gap: 8px; padding: 16px; font-size: 12px; font-weight: 550; border-bottom: 1px solid var(--tk-v2-marketing-line); }
+.tk-v2 .tk-v2-scroll-story__bar .tk-v2-public-tag { margin-left: auto; }
+.tk-v2 .tk-v2-scroll-story__tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 16px 12px 12px; }
+.tk-v2 .tk-v2-scroll-story__tab { appearance: none; background: transparent; border: 0; border-bottom: 2px solid var(--tk-v2-marketing-line); color: var(--tk-v2-marketing-muted); padding: 0 0 10px; font-family: inherit; font-size: 11px; line-height: 1.5; text-align: left; cursor: pointer; }
+.tk-v2 .tk-v2-scroll-story__tab span { display: block; font-size: 12px; font-variant-numeric: tabular-nums; margin-bottom: 5px; }
+.tk-v2 .tk-v2-scroll-story__tab[aria-selected='true'] { color: var(--tk-v2-accent-ink); border-color: var(--tk-v2-accent); }
+.tk-v2 .tk-v2-scroll-story__panel { min-height: 330px; }
+.tk-v2 .tk-v2-scroll-story__frame { display: block; width: 100%; height: 360px; border: 0; pointer-events: none; }
+.tk-v2 .tk-v2-scroll-story__status { padding: 14px 16px; border-top: 1px solid var(--tk-v2-marketing-line); color: var(--tk-v2-marketing-muted); font-size: 12px; line-height: 1.5; }
+.tk-v2 .tk-v2-scroll-story__feedback { padding: 24px; }
+.tk-v2 .tk-v2-connection-preview { padding: 24px; text-align: center; }
+.tk-v2 .tk-v2-connection-preview__hub { display: grid; place-items: center; width: 56px; height: 56px; margin: 24px auto 20px; color: var(--tk-v2-primary); background: var(--tk-v2-marketing-selected); border: 1px solid var(--tk-v2-marketing-line); border-radius: 16px; }
+.tk-v2 .tk-v2-connection-preview h4 { font-size: 18px; font-weight: 550; letter-spacing: -.5px; line-height: 1.4; margin: 0 0 12px; }
+.tk-v2 .tk-v2-connection-preview > .tk-v2-public-copy { font-size: 14px; }
+.tk-v2 .tk-v2-connection-preview__channels { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 24px 0 0; }
+.tk-v2 .tk-v2-connection-preview .tk-v2-checklist { text-align: left; }
+.tk-v2 #cara-kerja { scroll-margin-top: 88px; }
+.tk-v2 .tk-v2-scroll-story__panel[aria-busy='true'] .tk-v2-scroll-story__frame { opacity: .35; }
+/* Mobile is a sequential page story. Nothing overlays the text or traps scroll. */
+.tk-v2 .tk-v2-scroll-story__mobile-preview { display: none; }
+@media (max-width: 800px) {
+    .tk-v2 .tk-v2-scroll-story__layout { display: block; }
+    .tk-v2 .tk-v2-scroll-story__preview { display: none; }
+    .tk-v2 .tk-v2-scroll-story__step { min-height: 0; padding-block: 32px 40px; }
+    .tk-v2 .tk-v2-scroll-story__step h3 { font-size: 22px; margin-top: 14px; }
+    .tk-v2 .tk-v2-scroll-story__outcome { margin-top: 16px; }
+    .tk-v2 .tk-v2-scroll-story__mobile-preview { display: block; margin-top: 24px; border: 1px solid var(--tk-v2-marketing-line); border-radius: 10px; background: var(--tk-v2-canvas); overflow: hidden; }
+    .tk-v2 .tk-v2-scroll-story__mobile-preview .tk-v2-scroll-story__frame { height: 400px; }
+    .tk-v2 .tk-v2-scroll-story__mobile-preview .tk-v2-scroll-story__frame:not([src]) { display: none; }
+    .tk-v2 .tk-v2-connection-preview { padding: 20px 16px; }
+    .tk-v2 .tk-v2-connection-preview__channels { gap: 8px; }
+    .tk-v2 .tk-v2-scroll-story__bar { font-size: 11px; padding: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tk-v2 .tk-v2-scroll-story__tab { transition: color 160ms ease, border-color 160ms ease; }
+    .tk-v2 .tk-v2-scroll-story__frame { transition: opacity 180ms ease; }
+    .tk-v2 .tk-v2-connection-preview:not([hidden]) { animation: tk-v2-story-arrive 180ms ease-out; }
+    @keyframes tk-v2-story-arrive { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}

@@ -1,0 +1,44 @@
+/* Affect UI Lead Sourcing composition, adapted to the shared Haluva tokens. */
+.tk-v2-lead-sourcing {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    padding-bottom: var(--tk-v2-space-8);
+}
+.tk-v2-lead-sourcing__scene { display: block; width: 100%; height: auto; }
+.tk-v2-lead-sourcing__tile {
+    fill: var(--tk-v2-beam-surface);
+    stroke: var(--tk-v2-border-soft);
+    stroke-width: .6;
+    filter: drop-shadow(0 3px 0 var(--tk-v2-beam-line)) drop-shadow(0 5px 4px var(--tk-v2-beam-tile-shadow));
+}
+.tk-v2-lead-sourcing__hub { filter: drop-shadow(0 3px 0 var(--tk-v2-beam-line)) drop-shadow(0 7px 5px var(--tk-v2-beam-hub-shadow-color)); }
+.tk-v2-lead-sourcing__line { stroke: var(--tk-v2-beam-line); stroke-width: 1.4; }
+.tk-v2-lead-sourcing__shine {
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    animation: tk-v2-lead-sourcing-shine 3.6s linear infinite;
+    animation-play-state: paused;
+}
+.tk-v2-lead-sourcing__shine-tail { stop-color: var(--tk-v2-beam-pulse); stop-opacity: 0; }
+.tk-v2-lead-sourcing__shine-body { stop-color: var(--tk-v2-beam-pulse); }
+.tk-v2-lead-sourcing__shine-tip { stop-color: var(--tk-v2-beam-pulse-tip); }
+.tk-v2-lead-sourcing__channel[data-channel='email'] { color: var(--tk-v2-beam-email); }
+.tk-v2-lead-sourcing__channel[data-channel='whatsapp'] { color: var(--tk-v2-beam-whatsapp); }
+.tk-v2-lead-sourcing__halo { fill: var(--tk-v2-beam-gold-haze); filter: blur(5px); }
+.tk-v2-lead-sourcing__mark { fill: var(--tk-brand); }
+.tk-v2-lead-sourcing__initials { fill: var(--tk-v2-on-primary); font: 650 11px var(--tk-v2-font); letter-spacing: -.3px; }
+.tk-v2-lead-sourcing__controls { position: absolute; inset-inline-end: 0; bottom: 0; }
+.tk-v2-lead-sourcing__controls .tk-v2-button { color: var(--tk-v2-muted); }
+.tk-v2-lead-sourcing__control-content { display: inline-flex; align-items: center; gap: 5px; }
+.tk-v2-lead-sourcing__control-content > span { display: inline-flex; }
+.tk-v2-lead-sourcing[data-motion='running'] .tk-v2-lead-sourcing__shine { animation-play-state: running; }
+.tk-v2-lead-sourcing[data-motion='reduced'] .tk-v2-lead-sourcing__shine { visibility: hidden; }
+@keyframes tk-v2-lead-sourcing-shine {
+    0% { transform: translateX(0); }
+    40%, 100% { transform: translateX(410px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tk-v2-lead-sourcing__shine { animation: none; visibility: hidden; }
+}

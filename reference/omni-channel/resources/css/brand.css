@@ -1,0 +1,4 @@
+/* Shared product identity only; no reset or page-level visual migration. */
+.tk-product-symbol { display: inline-block; vertical-align: middle; object-fit: contain; flex-shrink: 0; }
+.tk-product-identity { display: inline-flex; align-items: center; gap: var(--tk-space-2, 8px); }
+.tk-product-identity__plate { display: inline-flex; padding: 2px; border-radius: var(--tk-radius-sm, 6px); background: var(--tk-bg-raised, #fff); }

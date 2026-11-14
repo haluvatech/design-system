@@ -1,0 +1,32 @@
+.tk-v2 .tk-v2-auth__cover--cloud {
+    background: radial-gradient(ellipse at 54% 35%, var(--tk-v2-cloud-sky-glow), transparent 65%),
+        linear-gradient(160deg, var(--tk-v2-cloud-sky-top), var(--tk-v2-cloud-sky-bottom));
+    border-color: var(--tk-v2-cloud-badge-border);
+}
+.tk-v2 .tk-v2-cloud { display: grid; justify-items: center; width: 100%; max-width: 360px; }
+.tk-v2 .tk-v2-cloud__scene { position: relative; width: 100%; aspect-ratio: 1; }
+.tk-v2-catalog .tk-v2-auth__cover--cloud { display: grid; grid-column: auto; grid-row: auto; margin: 0; padding: var(--tk-v2-space-6); }
+.tk-v2 .tk-v2-cloud__svg { display: block; width: 100%; overflow: visible; }
+.tk-v2 .tk-v2-cloud__white { stop-color: var(--tk-v2-cloud-light); }
+.tk-v2 .tk-v2-cloud__frost { stop-color: var(--tk-v2-cloud-frost); }
+.tk-v2 .tk-v2-cloud__eye-top { stop-color: var(--tk-v2-cloud-eye-top); }
+.tk-v2 .tk-v2-cloud__eye-bottom { stop-color: var(--tk-v2-cloud-eye-bottom); }
+.tk-v2 .tk-v2-cloud__halo { fill: var(--tk-v2-cloud-halo); }
+.tk-v2 .tk-v2-cloud__shadow { fill: var(--tk-v2-cloud-shadow); }
+.tk-v2 .tk-v2-cloud__shine { fill: var(--tk-v2-cloud-light); }
+.tk-v2 .tk-v2-cloud [data-cloud-eyes] { transition: transform 180ms ease-out; }
+.tk-v2 .tk-v2-cloud__eyes { transform-origin: center; transform-box: fill-box; transition: transform 160ms ease; }
+.tk-v2 .tk-v2-cloud[data-running='true'] .tk-v2-cloud__body { animation: tk-v2-cloud-float 6s ease-in-out infinite; }
+.tk-v2 .tk-v2-cloud[data-running='true']:not([data-private='true']) .tk-v2-cloud__eyes { animation: tk-v2-cloud-blink 5.5s infinite; }
+.tk-v2 .tk-v2-cloud[data-private='true'] .tk-v2-cloud__eyes { transform: scaleY(.09); }
+.tk-v2 .tk-v2-cloud__badge {
+    position: absolute; top: 17%; right: 12%; display: grid; place-items: center;
+    width: 56px; height: 56px; border: 1px solid var(--tk-v2-cloud-badge-border);
+    border-radius: 18px; background: var(--tk-v2-surface); color: var(--tk-v2-cloud-eye-top);
+    box-shadow: var(--tk-v2-cloud-badge-shadow); font-size: 32px; font-weight: 500; transform: rotate(9deg);
+}
+@keyframes tk-v2-cloud-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes tk-v2-cloud-blink { 0%, 43%, 47%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) {
+    .tk-v2 .tk-v2-cloud *, .tk-v2 .tk-v2-cloud [data-cloud-eyes] { animation: none !important; transition: none !important; }
+}

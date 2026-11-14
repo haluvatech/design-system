@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 16 208 208" fill="#B18A45">
+  <defs>
+    <!-- One channel, repeated at equal rotations to preserve exact symmetry. -->
+    <path id="channel" transform="translate(128 85) scale(.86) translate(-128 -85)" d="M52 82 C73 39 91 22 119 22 C160 22 184 52 184 90 L184 130 C184 147 176 157 164 157 C151 157 143 147 143 134 L143 111 C143 84 126 70 108 70 C97 70 80 75 52 82 Z"/>
+  </defs>
+  <use href="#channel"/>
+  <use href="#channel" transform="rotate(120 128 128)"/>
+  <use href="#channel" transform="rotate(240 128 128)"/>
+</svg>

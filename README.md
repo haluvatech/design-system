@@ -110,3 +110,7 @@ Isi slot navigasi mobile bila menyediakan navigasi desktop. Shell memakai disclo
 Sumber desain adalah [Omni-channel v2](https://github.com/haluvatech/omni-channel), terutama `resources/css/tk-tokens.css`, `resources/css/design-system/v2.css`, `resources/css/design-system/workspace.css`, dan katalog `/app/design-system`. Adaptasi ini mencakup kerangka workspace serta primitive di atas. Rail yang bisa diperluas, drawer asli, password toggle, tombol loading dengan Livewire, dan primitive interaktif seperti dropdown, modal, tab, tabel, toast, serta OTP masih membutuhkan adaptasi dan verifikasi.
 
 Produk yang mengambil versi starter sebelumnya perlu memindahkan warna workspace dan konfigurasi font ke kontrak tema saat upgrade. Lihat katalog Omni-channel untuk membandingkan komponen sebelum migrasi layar.
+
+## Sumber komponen Omni-channel
+
+Lihat [snapshot komponen asli](reference/omni-channel/README.md) untuk komponen Blade, App Shell, Data Grid, dan contoh halaman Semua Tiket.
