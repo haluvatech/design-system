@@ -1,0 +1,15 @@
+{
+  "name": "haluvatech-ui",
+  "compatibility_date": "2026-11-14",
+  "assets": {
+    "directory": "./docs/site"
+  },
+  "routes": [
+    {
+      "pattern": "ui.haluva.tech",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
