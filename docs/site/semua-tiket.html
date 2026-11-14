@@ -1,0 +1,433 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semua Tiket · Haluvatech Design System</title><style>body{margin:0;background:#f5f5f4}body>a{display:inline-block;margin:12px;color:#164f38;font:14px system-ui}</style><body><a href="index.html#data">← Kembali ke katalog</a><style>
+#omni-ticket-reference {
+    --tk-font-sans: var(--font-geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
+    /* Haluva brand primitives, verified against haluva.tech (20 October 2026).
+       Charcoal carries primary actions; gold is the recognizable accent.
+       Filled gold controls always use dark text, never white. */
+    --tk-palette-charcoal: #191c1b;
+    --tk-palette-gold: #b18a45;
+    --tk-palette-gold-fill: #c8a867;
+    --tk-palette-gold-ink: #654718;
+    --tk-palette-gold-light: #e2c690;
+    /* Cool-neutral surfaces; gold remains an intentional brand accent. */
+    --tk-palette-paper: #f5f5f5;
+    --tk-palette-white: #ffffff;
+    --tk-brand: var(--tk-palette-charcoal);
+    --tk-brand-strong: var(--tk-palette-gold-ink);
+    --tk-brand-soft: #f1f5f9;
+    --tk-secondary: transparent;
+    --tk-secondary-strong: var(--tk-bg-hover);
+    --tk-on-secondary: var(--tk-palette-charcoal);
+    --tk-accent: var(--tk-palette-gold);
+    --tk-accent-ink: var(--tk-palette-gold-ink);
+    --tk-ring: rgba(177, 138, 69, .28);
+
+    /* #36 — gradient sidebar (dan panel/kanvas gelap halaman masuk). Dulu
+       tertanam langsung di app-shell.css; kini token supaya bisa ditimpa
+       per workspace lewat App\Support\WorkspaceTheme. */
+    --tk-nav-from: var(--tk-palette-charcoal);
+    --tk-nav-to: #101311;
+
+    --tk-bg: #f8fafc;
+    --tk-bg-sunken: var(--tk-palette-paper);
+    --tk-bg-raised: #ffffff;
+    --tk-bg-hover: #f1f5f9;
+
+    --tk-border: #e2e8f0;
+    --tk-border-strong: #cbd5e1;
+
+    --tk-text: var(--tk-palette-charcoal);
+    --tk-text-muted: #475569;
+    --tk-text-subtle: #64748b;
+    --tk-text-inverse: #ffffff;
+
+    --tk-success: #15803d;
+    --tk-success-soft: #ecfdf3;
+    --tk-warning: #a16207;
+    --tk-warning-soft: #fef9e7;
+    --tk-danger: #b91c1c;
+    --tk-danger-soft: #fef2f2;
+    --tk-info: #1d4ed8;
+    --tk-info-soft: #eff6ff;
+
+    /* ---- Token bentuk & ruang ---------------------------------------------
+       #23 — radius & jarak dibuat lebih lega (sebelumnya 3–6px / 2–18px:
+       padat dan sulit dipindai). */
+    --tk-radius-sm: 6px;
+    --tk-radius: 8px;
+    --tk-radius-lg: 12px;
+    --tk-radius-pill: 999px;
+
+    --tk-space-1: 4px;
+    --tk-space-2: 6px;
+    --tk-space-3: 10px;
+    --tk-space-4: 16px;
+    --tk-space-5: 20px;
+    --tk-space-6: 28px;
+
+    --tk-shadow-sm: 0 1px 2px rgba(25, 28, 27, .05);
+    --tk-shadow: 0 2px 8px rgba(25, 28, 27, .07);
+    --tk-shadow-lg: 0 12px 32px rgba(25, 28, 27, .14);
+
+    /* ---- Skala tipografi ---------------------------------------------------
+       #23 — dinaikkan satu tingkat penuh. Tidak ada teks antarmuka di bawah
+       12px; badan teks 15px, kontrol & label 14px. */
+    --tk-text-xs: .75rem;      /* 12px — lencana, metadata */
+    --tk-text-sm: .875rem;     /* 14px — tombol, input, label */
+    --tk-text-base: .9375rem;  /* 15px — badan teks */
+    --tk-text-lg: 1.0625rem;   /* 17px — judul kartu */
+    --tk-text-xl: 1.25rem;     /* 20px — judul halaman */
+    --tk-text-2xl: 1.5rem;     /* 24px — angka besar */
+
+    /* Tinggi kontrol (tombol, input, select) — target sentuh nyaman. */
+    --tk-control-h: 40px;
+    --tk-control-h-sm: 32px;
+
+    --tk-list-width: 340px;
+    --tk-aside-width: 340px;
+}
+#omni-ticket-reference .tk-v2, #omni-ticket-reference .tk-v2-shell {
+    --tk-v2-font: var(--tk-font-sans);
+    --tk-v2-canvas: var(--tk-palette-white);
+    --tk-v2-surface: #ffffff;
+    --tk-v2-subtle: var(--tk-palette-paper);
+    --tk-v2-navigation-active-surface: #e9eef5;
+    --tk-v2-text: var(--tk-palette-charcoal);
+    --tk-v2-muted: #64748b;
+    --tk-v2-placeholder: #6b7280;
+    --tk-v2-border: #e2e8f0;
+    --tk-v2-border-soft: #e5e7eb;
+    --tk-v2-border-hover: #94a3b8;
+    --tk-v2-primary: var(--tk-palette-charcoal);
+    --tk-v2-primary-strong: var(--tk-palette-gold-ink);
+    --tk-v2-on-primary: var(--tk-palette-white);
+    --tk-v2-secondary: transparent;
+    --tk-v2-secondary-strong: var(--tk-v2-subtle);
+    --tk-v2-on-secondary: var(--tk-palette-charcoal);
+    --tk-v2-accent: var(--tk-palette-gold);
+    --tk-v2-counter-surface: var(--tk-palette-gold-fill);
+    --tk-v2-counter-text: var(--tk-palette-charcoal);
+    --tk-v2-accent-ink: var(--tk-palette-gold-ink);
+    --tk-v2-accent-light: var(--tk-palette-gold-light);
+    --tk-v2-focus: var(--tk-palette-gold-ink);
+    --tk-v2-ring: rgb(177 138 69 / .24);
+    --tk-v2-otp-preview-dark: #111113;
+    --tk-v2-otp-preview-light-text: #ededee;
+    --tk-v2-danger: #b42318;
+    --tk-v2-danger-soft: #fff5f4;
+    --tk-v2-danger-border: #f4cbc7;
+    --tk-v2-radius-sm: 6px;
+    --tk-v2-radius: 8px;
+    --tk-v2-radius-lg: 14px;
+    --tk-v2-space-1: 2px;
+    --tk-v2-space-2: 8px;
+    --tk-v2-space-3: 12px;
+    --tk-v2-space-4: 16px;
+    --tk-v2-space-5: 20px;
+    --tk-v2-space-6: 24px;
+    --tk-v2-space-8: 32px;
+    --tk-v2-space-10: 40px;
+    --tk-v2-radius-pill: 999px;
+    --tk-v2-text-hero: 1.5rem;
+    --tk-v2-success-soft: #ecfdf3;
+    --tk-v2-warning-soft: #fef9e7;
+    --tk-v2-info-soft: #eff6ff;
+    --tk-v2-info: #1d4ed8;
+    --tk-v2-gutter: 40px;
+    --tk-v2-form-width: 384px;
+    --tk-v2-cover-bg: var(--tk-palette-paper);
+    --tk-v2-cover-border: var(--tk-v2-border-soft);
+    --tk-v2-cover-title-size: 1.75rem;
+    --tk-v2-cover-title-width: 20ch;
+    --tk-v2-cover-copy-width: 360px;
+    --tk-v2-cover-inset: 12px;
+    --tk-v2-cover-radius: 20px;
+    --tk-v2-beam-line: #dcd9cf;
+    --tk-v2-beam-surface: #ffffff;
+    --tk-v2-beam-grid: rgb(101 71 24 / .1);
+    --tk-v2-beam-gold-haze: rgb(177 138 69 / .1);
+    --tk-v2-beam-paper-haze: rgb(226 198 144 / .16);
+    --tk-v2-beam-pulse: var(--tk-v2-accent);
+    --tk-v2-beam-pulse-tip: #fff4d9;
+    --tk-v2-beam-hub-ring: rgb(177 138 69 / .2);
+    --tk-v2-beam-tile-shadow: rgb(23 34 58 / .065);
+    --tk-v2-beam-hub-shadow-color: rgb(101 71 24 / .12);
+    --tk-v2-beam-whatsapp: #25d366;
+    --tk-v2-beam-instagram: #e4405f;
+    --tk-v2-beam-messenger: #0866ff;
+    --tk-v2-beam-telegram: #26a5e4;
+    --tk-v2-beam-email: var(--tk-palette-gold-ink);
+    --tk-v2-beam-chat: var(--tk-palette-gold);
+    --tk-v2-auth-title-size: 1.5rem;
+    --tk-v2-help-width: 300px;
+    --tk-v2-check-target: 24px;
+    --tk-v2-brand-size: 32px;
+    --tk-v2-input-height: 32px;
+    --tk-v2-button-height-sm: 24px;
+    --tk-v2-button-height-md: 28px;
+    --tk-v2-button-height-lg: 32px;
+    --tk-v2-button-padding-sm: 8px;
+    --tk-v2-button-padding-md: 10px;
+    --tk-v2-button-padding-lg: 12px;
+    --tk-v2-button-gap-sm: 4px;
+    --tk-v2-button-gap-md: 5px;
+    --tk-v2-button-gap-lg: 6px;
+    --tk-v2-icon-sm: 14px;
+    --tk-v2-icon-md: 16px;
+    --tk-v2-line-height-sm: 16px;
+    --tk-v2-control-line-height: 20px;
+    --tk-v2-input-padding: 10px;
+    --tk-v2-target: 32px;
+    --tk-v2-check-size: 16px;
+    --tk-v2-text-xs: .75rem;
+    --tk-v2-text-sm: .8125rem;
+    --tk-v2-text-base: .875rem;
+    --tk-v2-text-title: 1.25rem;
+    --tk-v2-shadow-input: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px rgb(0 0 0 / .05);
+    --tk-v2-shadow-input-hover: 0 0 0 .5px rgb(0 0 0 / .18), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px rgb(0 0 0 / .05);
+    --tk-v2-shadow-card: 0 1px 2px rgb(24 24 27 / .025), 0 4px 12px rgb(24 24 27 / .015);
+    --tk-v2-duration: 150ms ease;
+}
+#omni-ticket-reference .tk-v2 {
+  --tk-v2-cloud-sky-top: #e2c690;
+  --tk-v2-cloud-sky-bottom: #f3e9d6;
+  --tk-v2-cloud-sky-glow: rgba(255, 255, 255, .65);
+  --tk-v2-cloud-light: #ffffff;
+  --tk-v2-cloud-frost: #f8f1e4;
+  --tk-v2-cloud-eye-top: #8a661f;
+  --tk-v2-cloud-eye-bottom: var(--tk-palette-gold-fill);
+  --tk-v2-cloud-shadow: rgba(101, 71, 24, .16);
+  --tk-v2-cloud-halo: rgba(255, 255, 255, .8);
+  --tk-v2-cloud-badge-border: rgba(177, 138, 69, .22);
+  --tk-v2-cloud-badge-shadow: 0 8px 24px rgba(101, 71, 24, .1);
+}
+#omni-ticket-reference .tk-v2 {
+  --tk-v2-otp-box: 40px;
+  --tk-v2-otp-gap: 8px;
+  --tk-v2-otp-card: #ffffff;
+  --tk-v2-otp-ink: rgba(0, 0, 0, 0.88);
+  --tk-v2-otp-strong: #000000;
+  --tk-v2-otp-text: rgba(0, 0, 0, 0.61);
+  --tk-v2-otp-muted: rgba(0, 0, 0, 0.45);
+  --tk-v2-otp-faint: rgba(0, 0, 0, 0.27);
+  --tk-v2-otp-icon: rgba(0, 0, 0, 0.447);
+  --tk-v2-otp-line: rgba(0, 0, 0, 0.06);
+  --tk-v2-otp-fill: rgba(0, 0, 0, 0.06);
+  --tk-v2-otp-wash: rgba(0, 0, 0, 0.03);
+  --tk-v2-otp-shine: rgba(255, 255, 255, 0.82);
+  --tk-v2-otp-accent: var(--tk-v2-accent-ink);
+  --tk-v2-otp-focus: var(--tk-v2-ring);
+  --tk-v2-otp-danger: #e5484d;
+  --tk-v2-otp-success: #1a9a52;
+  --tk-v2-otp-danger-tint: rgba(229, 72, 77, 0.08);
+  --tk-v2-otp-success-tint: rgba(26, 154, 82, 0.08);
+  /* Strokes are shadows: a 0.5px hairline plus a soft lift */
+  --tk-v2-otp-lift: 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --tk-v2-otp-shadow: 0 0 0 0.5px var(--tk-v2-otp-line), var(--tk-v2-otp-lift);
+  --tk-v2-otp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+#omni-ticket-reference .tk-v2 {
+  --tk-v2-channel-whatsapp-ink: #177a45;
+  --tk-v2-channel-whatsapp-surface: #ecfdf3;
+  --tk-v2-channel-whatsapp-border: #d3f4df;
+  --tk-v2-channel-instagram-ink: #b73167;
+  --tk-v2-channel-instagram-surface: #fff1f6;
+  --tk-v2-channel-instagram-border: #ffe0eb;
+  --tk-v2-channel-messenger-ink: #1559ce;
+  --tk-v2-channel-messenger-surface: #eef4ff;
+  --tk-v2-channel-messenger-border: #dde9ff;
+  --tk-v2-channel-telegram-ink: #1376a1;
+  --tk-v2-channel-telegram-surface: #edf8fd;
+  --tk-v2-channel-telegram-border: #d4edf9;
+  --tk-v2-channel-email-ink: var(--tk-palette-gold-ink);
+  --tk-v2-channel-email-surface: #f4ecdc;
+  --tk-v2-channel-email-border: #e7d9ba;
+  --tk-v2-channel-chat-ink: var(--tk-palette-charcoal);
+  --tk-v2-channel-chat-surface: #f1f5f9;
+  --tk-v2-channel-chat-border: #dcd9cf;
+}
+#omni-ticket-reference .tk-v2, #omni-ticket-reference .tk-v2-shell {
+    --tk-v2-shell-overlay: rgb(25 28 27 / .2);
+    --tk-v2-shell-header: 48px;
+    --tk-v2-shell-rail: 56px;
+    --tk-v2-shell-menu: 240px;
+    --tk-v2-shell-menu-shadow: 12px 0 40px 8px rgb(15 23 42 / .15);
+    --tk-v2-shell-context: 280px;
+    --tk-v2-inbox-list-width: 320px;
+    --tk-v2-inbox-aside-width: 360px;
+    --tk-v2-chat-incoming: #f1f5f9;
+    --tk-v2-chat-outgoing: var(--tk-v2-primary);
+    --tk-v2-chat-on-outgoing: var(--tk-v2-on-primary);
+    --tk-v2-shell-sidebar: #f8fafc;
+    --tk-v2-success: var(--tk-success);
+    --tk-v2-warning: var(--tk-warning);
+}
+#omni-ticket-reference .tk-v2 {
+    font-family: var(--tk-v2-font);
+    font-size: var(--tk-v2-text-base);
+    line-height: 1.5;
+    color: var(--tk-v2-text);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+}
+#omni-ticket-reference .tk-v2 :where(h1 { margin: 0; }
+#omni-ticket-reference .tk-v2 :focus-visible { outline: 2px solid var(--tk-v2-focus); outline-offset: 3px; }
+#omni-ticket-reference .tk-v2 :where(button { -webkit-tap-highlight-color: transparent; }
+#omni-ticket-reference .tk-v2 :where(button { font: inherit; }
+#omni-ticket-reference .tk-v2 :where(button { touch-action: manipulation; }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tk-v2-space-1);
+    padding: 2px 10px;
+    border-radius: var(--tk-v2-radius-pill);
+    font-size: var(--tk-v2-text-xs);
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-badge--count {
+    background: var(--tk-v2-danger);
+    color: var(--tk-v2-on-primary);
+    min-width: 20px;
+    justify-content: center;
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel-wadah {
+    border: 1px solid var(--tk-v2-border-soft);
+    border-radius: var(--tk-v2-radius-lg);
+    background: var(--tk-v2-surface);
+    overflow: hidden;
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel-gulir {
+    overflow-x: auto;
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--tk-v2-text-base);
+    font-variant-numeric: tabular-nums;
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel td {
+    padding: 14px var(--tk-v2-space-4);
+    vertical-align: middle;
+    text-align: left;
+    white-space: nowrap;
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel thead th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: var(--tk-v2-text-sm);
+    font-weight: 600;
+    color: var(--tk-v2-muted);
+    border-bottom: 1px solid var(--tk-v2-border-soft);
+    background: var(--tk-v2-surface);
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel tbody tr + tr td {
+    border-top: 1px solid var(--tk-v2-border-soft);
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel tbody tr:hover {
+    background: var(--tk-v2-subtle);
+}
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel td { padding-left: 12px; padding-right: 12px; }
+#omni-ticket-reference .tk-v2 :is(input[type='checkbox'] { accent-color: var(--tk-v2-primary); }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel-wadah { border: 1px solid var(--tk-v2-border-soft); border-radius: 10px; overflow: hidden; box-shadow: none; }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel-gulir { overflow-x: auto; max-width: 100%; }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel { font-size: 13px; border-collapse: collapse; width: 100%; }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel th { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; color: var(--tk-v2-muted); background: var(--tk-v2-subtle); }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel :is(th { padding: 12px 16px; border-bottom: 1px solid var(--tk-v2-border-soft); }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-tabel td { color: var(--tk-v2-text); background: var(--tk-v2-surface); }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 500; line-height: 16px; }
+#omni-ticket-reference .tk-v2 .tk-v2-admin-badge--count { background: var(--tk-v2-counter-surface); color: var(--tk-v2-counter-text); font-weight: 650; font-variant-numeric: tabular-nums; }
+#omni-ticket-reference .tk-v2-shell { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--tk-v2-subtle); }
+#omni-ticket-reference .tk-v2-shell__body { display: flex; flex: 1; min-height: 0; }
+#omni-ticket-reference .tk-v2-shell__frame { flex: 1; min-width: 0; min-height: 0; display: flex; margin: 0 8px 8px 0; border: 1px solid var(--tk-v2-border-soft); border-radius: 12px; background: var(--tk-v2-surface); overflow: hidden; }
+#omni-ticket-reference .tk-v2-shell__page { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+#omni-ticket-reference .tk-v2-shell__content { flex: 1; min-height: 0; overflow: auto; padding: 24px; }
+#omni-ticket-reference .tk-v2.tk-v2-shell__page-heading { padding: 20px 24px 16px; border-bottom: 1px solid var(--tk-v2-border-soft); }
+#omni-ticket-reference .tk-v2.tk-v2-shell__page-heading h1 { font-size: 20px; font-weight: 550; letter-spacing: -.5px; }
+#omni-ticket-reference .tk-v2.tk-v2-shell__page-heading p { font-size: 12px; margin-top: 4px; color: var(--tk-v2-muted); }
+#omni-ticket-reference .tk-v2.tk-v2-shellbar { height: var(--tk-v2-shell-header); flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 0; }
+#omni-ticket-reference .tk-v2 .tk-v2-shellbar__location { font-size: 12px; color: var(--tk-v2-muted); padding-left: 0; }
+#omni-ticket-reference .tk-v2 .tk-v2-shellbar__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+#omni-ticket-reference .tk-v2.tk-v2-rail { height: 100%; width: var(--tk-v2-shell-rail); display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 8px; z-index: 35; }
+#omni-ticket-reference .tk-v2 .tk-v2-rail__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; width: 100%; min-height: 40px; flex-shrink: 0; border-radius: 8px; text-decoration: none; color: var(--tk-v2-muted); }
+#omni-ticket-reference .tk-v2 .tk-v2-rail__item > svg { flex-shrink: 0; }
+#omni-ticket-reference .tk-v2-rail form > button.tk-v2-rail__item { border: 0; background: none; font: inherit; cursor: pointer; }
+#omni-ticket-reference .tk-v2 .tk-v2-rail__item:hover { background: var(--tk-v2-border-soft); color: var(--tk-v2-text); }
+#omni-ticket-reference .tk-v2 .tk-v2-rail__item[aria-current='page'] { background: var(--tk-v2-navigation-active-surface); color: var(--tk-v2-text); box-shadow: var(--tk-v2-shadow-input); }
+#omni-ticket-reference .tk-v2 .tk-v2-shellbar__leading { display: flex; align-items: center; gap: 6px; padding: 0 10px; flex-shrink: 0; height: 100%; border-right: 1px solid var(--tk-v2-border-soft); }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; max-width: 100%; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-width: 0; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid__toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; min-width: 0; margin-inline-start: auto; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table { min-width: 0; max-width: 100%; overflow: hidden; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table__scroll:focus-visible { outline: 1px solid var(--tk-v2-focus); outline-offset: -2px; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table :is(th { padding: 8px 12px; vertical-align: middle; border-inline-end: 1px solid var(--tk-v2-border-soft); border-bottom: 1px solid var(--tk-v2-border-soft); }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table th { text-align: start; white-space: nowrap; color: var(--tk-v2-muted); font-size: 12px; font-weight: 500; background: var(--tk-v2-subtle); }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table tr:last-child td { border-bottom: 0; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table tbody tr:focus-within td { background: var(--tk-v2-subtle); }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-identity { display: grid; gap: 3px; min-width: 140px; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-identity__primary { font-weight: 550; color: var(--tk-v2-text); text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
+#omni-ticket-reference .tk-v2 a.tk-v2-data-grid-identity__primary:hover { text-decoration: underline; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-identity__secondary { font-size: 12px; color: var(--tk-v2-muted); overflow-wrap: anywhere; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid__label { font-size: 14px; font-weight: 550; color: var(--tk-v2-text); }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table :is(th { border-inline-end: 0; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table :is(th { width: 1%; padding-inline: 16px; white-space: nowrap; text-align: end; }
+#omni-ticket-reference .tk-v2 .tk-v2-data-grid-table .tk-v2-admin-tabel thead th { background: var(--tk-v2-subtle); }
+#omni-ticket-reference .tk-v2-shell {height:auto;min-height:620px}
+#omni-ticket-reference .tk-v2-shell__frame {margin-inline-start:0}
+#omni-ticket-reference .tk-v2.tk-v2-rail {position:relative;display:flex;inset:auto;height:auto}
+#omni-ticket-reference .tk-v2-shellbar__leading {padding-inline:12px}
+#omni-ticket-reference .tk-v2-shellbar__actions {padding-inline-end:12px}
+#omni-ticket-reference .tk-v2-shell__content {min-width:0;overflow:visible}
+
+#omni-ticket-reference { color-scheme: light; font-family: system-ui, sans-serif; }
+#omni-ticket-reference * { box-sizing: border-box; }
+#omni-ticket-reference .tk-v2-shell { height: auto; min-height: 530px; }
+#omni-ticket-reference .tk-v2-shell__frame { min-width: 0; margin-inline-start: 0; }
+#omni-ticket-reference .tk-v2.tk-v2-rail { position: relative; display: flex; flex: 0 0 56px; inset: auto; height: auto; }
+#omni-ticket-reference .tk-v2-shellbar__leading, #omni-ticket-reference .tk-v2-shellbar__actions { padding-inline: 12px; }
+#omni-ticket-reference .tk-v2-rail__item svg { width: 17px; height: 17px; }
+#omni-ticket-reference .tk-v2-shell__content { min-width: 0; overflow: visible; }
+#omni-ticket-reference .tk-v2-data-grid-table__scroll { overflow-x: auto; }
+#omni-ticket-reference .tk-v2-admin-tabel { min-width: 650px; }
+#omni-ticket-reference .tk-v2-admin-tabel th:first-child { width: 42px; }
+#omni-ticket-reference .tk-v2-data-grid-identity { min-width: 125px; }
+#omni-ticket-reference .tk-v2-status { display: inline-block; border-radius: 5px; padding: 2px 6px; font-size: 12px; white-space: nowrap; background: #f3f4f4; }
+#omni-ticket-reference .tk-v2-status--warning { color: #654718; }
+#omni-ticket-reference .tk-v2-status--success { color: #166534; }
+#omni-ticket-reference .tk-v2-status--danger { color: #a82018; background: #fff0ef; }
+@media (max-width:600px) {
+  #omni-ticket-reference .tk-v2.tk-v2-rail { display: none; }
+  #omni-ticket-reference .tk-v2-shell__frame { margin-inline-start: 8px; }
+  #omni-ticket-reference .tk-v2-shell__content { padding: 12px; }
+  #omni-ticket-reference .tk-v2-shellbar__location { display: none; }
+}
+</style>
+<div id="omni-ticket-reference">
+<div class="tk-v2-shell">
+<header class="tk-v2 tk-v2-shellbar">
+<div class="tk-v2-shellbar__leading"><strong>Haluva Omnichannel</strong></div><span class="tk-v2-shellbar__location">Semua Tiket</span>
+<div class="tk-v2-shellbar__actions"><span class="tk-v2-status tk-v2-status--success">● Online</span></div>
+</header>
+<div class="tk-v2-shell__body">
+<nav class="tk-v2 tk-v2-rail" aria-label="Navigasi workspace"><span class="tk-v2-rail__item" aria-label="Menu" ><i data-lucide="menu" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Beranda" ><i data-lucide="house" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Inbox" ><i data-lucide="messages-square" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Semua Tiket" aria-current="page"><i data-lucide="list" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Kontak" ><i data-lucide="contact" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Bot" ><i data-lucide="bot" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Otomasi" ><i data-lucide="zap" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Pengaturan" ><i data-lucide="settings" aria-hidden="true"></i></span></nav>
+<div class="tk-v2-shell__frame"><div class="tk-v2-shell__page">
+<div class="tk-v2 tk-v2-shell__page-heading"><h1>Semua Tiket</h1><p>Daftar seluruh percakapan tim — cari, saring, dan pantau statusnya.</p></div>
+<main class="tk-v2 tk-v2-shell__content">
+<section class="tk-v2-data-grid" aria-label="Daftar tiket">
+<header class="tk-v2-data-grid__header"><span class="tk-v2-data-grid__label">Daftar tiket</span><div class="tk-v2-data-grid__toolbar"><span class="tk-v2-admin-badge tk-v2-admin-badge--count">3 belum dibaca</span></div></header>
+<div class="tk-v2-admin-tabel-wadah tk-v2-data-grid-table"><div class="tk-v2-admin-tabel-gulir tk-v2-data-grid-table__scroll" role="region" aria-label="Tabel tiket">
+<table class="tk-v2-admin-tabel" aria-label="Tabel tiket"><thead><tr><th scope="col" aria-label="Pilihan"></th><th scope="col">Kontak</th><th scope="col">Layanan</th><th scope="col">Status</th><th scope="col">SLA</th><th scope="col">Agen</th><th scope="col">Baru</th><th scope="col">Pesan terakhir</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Ayu Prameswari"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Ayu Prameswari</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 101</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td><span class="tk-v2-admin-badge tk-v2-admin-badge--count">1</span></td><td>2 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Bagas Saputra"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Bagas Saputra</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 102</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>3 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Citra Anggraini"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Citra Anggraini</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 103</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>4 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Dian Pratama"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Dian Pratama</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 104</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td><span class="tk-v2-admin-badge tk-v2-admin-badge--count">1</span></td><td>5 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Fajar Nugraha"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Fajar Nugraha</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 105</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>6 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Intan Sari"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Intan Sari</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 106</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>7 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Nadia Putri"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Nadia Putri</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 107</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td><span class="tk-v2-admin-badge tk-v2-admin-badge--count">1</span></td><td>8 jam yang lalu</td></tr>
+<tr><td><input type="checkbox" aria-label="Pilih tiket Raka Aditya"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Raka Aditya</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 108</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--danger">Terlampaui</span></td><td>Belum ditugaskan</td><td></td><td>9 jam yang lalu</td></tr>
+</tbody></table></div></div></section>
+</main></div></div></div></div></div>
+</body></html>
