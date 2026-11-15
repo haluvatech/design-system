@@ -1,4 +1,6 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semua Tiket · Haluvatech Design System</title><style>body{margin:0;background:#f5f5f4}body>a{display:inline-block;margin:12px;color:#164f38;font:14px system-ui}</style><body><a href="index.html#data">← Kembali ke katalog</a><style>
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semua Tiket · Haluvatech Design System</title><style>body{margin:0;background:#f5f5f4}body>a{display:inline-block;margin:12px;color:#164f38;font:14px system-ui}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<style>
 #omni-ticket-reference {
     --tk-font-sans: var(--font-geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
     /* Haluva brand primitives, verified against haluva.tech (20 October 2026).
@@ -405,29 +407,670 @@
   #omni-ticket-reference .tk-v2-shellbar__location { display: none; }
 }
 </style>
+<body>
+<style>
+/* Composed operational lists: controls and pagination never share table scrolling. */
+.tk-v2 .tk-v2-data-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; max-width: 100%; }
+.tk-v2 .tk-v2-data-grid__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-width: 0; }
+.tk-v2 .tk-v2-data-grid__tabs { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-x: auto; }
+.tk-v2 .tk-v2-data-grid__toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; min-width: 0; margin-inline-start: auto; }
+.tk-v2 .tk-v2-data-grid__search { min-width: 0; width: 100%; }
+.tk-v2 .tk-v2-data-grid__filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; min-width: 0; }
+.tk-v2 .tk-v2-data-grid__filters > * { min-width: 0; max-width: 100%; }
+.tk-v2 .tk-v2-data-grid__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: 4px; }
+.tk-v2 .tk-v2-data-grid__active-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tk-v2 .tk-v2-data-grid__selection { position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 31; width: max-content; max-width: min(720px, calc(100vw - 48px)); max-height: min(180px, calc(100dvh - 48px)); overflow: auto; box-shadow: var(--tk-v2-shell-menu-shadow); display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; border: 1px solid var(--tk-v2-border); border-radius: var(--tk-v2-radius); background: var(--tk-v2-surface); color: var(--tk-v2-text); font-size: 13px; }
+.tk-v2 .tk-v2-data-grid__summary { font-size: 12px; color: var(--tk-v2-muted); }
+.tk-v2 .tk-v2-data-grid__footer { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 12px; color: var(--tk-v2-muted); }
+.tk-v2 .tk-v2-data-grid-search { min-width: 0; }
+.tk-v2 .tk-v2-data-grid-search .tk-v2-field__heading { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tk-v2 .tk-v2-data-grid-table { min-width: 0; max-width: 100%; overflow: hidden; }
+.tk-v2 .tk-v2-data-grid-table__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.tk-v2 .tk-v2-data-grid-table__scroll:focus-visible { outline: 1px solid var(--tk-v2-focus); outline-offset: -2px; }
+.tk-v2 .tk-v2-data-grid-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.tk-v2 .tk-v2-data-grid-table :is(th,td) { padding: 8px 12px; vertical-align: middle; border-inline-end: 1px solid var(--tk-v2-border-soft); border-bottom: 1px solid var(--tk-v2-border-soft); }
+.tk-v2 .tk-v2-data-grid-table th { text-align: start; white-space: nowrap; color: var(--tk-v2-muted); font-size: 12px; font-weight: 500; background: var(--tk-v2-subtle); }
+.tk-v2 .tk-v2-data-grid-table tr:last-child td { border-bottom: 0; }
+.tk-v2 .tk-v2-data-grid-table tbody tr:focus-within td { background: var(--tk-v2-subtle); }
+.tk-v2 .tk-v2-data-grid-identity { display: grid; gap: 3px; min-width: 140px; }
+.tk-v2 .tk-v2-data-grid-identity__primary { font-weight: 550; color: var(--tk-v2-text); text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
+.tk-v2 a.tk-v2-data-grid-identity__primary:hover { text-decoration: underline; }
+.tk-v2 .tk-v2-data-grid-identity__secondary { font-size: 12px; color: var(--tk-v2-muted); overflow-wrap: anywhere; }
+.tk-v2 .tk-v2-data-grid-category { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; border: 1px solid var(--tk-v2-border-soft); border-radius: var(--tk-v2-radius-pill); font-size: 12px; line-height: 1.5; white-space: nowrap; color: var(--tk-v2-text); }
+.tk-v2 .tk-v2-data-grid-category__dot { display: inline-block; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--tk-v2-muted); }
+.tk-v2 .tk-v2-data-grid-category--info .tk-v2-data-grid-category__dot { background: var(--tk-v2-info); }
+.tk-v2 .tk-v2-data-grid-category--success .tk-v2-data-grid-category__dot { background: var(--tk-v2-success); }
+.tk-v2 .tk-v2-data-grid-category--warning .tk-v2-data-grid-category__dot { background: var(--tk-v2-warning); }
+.tk-v2 .tk-v2-data-grid-category--danger .tk-v2-data-grid-category__dot { background: var(--tk-v2-danger); }
+.tk-v2 .tk-v2-data-grid-number { display: block; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-v2 .tk-v2-data-grid-state { display: grid; justify-items: center; gap: 8px; padding: 32px 16px; text-align: center; white-space: normal; color: var(--tk-v2-muted); }
+.tk-v2 .tk-v2-data-grid-state strong { font-size: 14px; font-weight: 550; color: var(--tk-v2-text); }
+.tk-v2 .tk-v2-data-grid-state p { font-size: 13px; margin: 0; max-width: 48ch; }
+@media(max-width: 600px) {
+ .tk-v2 .tk-v2-data-grid__tabs { flex-basis: 100%; }
+ .tk-v2 .tk-v2-data-grid__selection { bottom: max(16px, env(safe-area-inset-bottom)); inset-inline: 16px; width: auto; max-width: none; }
+ .tk-v2 .tk-v2-data-grid__filters { flex: 1 1 100%; }
+ .tk-v2 .tk-v2-data-grid__filters > * { flex: 1 1 140px; }
+ .tk-v2 .tk-v2-data-grid__actions { margin-inline-start: 0; }
+}
+
+.tk-v2 .tk-v2-data-grid-table .tk-v2-data-grid-cell--number { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-v2 th.tk-v2-data-grid-cell--number .tk-v2-admin-tabel__sort { justify-content: end; width: 100%; }
+.tk-v2 .tk-v2-data-grid__sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Selection summary and actions occupy separate rows. */
+.tk-v2 .tk-v2-data-grid__selection > * { min-width: 0; max-width: 100%; }
+.tk-v2 .tk-v2-data-grid__selection > .tk-v2-admin-notice { width: 100%; flex-wrap: wrap; border: 0; padding: 0; background: transparent; }
+.tk-v2 .tk-v2-data-grid__selection .tk-v2-admin-notice__body { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.tk-v2 .tk-v2-data-grid__selection .tk-v2-admin-notice__action { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+
+.tk-v2 .tk-v2-data-grid--selected { padding-bottom: 220px; }
+.tk-v2 .tk-v2-data-grid-control { display: inline-flex; }
+.tk-v2 .tk-v2-data-grid-control__panel { position: fixed; z-index: 32; width: min(336px, calc(100vw - 32px)); overflow-y: auto; padding: 16px; border: 1px solid var(--tk-v2-border); border-radius: var(--tk-v2-radius); background: var(--tk-v2-surface); box-shadow: var(--tk-v2-shell-menu-shadow); }
+.tk-v2 .tk-v2-data-grid-control__panel .tk-v2-data-grid__filters { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.tk-v2 .tk-v2-data-grid-control__panel .tk-v2-admin-crud__filter { max-width: none; width: 100%; }
+.tk-v2 .tk-v2-data-grid-control__heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 13px; }
+.tk-v2 .tk-v2-data-grid-control__heading strong { font-weight: 550; }
+.tk-v2 .tk-v2-data-grid-ordering { display: grid; gap: 4px; }
+.tk-v2 .tk-v2-data-grid-ordering__option { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: start; }
+.tk-v2 .tk-v2-data-grid-ordering__option[aria-pressed='true'] { background: var(--tk-v2-navigation-active-surface); }
+.tk-v2 .tk-v2-data-grid-ordering__hint { font-size: 12px; color: var(--tk-v2-muted); }
+
+.tk-v2 .tk-v2-data-grid__label { font-size: 14px; font-weight: 550; color: var(--tk-v2-text); }
+.tk-v2 .tk-v2-data-grid-table :is(th,td):last-child { border-inline-end: 0; }
+.tk-v2 .tk-v2-data-grid-table :is(th,td).tk-v2-data-grid-cell--actions { width: 1%; padding-inline: 16px; white-space: nowrap; text-align: end; }
+.tk-v2 .tk-v2-data-grid-cell--description { min-width: 240px; max-width: 32rem; white-space: normal; overflow-wrap: anywhere; }
+.tk-v2 .tk-v2-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: max-content; min-width: 0; margin-inline-start: auto; }
+.tk-v2 .tk-v2-row-actions > form { display: inline-flex; margin: 0; }
+.tk-v2 .tk-v2-row-action { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 4px 8px; border: 0; border-radius: var(--tk-v2-radius-sm); background: transparent; color: var(--tk-v2-text); font: inherit; font-size: 12px; line-height: 20px; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.tk-v2 .tk-v2-row-action > svg { flex: 0 0 16px; }
+.tk-v2 .tk-v2-row-action:hover { background: var(--tk-v2-subtle); }
+.tk-v2 .tk-v2-row-action[data-tone='info'] { color: var(--tk-v2-info); }
+.tk-v2 .tk-v2-row-action[data-tone='info']:hover { background: var(--tk-v2-info-soft); }
+.tk-v2 .tk-v2-row-action[data-tone='success'] { color: var(--tk-v2-success); }
+.tk-v2 .tk-v2-row-action[data-tone='success']:hover { background: var(--tk-v2-success-soft); }
+.tk-v2 .tk-v2-row-action[data-tone='warning'] { color: var(--tk-v2-warning); }
+.tk-v2 .tk-v2-row-action[data-tone='warning']:hover { background: var(--tk-v2-warning-soft); }
+.tk-v2 .tk-v2-row-action[data-tone='danger'] { color: var(--tk-v2-danger); }
+.tk-v2 .tk-v2-row-action[data-tone='danger']:hover { background: var(--tk-v2-danger-soft); }
+.tk-v2 .tk-v2-row-action:focus-visible { outline: 2px solid var(--tk-v2-focus); outline-offset: 1px; }
+.tk-v2 .tk-v2-row-action:disabled { opacity: .5; cursor: not-allowed; }
+.tk-v2 .tk-v2-row-action-menu { display: inline-flex; }
+.tk-v2 .tk-v2-row-action-menu__trigger { gap: 8px; }
+.tk-v2 .tk-v2-row-action-menu__panel { position: fixed; z-index: 32; display: grid; gap: 2px; width: min(224px, calc(100vw - 32px)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--tk-v2-border); border-radius: var(--tk-v2-radius); background: var(--tk-v2-surface); box-shadow: var(--tk-v2-shell-menu-shadow); }
+.tk-v2 .tk-v2-row-action-menu__panel .tk-v2-row-action { width: 100%; justify-content: flex-start; font-size: 13px; min-height: 32px; white-space: normal; text-align: start; }
+@media (max-width: 640px) {
+ .tk-v2 .tk-v2-row-action { min-height: 32px; }
+}
+.tk-v2 .tk-v2-data-grid-ordering__option { border: 0; background: transparent; color: var(--tk-v2-text); border-radius: var(--tk-v2-radius-sm); padding: 8px; min-height: 32px; font: inherit; font-size: 13px; cursor: pointer; }
+.tk-v2 .tk-v2-data-grid-ordering__option:hover { background: var(--tk-v2-subtle); }
+.tk-v2 .tk-v2-data-grid-ordering__option:focus-visible { outline: 1px solid var(--tk-v2-focus); outline-offset: 1px; }
+.tk-v2 .tk-v2-data-grid-ordering__option:disabled { cursor: default; }
+.tk-v2 .tk-v2-data-grid-ordering__direction--desc { transform: rotate(180deg); }
+
+.tk-v2 .tk-v2-data-grid-selection { display: grid; gap: 12px; }
+.tk-v2 .tk-v2-data-grid-selection__summary { line-height: 1.5; overflow-wrap: anywhere; color: var(--tk-v2-text); }
+.tk-v2 .tk-v2-data-grid-selection__summary strong { font-weight: 600; }
+.tk-v2 .tk-v2-data-grid-selection__scope { color: var(--tk-v2-muted); }
+.tk-v2 .tk-v2-data-grid-selection__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tk-v2 .tk-v2-data-grid-pagination { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.tk-v2 .tk-v2-data-grid-pagination__summary { margin-inline-end: auto; }
+.tk-v2 .tk-v2-data-grid-pagination__size { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tk-v2 .tk-v2-data-grid-pagination__size .tk-v2-select-control { min-width: 68px; }
+.tk-v2 .tk-v2-data-grid-pagination__pages { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tk-v2 .tk-v2-data-grid-pagination__page { min-width: 28px; font-variant-numeric: tabular-nums; }
+.tk-v2 .tk-v2-data-grid-pagination__page[aria-current='page'] { background: var(--tk-v2-navigation-active-surface); color: var(--tk-v2-text); font-weight: 600; }
+.tk-v2 .tk-v2-data-grid-pagination__ellipsis { padding: 0 4px; }
+
+/* Override the older table header fill without changing numeric alignment. */
+.tk-v2 .tk-v2-data-grid-table .tk-v2-admin-tabel thead th { background: var(--tk-v2-subtle); }
+
+/* The same actions remain mounted: text desktop, icons tablet, disclosure mobile. */
+.tk-v2 .tk-v2-row-action-menu__ellipsis { display: none; }
+.tk-v2 .tk-v2-row-action-menu__panel[data-inline='true'] { position: static; display: flex; align-items: center; gap: 4px; width: auto; max-height: none; overflow: visible; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.tk-v2 .tk-v2-row-action-menu__panel[data-inline='true'] > form { display: inline-flex; margin: 0; }
+.tk-v2 .tk-v2-row-action-menu__panel[data-inline='true'] .tk-v2-row-action { width: auto; justify-content: center; font-size: 12px; min-height: 28px; white-space: nowrap; }
+@media (max-width: 1024px) {
+ .tk-v2 .tk-v2-row-action-menu__trigger { width: 32px; min-height: 32px; padding: 8px; }
+ .tk-v2 .tk-v2-row-action-menu__caption, .tk-v2 .tk-v2-row-action-menu__chevron { display: none; }
+ .tk-v2 .tk-v2-row-action-menu__ellipsis { display: block; }
+ .tk-v2 .tk-v2-row-action-menu__panel[data-inline='true'] .tk-v2-row-action { width: 32px; min-height: 32px; padding: 8px; }
+ .tk-v2 .tk-v2-row-action-menu__panel[data-inline='true'] .tk-v2-row-action__label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+[hidden]{display:none!important}
+#omni-ticket-reference{--font-geist:Geist,system-ui,sans-serif}body{font-family:Geist,system-ui,sans-serif}
+.back{display:inline-flex;align-items:center;gap:6px;color:#654718;font-weight:550;text-decoration:none}
+.back svg,.preview-icon svg,.preview-sort svg {width:16px;height:16px;flex:none}
+#omni-ticket-reference .tk-v2-shellbar__leading{display:flex;align-items:center;gap:8px}
+.preview-mark{display:grid;place-items:center;width:24px;height:24px;background:#f5f3ed;border-radius:6px}
+.preview-sample{color:#475569;font-size:12px;white-space:nowrap}
+.preview-icon,.preview-button{font:inherit;min-height:28px;min-width:28px;display:inline-flex;justify-content:center;align-items:center;padding:4px 8px;background:transparent;color:#191c1b;border:1px solid transparent;border-radius:6px;cursor:pointer;line-height:1.35}
+.preview-icon:hover,.preview-button:hover{background:#f5f5f5;border-color:#e2e8f0}
+.preview-button.secondary{border-color:#cbd5e1}
+.preview-icon:disabled{opacity:.5;cursor:default}
+.preview-sort{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}
+.tk-v2 :focus-visible,.back:focus-visible{outline:2px solid #654718;outline-offset:2px}
+.tk-v2 .tk-v2-data-grid-control__panel{margin:0;box-sizing:border-box;color:#191c1b;background:#fff;border-color:#e2e8f0;border-radius:8px;box-shadow:0 8px 32px #191c1b26}
+.tk-v2 .tk-v2-data-grid-control__panel[popover]:not(:popover-open){display:none}
+.preview-field{display:grid;gap:4px;min-width:0;font-weight:500}
+.preview-field input,.preview-field select,#size{font:inherit;min-height:32px;border:1px solid #a6b1be;border-radius:8px;padding:3px 8px;background:#fff;color:#191c1b;min-width:0}
+.preview-field input[type="search"]{width:100%}
+#omni-ticket-reference .tk-v2-admin-tabel{min-width:740px}
+#omni-ticket-reference .tk-v2-admin-tabel th:first-child{width:42px}
+#omni-ticket-reference .tk-v2-admin-tabel tr.is-selected{background:#e9eef5}
+.tk-v2-data-grid-table input[type="checkbox"],#unassigned{accent-color:#191c1b}
+#omni-ticket-reference .tk-v2-admin-tabel__kaki{border-top:1px solid #e2e8f0}
+#pages{display:flex;gap:4px}.tk-v2-status--info{color:#1d4ed8;background:#eff6ff}
+#omni-ticket-reference .tk-v2-data-grid__selection{z-index:31}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){#omni-ticket-reference .tk-v2-shellbar__location{display:none}.tk-v2-data-grid__header{row-gap:6px}.tk-v2-data-grid__footer{padding-inline:8px!important}.tk-v2-data-grid-pagination__size{white-space:normal}.preview-icon,.preview-button{min-height:36px;min-width:36px}}
+</style><!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<a class="back" href="./index.html#data-grid"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m15 18-6-6 6-6" /></svg> Katalog komponen</a>
 <div id="omni-ticket-reference">
-<div class="tk-v2-shell">
-<header class="tk-v2 tk-v2-shellbar">
-<div class="tk-v2-shellbar__leading"><strong>Haluva Omnichannel</strong></div><span class="tk-v2-shellbar__location">Semua Tiket</span>
-<div class="tk-v2-shellbar__actions"><span class="tk-v2-status tk-v2-status--success">● Online</span></div>
-</header>
-<div class="tk-v2-shell__body">
-<nav class="tk-v2 tk-v2-rail" aria-label="Navigasi workspace"><span class="tk-v2-rail__item" aria-label="Menu" ><i data-lucide="menu" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Beranda" ><i data-lucide="house" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Inbox" ><i data-lucide="messages-square" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Semua Tiket" aria-current="page"><i data-lucide="list" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Kontak" ><i data-lucide="contact" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Bot" ><i data-lucide="bot" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Otomasi" ><i data-lucide="zap" aria-hidden="true"></i></span><span class="tk-v2-rail__item" aria-label="Pengaturan" ><i data-lucide="settings" aria-hidden="true"></i></span></nav>
-<div class="tk-v2-shell__frame"><div class="tk-v2-shell__page">
-<div class="tk-v2 tk-v2-shell__page-heading"><h1>Semua Tiket</h1><p>Daftar seluruh percakapan tim — cari, saring, dan pantau statusnya.</p></div>
-<main class="tk-v2 tk-v2-shell__content">
-<section class="tk-v2-data-grid" aria-label="Daftar tiket">
-<header class="tk-v2-data-grid__header"><span class="tk-v2-data-grid__label">Daftar tiket</span><div class="tk-v2-data-grid__toolbar"><span class="tk-v2-admin-badge tk-v2-admin-badge--count">3 belum dibaca</span></div></header>
-<div class="tk-v2-admin-tabel-wadah tk-v2-data-grid-table"><div class="tk-v2-admin-tabel-gulir tk-v2-data-grid-table__scroll" role="region" aria-label="Tabel tiket">
-<table class="tk-v2-admin-tabel" aria-label="Tabel tiket"><thead><tr><th scope="col" aria-label="Pilihan"></th><th scope="col">Kontak</th><th scope="col">Layanan</th><th scope="col">Status</th><th scope="col">SLA</th><th scope="col">Agen</th><th scope="col">Baru</th><th scope="col">Pesan terakhir</th></tr></thead><tbody>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Ayu Prameswari"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Ayu Prameswari</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 101</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td><span class="tk-v2-admin-badge tk-v2-admin-badge--count">1</span></td><td>2 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Bagas Saputra"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Bagas Saputra</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 102</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>3 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Citra Anggraini"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Citra Anggraini</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 103</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>4 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Dian Pratama"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Dian Pratama</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 104</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td><span class="tk-v2-admin-badge tk-v2-admin-badge--count">1</span></td><td>5 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Fajar Nugraha"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Fajar Nugraha</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 105</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>6 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Intan Sari"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Intan Sari</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 106</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td></td><td>7 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Nadia Putri"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Nadia Putri</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 107</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--success">Sesuai target</span></td><td>Belum ditugaskan</td><td><span class="tk-v2-admin-badge tk-v2-admin-badge--count">1</span></td><td>8 jam yang lalu</td></tr>
-<tr><td><input type="checkbox" aria-label="Pilih tiket Raka Aditya"></td><td><div class="tk-v2-data-grid-identity"><strong class="tk-v2-data-grid-identity__primary">Raka Aditya</strong><span class="tk-v2-data-grid-identity__secondary">Kontak 108</span></div></td><td>—</td><td><span class="tk-v2-status tk-v2-status--warning">Terbuka</span></td><td><span class="tk-v2-status tk-v2-status--danger">Terlampaui</span></td><td>Belum ditugaskan</td><td></td><td>9 jam yang lalu</td></tr>
-</tbody></table></div></div></section>
-</main></div></div></div></div></div>
+  <div class="tk-v2-shell">
+    <header class="tk-v2 tk-v2-shellbar">
+      <span class="tk-v2-shellbar__leading"><svg aria-hidden="true" class="preview-mark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="180 199 860 860" ><title id="title">Haluvatech — Momentum</title><desc id="desc">Simbol Momentum Haluvatech dengan bentuk miring, lengkungan terbuka, dan aksen emas yang lebih lebar di kanan atas.</desc><path fill="#191c1b" d="M226 966L513 344C527 309 551 291 586 291H744L604 619C599 630 601 641 612 637C673 591 724 578 783 578C908 578 995 649 995 743C995 780 987 808 972 843L924 966H687L744 829C782 747 728 678 646 678C590 678 552 706 527 760L440 966Z"/><path fill="#b18a45" d="M756 291H874C925 291 956 334 942 374L890 490C870 536 828 565 776 571C716 574 659 589 617 625Z"/></svg><strong>Haluva Omnichannel</strong></span>
+      <span class="tk-v2-shellbar__location">Semua Tiket</span>
+      <div class="tk-v2-shellbar__actions"><span class="preview-sample">Data contoh</span></div>
+    </header>
+    <div class="tk-v2-shell__body">
+      <aside class="tk-v2 tk-v2-rail" aria-label="Contoh navigasi workspace">
+        <span class="tk-v2-rail__item" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg><span class="sr-only">Menu</span></span>
+        <span class="tk-v2-rail__item" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg><span class="sr-only">Beranda</span></span>
+        <span class="tk-v2-rail__item" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg><span class="sr-only">Inbox</span></span>
+        <span class="tk-v2-rail__item" aria-current="page" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></svg><span class="sr-only">Semua Tiket</span></span>
+        <span class="tk-v2-rail__item" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg><span class="sr-only">Kontak</span></span>
+        <span class="tk-v2-rail__item" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg><span class="sr-only">Otomasi</span></span>
+        <span class="tk-v2-rail__item" ><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg><span class="sr-only">Pengaturan</span></span>
+      </aside>
+      <div class="tk-v2-shell__frame"><div class="tk-v2-shell__page">
+        <header class="tk-v2 tk-v2-shell__page-heading"><h1>Semua Tiket</h1><p>Daftar seluruh percakapan tim — cari, saring, dan pantau statusnya.</p></header>
+        <main class="tk-v2 tk-v2-shell__content">
+          <section class="tk-v2-data-grid" aria-label="Daftar tiket">
+            <header class="tk-v2-data-grid__header">
+              <span class="tk-v2-data-grid__label">Daftar tiket</span>
+              <div class="tk-v2-data-grid__toolbar">
+                <div class="tk-v2-data-grid-control">
+  <button type="button" class="preview-icon" popovertarget="ordering" aria-label="Urutkan data" title="Urutkan data" aria-expanded="false"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></svg></button>
+  <div id="ordering" class="tk-v2-data-grid-control__panel" popover aria-labelledby="ordering-label">
+    <div class="tk-v2-data-grid-control__heading"><strong id="ordering-label">Urutkan data</strong><button type="button" class="preview-icon" popovertarget="ordering" popovertargetaction="hide" aria-label="Tutup urutkan data"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
+    <label class="preview-field">Pesan terakhir<select id="order"><option value="newest">Terbaru</option><option value="oldest">Terlama</option></select></label>
+  </div>
+</div>
+                <div class="tk-v2-data-grid-control">
+  <button type="button" class="preview-icon" popovertarget="filters" aria-label="Filter data" title="Filter data" aria-expanded="false"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></svg></button>
+  <div id="filters" class="tk-v2-data-grid-control__panel" popover aria-labelledby="filters-label">
+    <div class="tk-v2-data-grid-control__heading"><strong id="filters-label">Filter data</strong><button type="button" class="preview-icon" popovertarget="filters" popovertargetaction="hide" aria-label="Tutup filter data"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
+    <div class="tk-v2-data-grid__filters"><label class="preview-field">Layanan<select id="service"><option value="">Semua layanan</option><option>Dukungan</option><option>Penjualan</option></select></label><label class="preview-field">Status<select id="status"><option value="">Semua status</option><option>Terbuka</option><option>Menunggu</option><option>Selesai</option></select></label><label class="preview-field">SLA<select id="sla"><option value="">Semua SLA</option><option>Sesuai target</option><option>Terlampaui</option></select></label><label><input type="checkbox" id="unassigned"> Belum ditugaskan</label></div>
+  </div>
+</div>
+                <div class="tk-v2-data-grid-control">
+  <button type="button" class="preview-icon" popovertarget="searching" aria-label="Cari data" title="Cari data" aria-expanded="false"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button>
+  <div id="searching" class="tk-v2-data-grid-control__panel" popover aria-labelledby="searching-label">
+    <div class="tk-v2-data-grid-control__heading"><strong id="searching-label">Cari data</strong><button type="button" class="preview-icon" popovertarget="searching" popovertargetaction="hide" aria-label="Tutup cari data"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
+    <label class="preview-field">Cari daftar tiket<input id="search" type="search" placeholder="Nama kontak atau nomor tiket…"></label>
+  </div>
+</div>
+                <div class="tk-v2-data-grid__actions"><span class="tk-v2-admin-badge tk-v2-admin-badge--count" id="unread"></span></div>
+              </div>
+            </header>
+            <div class="tk-v2-data-grid__active-filters" id="active-filters" hidden></div>
+            <div class="tk-v2-admin-tabel-wadah tk-v2-data-grid-table">
+              <div class="tk-v2-admin-tabel-gulir tk-v2-data-grid-table__scroll" role="region" aria-label="Tabel tiket" tabindex="0">
+                <table class="tk-v2-admin-tabel" aria-label="Tabel tiket">
+                  <thead><tr>
+                    <th scope="col"><input type="checkbox" id="select-page" aria-label="Pilih semua tiket di halaman ini"></th>
+                    <th scope="col">Kontak</th><th scope="col">Layanan</th><th scope="col">Status</th><th scope="col">SLA</th><th scope="col">Agen</th><th scope="col" class="tk-v2-data-grid-cell--number">Baru</th>
+                    <th scope="col" id="order-heading" aria-sort="descending"><button type="button" id="sort-message" class="tk-v2-admin-tabel__sort preview-sort" aria-label="Urutkan pesan terakhir">Pesan terakhir <svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></svg></button></th>
+                  </tr></thead>
+                  <tbody id="tickets"></tbody>
+                </table>
+              </div>
+              <footer class="tk-v2-admin-tabel__kaki tk-v2-data-grid__footer">
+                <div class="tk-v2-data-grid-pagination">
+                  <span class="tk-v2-data-grid-pagination__summary" id="range" role="status"></span>
+                  <label class="tk-v2-data-grid-pagination__size">Baris per halaman <select id="size"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+                  <div class="tk-v2-data-grid-pagination__pages"><button class="preview-icon" type="button" id="previous" aria-label="Halaman sebelumnya"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m15 18-6-6 6-6" /></svg></button><span id="pages"></span><button class="preview-icon" type="button" id="next" aria-label="Halaman berikutnya"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+><path d="m9 18 6-6-6-6" /></svg></button></div>
+                </div>
+              </footer>
+            </div>
+            <section class="tk-v2-data-grid__selection" id="selection" aria-label="Pilihan tiket" hidden>
+              <div class="tk-v2-data-grid-selection__summary"><strong id="selected-count" role="status"></strong><span class="tk-v2-data-grid-selection__scope"> · pilihan di halaman ini</span></div>
+              <div class="tk-v2-data-grid-selection__actions"><button type="button" class="preview-button secondary" id="cancel-selection">Batalkan pilihan</button></div>
+            </section>
+          </section>
+        </main>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const queryInput = get('search');
+const filters = ['service', 'status', 'sla', 'unassigned'].map(get);
+const order = get('order');
+const selectPage = get('select-page');
+const size = get('size');
+const previous = get('previous');
+const next = get('next');
+const records = [
+  ['Ayu Prameswari','Dukungan','Terbuka','Sesuai target','',1],
+  ['Bagas Saputra','Penjualan','Terbuka','Terlampaui','Nadia',0],
+  ['Citra Anggraini','Dukungan','Menunggu','Sesuai target','Nadia',2],
+  ['Dian Pratama','Penjualan','Selesai','Sesuai target','Raka',0],
+  ['Fajar Nugraha','','Terbuka','Sesuai target','',0],
+  ['Intan Sari','Dukungan','Terbuka','Terlampaui','',2],
+  ['Nadia Putri','Penjualan','Menunggu','Sesuai target','Raka',0],
+  ['Raka Aditya','','Selesai','','Nadia',null],
+  ['Sinta Mahardika dengan nama kontak yang panjang','Dukungan','Terbuka','Sesuai target','',0],
+  ['Tari Amelia','Dukungan','Menunggu','Sesuai target','Nadia',1],
+  ['Vina Hasanah','Penjualan','Terbuka','Terlampaui','Raka',0],
+  ['Yusuf Anthony','Dukungan','Selesai','Sesuai target','Nadia',0],
+  ['Zahra Santoso','','Terbuka','Sesuai target','',1],
+].map(([name, service, status, sla, agent, unread], index) => ({
+  id: 101 + index, name, service, status, sla, agent, unread,
+  stamp: new Date(Date.UTC(2026, 10, 12, 8, 40 - index * 13)),
+}));
+const date = new Intl.DateTimeFormat('id-ID', {
+  dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Jakarta',
+});
+const selected = new Set();
+let page = 1;
+let currentRows = [];
+function cell(value, className = '') {
+  const td = document.createElement('td');
+  if (className) td.className = className;
+  if (value instanceof Node) td.append(value);
+  else td.textContent = value === '' || value === null ? '—' : value;
+  return td;
+}
+function label(value, className) {
+  const span = document.createElement('span');
+  span.className = className;
+  span.textContent = value;
+  return span;
+}
+function makeRow(row) {
+  const tr = document.createElement('tr');
+  const check = document.createElement('input');
+  check.type = 'checkbox';
+  check.dataset.id = row.id;
+  check.checked = selected.has(row.id);
+  check.setAttribute('aria-label', 'Pilih tiket ' + row.name);
+  const identity = document.createElement('div');
+  identity.className = 'tk-v2-data-grid-identity';
+  identity.append(label(row.name, 'tk-v2-data-grid-identity__primary'),
+    label('Tiket #' + row.id, 'tk-v2-data-grid-identity__secondary'));
+  const statusTone = {Terbuka: 'warning', Menunggu: 'info', Selesai: 'success'};
+  const slaTone = row.sla === 'Terlampaui' ? 'danger' : 'success';
+  const timestamp = document.createElement('time');
+  timestamp.dateTime = row.stamp.toISOString();
+  timestamp.textContent = date.format(row.stamp) + ' WIB';
+  tr.append(cell(check), cell(identity), cell(row.service),
+    cell(label(row.status, 'tk-v2-status tk-v2-status--' + statusTone[row.status])),
+    cell(row.sla ? label(row.sla, 'tk-v2-status tk-v2-status--' + slaTone) : ''),
+    cell(row.agent || 'Belum ditugaskan'),
+    cell(row.unread > 0 ? label(row.unread, 'tk-v2-admin-badge tk-v2-admin-badge--count') : row.unread, 'tk-v2-data-grid-cell--number'),
+    cell(timestamp));
+  return tr;
+}
+function resetFilters() {
+  queryInput.value = '';
+  for (const input of filters) {
+    if (input.type === 'checkbox') input.checked = false;
+    else input.value = '';
+  }
+  resetResults();
+}
+function resetResults() {
+  page = 1;
+  selected.clear();
+  render();
+}
+function updateSelection() {
+  get('selection').hidden = selected.size === 0;
+  get('selected-count').textContent = selected.size + ' tiket dipilih';
+  selectPage.checked = currentRows.length > 0 && selected.size === currentRows.length;
+  selectPage.indeterminate = selected.size > 0 && selected.size < currentRows.length;
+  selectPage.disabled = currentRows.length === 0;
+  for (const box of get('tickets').querySelectorAll('input[data-id]')) {
+    box.checked = selected.has(Number(box.dataset.id));
+    box.closest('tr').classList.toggle('is-selected', box.checked);
+  }
+  document.querySelector('.tk-v2-data-grid').classList.toggle('tk-v2-data-grid--selected', selected.size > 0);
+}
+function render() {
+  const term = queryInput.value.trim().toLowerCase();
+  const [service, status, sla, unassigned] = filters;
+  const active = [term && 'Pencarian: ' + queryInput.value.trim(), service.value, status.value,
+    sla.value, unassigned.checked && 'Belum ditugaskan'].filter(Boolean);
+  const result = records.filter(row => [row.name.toLowerCase(), String(row.id)].some(value => value.includes(term))
+    && (!service.value || row.service === service.value)
+    && (!status.value || row.status === status.value)
+    && (!sla.value || row.sla === sla.value)
+    && (!unassigned.checked || !row.agent));
+  if (order.value === 'oldest') result.reverse();
+  const perPage = Number(size.value);
+  if (![10, 25, 50, 100].includes(perPage)) return;
+  const pageCount = Math.max(1, Math.ceil(result.length / perPage));
+  const offset = (page - 1) * perPage;
+  currentRows = result.slice(offset, offset + perPage);
+  const target = get('tickets');
+  target.replaceChildren(...currentRows.map(makeRow));
+  if (!currentRows.length) {
+    const state = document.createElement('div');
+    state.className = 'tk-v2-data-grid-state';
+    const title = document.createElement('strong');
+    title.textContent = active.length ? 'Tidak ada tiket yang cocok' : 'Belum ada tiket';
+    state.append(title, label(active.length ? 'Ubah pencarian atau hapus filter untuk melihat tiket.' : 'Tiket yang masuk akan muncul di sini.', ''));
+    const row = document.createElement('tr');
+    const content = cell(state);
+    content.colSpan = 8;
+    row.append(content);
+    target.append(row);
+  }
+  const activeFilters = get('active-filters');
+  activeFilters.replaceChildren(...active.map(value => label(value, 'tk-v2-data-grid-category')));
+  activeFilters.hidden = active.length === 0;
+  if (active.length) {
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'preview-button secondary';
+    clear.textContent = 'Hapus filter';
+    clear.onclick = () => { resetFilters(); document.querySelector('[popovertarget="filters"]').focus(); };
+    activeFilters.append(clear);
+  }
+  get('unread').textContent = result.reduce((sum, row) => sum + (row.unread || 0), 0) + ' belum dibaca';
+  get('range').textContent = result.length ? (offset + 1) + '–' + (offset + currentRows.length) + ' dari ' + result.length + ' tiket' : '0 tiket';
+  previous.disabled = page === 1;
+  next.disabled = page >= pageCount;
+  const pages = get('pages');
+  pages.replaceChildren();
+  for (let number = 1; number <= pageCount; number++) {
+    const button = document.createElement('button');
+    button.className = 'preview-button tk-v2-data-grid-pagination__page';
+    button.type = 'button';
+    button.textContent = number;
+    button.setAttribute('aria-label', 'Halaman ' + number);
+    if (number === page) button.setAttribute('aria-current', 'page');
+    button.onclick = () => setPage(number);
+    pages.append(button);
+  }
+  get('order-heading').setAttribute('aria-sort', order.value === 'oldest' ? 'ascending' : 'descending');
+  updateSelection();
+}
+function setPage(number) {
+  page = number;
+  selected.clear();
+  render();
+  get('pages').querySelector('[aria-current="page"]').focus();
+}
+function positionPanel(panel, trigger) {
+  const rect = trigger.getBoundingClientRect();
+  const width = panel.offsetWidth;
+  const left = Math.min(Math.max(12, rect.right - width), window.innerWidth - width - 12);
+  panel.style.inset = 'auto';
+  panel.style.left = left + 'px';
+  const above = rect.bottom + panel.offsetHeight + 10 > window.innerHeight && rect.top > window.innerHeight - rect.bottom;
+  const room = above ? rect.top - 22 : window.innerHeight - rect.bottom - 22;
+  panel.style.maxHeight = Math.max(72, room) + 'px';
+  if (above) panel.style.bottom = window.innerHeight - rect.top + 6 + 'px';
+  else panel.style.top = rect.bottom + 6 + 'px';
+}
+for (const panel of document.querySelectorAll('[popover]')) {
+  const trigger = document.querySelector('[popovertarget="' + panel.id + '"]');
+  panel.addEventListener('toggle', () => {
+    const open = panel.matches(':popover-open');
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open) {
+      positionPanel(panel, trigger);
+      panel.querySelector('input, select')?.focus();
+    } else if (panel.contains(document.activeElement)) {
+      trigger.focus();
+    }
+  });
+  for (const event of ['resize', 'scroll']) {
+    window.addEventListener(event, () => {
+      if (panel.matches(':popover-open')) positionPanel(panel, trigger);
+    }, {passive:true});
+  }
+}
+queryInput.addEventListener('input', resetResults);
+for (const control of [...filters, order, size]) control.addEventListener('change', resetResults);
+get('sort-message').onclick = () => {
+  order.value = order.value === 'newest' ? 'oldest' : 'newest';
+  resetResults();
+};
+selectPage.onchange = () => {
+  const checked = selectPage.checked;
+  selected.clear();
+  if (checked) for (const row of currentRows) selected.add(row.id);
+  updateSelection();
+};
+get('tickets').addEventListener('change', ({target}) => {
+  if (!target.matches('input[data-id]')) return;
+  const id = Number(target.dataset.id);
+  if (target.checked) selected.add(id);
+  else selected.delete(id);
+  updateSelection();
+});
+get('cancel-selection').onclick = () => { selected.clear(); updateSelection(); selectPage.focus(); };
+previous.onclick = () => setPage(page - 1);
+next.onclick = () => setPage(page + 1);
+render();
+</script>
 </body></html>
