@@ -1,57 +1,150 @@
-/* Typography for the catalog shell. Component demos keep their own package tokens. */
+/* Typography and color roles shared by the catalog and component previews. */
 :root {
-  --catalog-text-primary: #0a0a0a;
-  --catalog-text-secondary: #626262;
-  --catalog-text-meta: #686868;
-  --catalog-type-hero: clamp(22px, 2.35vw, 26px);
-  --catalog-type-title: 20px;
-  --catalog-type-body: 14px;
-  --catalog-type-label: 12px;
+  --catalog-font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --catalog-type-body: 13px;
+  --catalog-type-meta: 12px;
+  --catalog-type-label: 11px;
+  --catalog-type-hero: 24px;
+  --catalog-type-section: 20px;
+  --catalog-type-title: 32px;
+  --catalog-type-detail-body: 16px;
+  --catalog-leading-body: 18.571px;
+  --catalog-leading-hero: 30px;
+  --catalog-leading-section: 25px;
+  --catalog-leading-title: 44px;
+  --catalog-leading-detail-body: 24px;
+  --catalog-tracking-heading: -.025em;
+  --catalog-weight-regular: 400;
   --catalog-weight-medium: 500;
-  --catalog-leading-body: 1.45;
-  --catalog-leading-heading: 1.2;
+  --catalog-weight-semibold: 600;
+
+  --catalog-text-primary: #0a0a0a;
+  --catalog-text-secondary: #737373;
+  --catalog-text-on-soft: #475569;
+  --catalog-background: #f8fafc;
+  --catalog-canvas: #fbfcfe;
+  --catalog-surface: #fff;
+  --catalog-soft: #f1f5f9;
+  --catalog-hover: #e9eff6;
+  --catalog-border: #e2e8f0;
+  --catalog-border-strong: #cbd5e1;
+  --catalog-focus: #475569;
+  --catalog-primary: #b18a45;
+  --catalog-primary-hover: #c49c50;
+  --catalog-on-primary: #191c1b;
+  --catalog-success-text: #166534;
+  --catalog-success-surface: #ecfdf3;
+  --catalog-warning-text: #854d0e;
+  --catalog-warning-surface: #fef9e7;
+  --catalog-danger-text: #b91c1c;
+  --catalog-danger-surface: #fef2f2;
+  --catalog-info-text: #1d4ed8;
+  --catalog-info-surface: #eff6ff;
 }
+
 :root[data-dark] {
-  --catalog-text-primary: #fafafa;
-  --catalog-text-secondary: #b5b5b5;
-  --catalog-text-meta: #aaa;
+  color-scheme: dark;
+  --catalog-text-primary: #f8fafc;
+  --catalog-text-secondary: #aeb7c4;
+  --catalog-text-on-soft: #cbd5e1;
+  --catalog-background: #14191f;
+  --catalog-canvas: #191f27;
+  --catalog-surface: #202731;
+  --catalog-soft: #273240;
+  --catalog-hover: #303e4f;
+  --catalog-border: #344152;
+  --catalog-border-strong: #53637a;
+  --catalog-focus: #94a3b8;
+  --catalog-success-text: #86efac;
+  --catalog-success-surface: #1b352b;
+  --catalog-warning-text: #fde68a;
+  --catalog-warning-surface: #3a3020;
+  --catalog-danger-text: #fca5a5;
+  --catalog-danger-surface: #3c2630;
+  --catalog-info-text: #bfdbfe;
+  --catalog-info-surface: #22344f;
 }
+
 .catalog-ui {
-  font-family: "Geist", system-ui, sans-serif;
   color: var(--catalog-text-primary);
-  font-size: var(--catalog-type-body);
-  line-height: var(--catalog-leading-body);
+  background: var(--catalog-background);
+  font: var(--catalog-weight-regular) var(--catalog-type-body)/var(--catalog-leading-body) var(--catalog-font-family);
+}
+
+.catalog-hero, .catalog-title, .catalog-section-title {
+  letter-spacing: var(--catalog-tracking-heading);
 }
 .catalog-hero {
   font-size: var(--catalog-type-hero);
-  line-height: var(--catalog-leading-heading);
-  letter-spacing: -.035em;
+  line-height: var(--catalog-leading-hero);
   font-weight: var(--catalog-weight-medium);
 }
 .catalog-title {
   font-size: var(--catalog-type-title);
-  line-height: var(--catalog-leading-heading);
-  letter-spacing: -.02em;
+  line-height: var(--catalog-leading-title);
+  font-weight: var(--catalog-weight-semibold);
+}
+.catalog-section-title {
+  font-size: var(--catalog-type-section);
+  line-height: var(--catalog-leading-section);
   font-weight: var(--catalog-weight-medium);
 }
-.catalog-card-title, .catalog-ui :is(.brand, .side-links, .component-nav, .catalog-tabs, .search) {
+.catalog-card-title, .catalog-description {
   font-size: var(--catalog-type-body);
   line-height: var(--catalog-leading-body);
 }
-.catalog-card-title, .catalog-ui :is(.brand, .component-nav summary, .catalog-tabs [aria-pressed=true]) {
+.catalog-card-title { font-weight: var(--catalog-weight-medium); }
+.catalog-description, .catalog-detail-description {
+  color: var(--catalog-text-secondary);
+  font-weight: var(--catalog-weight-regular);
+}
+.catalog-detail-description {
+  font-size: var(--catalog-type-detail-body);
+  line-height: var(--catalog-leading-detail-body);
+}
+.catalog-meta, .catalog-label, .catalog-key {
+  color: var(--catalog-text-secondary);
   font-weight: var(--catalog-weight-medium);
 }
-.catalog-description, .catalog-ui :is(.side-links a:not(.current), .component-nav a, .catalog-tabs [aria-pressed=false], .search::placeholder) {
-  color: var(--catalog-text-secondary);
-  font-size: var(--catalog-type-body);
+.catalog-meta, .catalog-key { font-size: var(--catalog-type-meta); }
+.catalog-label { font-size: var(--catalog-type-label); }
+.catalog-key { font-family: inherit; line-height: var(--catalog-type-meta); }
+
+/* Theme the same component API in every catalog preview. */
+.haluva-theme {
+  --haluva-font-family: var(--catalog-font-family);
+  --haluva-action: var(--catalog-primary);
+  --haluva-action-hover: var(--catalog-primary-hover);
+  --haluva-on-action: var(--catalog-on-primary);
+  --haluva-text-color: var(--catalog-text-primary);
+  --haluva-muted-text: var(--catalog-text-secondary);
+  --haluva-surface: var(--catalog-surface);
+  --haluva-shell-surface: var(--catalog-background);
+  --haluva-field-surface: var(--catalog-surface);
+  --haluva-border: var(--catalog-border-strong);
+  --haluva-focus: var(--catalog-focus);
+  --haluva-hover-surface: var(--catalog-soft);
+  --haluva-nav-active-surface: var(--catalog-hover);
+  --haluva-badge-surface: var(--catalog-soft);
+  --haluva-badge-text: var(--catalog-text-on-soft);
+  --haluva-success-surface: var(--catalog-success-surface);
+  --haluva-success-text: var(--catalog-success-text);
+  --haluva-warning-surface: var(--catalog-warning-surface);
+  --haluva-warning-text: var(--catalog-warning-text);
+  --haluva-danger-surface: var(--catalog-danger-surface);
+  --haluva-danger-text: var(--catalog-danger-text);
+  --haluva-info-surface: var(--catalog-info-surface);
+  --haluva-info-text: var(--catalog-info-text);
+  color: var(--haluva-text-color);
 }
-.catalog-ui .search::placeholder { opacity: 1; }
-.catalog-label, .catalog-ui :is(.catalog-tabs span, .component-nav summary span, kbd) {
-  color: var(--catalog-text-meta);
-  font-size: var(--catalog-type-label);
-  font-weight: 400;
-  opacity: 1;
+
+.haluva-theme :is(.haluva-button, .haluva-app-shell, .haluva-text, .haluva-card, .haluva-badge, .haluva-field, .haluva-nav-item) {
+  --haluva-font-size-caption: var(--catalog-type-meta);
+  --haluva-font-size-label: var(--catalog-type-body);
+  --haluva-font-size-body: var(--catalog-type-body);
+  --haluva-font-size-title: var(--catalog-type-section);
+  --haluva-font-size-display: var(--catalog-type-hero);
+  --haluva-line-body: var(--catalog-leading-body);
+  --haluva-tracking-title: var(--catalog-tracking-heading);
+  --haluva-tracking-display: var(--catalog-tracking-heading);
 }
-.catalog-description { line-height: var(--catalog-leading-body); }
-.catalog-ui .card-copy p { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
-.catalog-ui .info { align-items: flex-start; }
