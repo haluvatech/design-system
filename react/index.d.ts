@@ -54,3 +54,11 @@ export function NavItem(props: ComponentPropsWithoutRef<'a'> & {
     icon?: ReactNode;
     active?: boolean;
 }): ReactElement;
+
+export function Checkbox(props: Omit<ComponentPropsWithoutRef<'input'>, 'children' | 'type'> & {
+    label: ReactNode;
+    description?: ReactNode;
+    error?: ReactNode;
+    variant?: 'plain' | 'card';
+    indeterminate?: boolean;
+}): ReactElement;

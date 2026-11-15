@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="/catalog-typography.css">
+<link rel="stylesheet" href="/checkbox.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; display: grid; grid-template-columns: 258px minmax(0, 1fr); min-height: 100dvh; }
@@ -522,6 +523,7 @@ const groups=[
  ['Button','Variasi aksi utama dan sekunder.',"<button class=\"haluva-button\" data-variant=\"primary\" type=\"button\">Simpan</button> <button class=\"haluva-button\" data-variant=\"secondary\" type=\"button\">Batal</button>"],
  ['Input','Field dengan label, hint, dan error.',"<label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" placeholder=\"Studio Nusantara\"></label>"],
  ['Select','Pilihan native dengan label.',"<label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option></select></label>"],
+ ['Checkbox','Pilihan dengan label, deskripsi, dan varian kartu.',"<label class=\"haluva-checkbox\" data-variant=\"card\"><span class=\"haluva-checkbox__control\"><input class=\"haluva-checkbox__input\" type=\"checkbox\" checked><span class=\"haluva-checkbox__box\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-checkbox__label\">Notifikasi tiket</span><span class=\"haluva-checkbox__description\">Saat ada balasan baru.</span></span></label>"],
  ['Textarea','Input untuk teks beberapa baris.',"<label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"2\"></textarea></label>"]]],
  ['fondasi','Fondasi',[
  ['Text','Skala ukuran, line height, dan letter spacing.',"<div><p class=\"haluva-text\" data-variant=\"display\">Judul halaman</p><p class=\"haluva-text\" data-variant=\"body\">Teks isi</p><p class=\"haluva-text\" data-variant=\"caption\" data-muted>Caption</p></div>"],

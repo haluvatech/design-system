@@ -105,6 +105,21 @@ export function SettingsPage() {
 
 Isi slot navigasi mobile bila menyediakan navigasi desktop. Shell memakai disclosure native dan menerima menu, branding, dan aksi dari aplikasi. Konten dan rute diatur oleh aplikasi. Gunakan ID konten berbeda jika merender lebih dari satu shell pada halaman yang sama.
 
+## Checkbox
+
+`Checkbox` tersedia melalui `@haluvatech/design-system/react` di React dan Next.js.
+Gunakan prop `indeterminate` untuk pilihan sebagian, serta `description` dan `error` untuk keterangan.
+
+```blade
+<x-haluva::checkbox name="notifications" value="1" variant="card" aria-describedby="notifications-help">
+    Notifikasi tiket
+    <x-slot:description id="notifications-help">Saat ada balasan baru.</x-slot:description>
+</x-haluva::checkbox>
+```
+
+Di Blade, gunakan atribut `aria-describedby` untuk menghubungkan slot deskripsi atau error.
+Set properti DOM `input.indeterminate` untuk pilihan sebagian.
+
 ## Sumber dan migrasi
 
 Sumber desain adalah [Omni-channel v2](https://github.com/haluvatech/omni-channel), terutama `resources/css/tk-tokens.css`, `resources/css/design-system/v2.css`, `resources/css/design-system/workspace.css`, dan katalog `/app/design-system`. Adaptasi ini mencakup kerangka workspace serta primitive di atas. Rail yang bisa diperluas, drawer asli, password toggle, tombol loading dengan Livewire, dan primitive interaktif seperti dropdown, modal, tab, tabel, toast, serta OTP masih membutuhkan adaptasi dan verifikasi.

@@ -95,3 +95,5 @@ export function NavItem({ icon, active = false, children, className, ...props })
         icon != null && createElement('span', { className: 'haluva-nav-item__icon', 'aria-hidden': true }, icon),
         createElement('span', { className: 'haluva-nav-item__label' }, children));
 }
+
+export { Checkbox } from './checkbox.js';
