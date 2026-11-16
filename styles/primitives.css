@@ -106,7 +106,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
     opacity: 1;
     color: var(--haluva-muted-text, GrayText);
     -webkit-text-fill-color: currentColor;
-    background-color: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 91%, var(--haluva-text-color, FieldText)));
+    background-color: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 96%, var(--haluva-text-color, FieldText)));
     box-shadow: none;
     cursor: not-allowed;
 }
@@ -135,18 +135,19 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
     box-shadow: var(--haluva-field-shadow, 0 1px 1px rgb(0 0 0 / .035));
 }
 .haluva-control-group:has(.haluva-control:disabled) {
-    background: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 91%, var(--haluva-text-color, FieldText)));
+    background: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 96%, var(--haluva-text-color, FieldText)));
     box-shadow: none;
 }
 .haluva-control-group:has(.haluva-control[aria-invalid='true']) { border-color: var(--haluva-danger-text, FieldText); }
-.haluva-control-group:has(.haluva-control:focus-visible) { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
-.haluva-control-group .haluva-control {
+.haluva-control-group:has(.haluva-control:focus-visible) { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: -1px; }
+.haluva-control-group .haluva-control:not(.haluva-select-search) {
+    min-height: 30px;
     min-width: 0;
     border: 0;
     background-color: transparent;
     box-shadow: none;
 }
-.haluva-control-group .haluva-control:focus-visible { outline: none; }
+.haluva-control-group .haluva-control:not(.haluva-select-search):focus-visible { outline: none; }
 .haluva-control-affix {
     display: inline-flex;
     align-items: center;
@@ -159,7 +160,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .haluva-control-affix svg { width: 14px; height: 14px; }
 .haluva-field-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
 .haluva-control[aria-invalid='true'] { border-color: var(--haluva-danger-text, FieldText); }
-.haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
+.haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: -1px; }
 .haluva-field__error { color: var(--haluva-danger-text, inherit); }
 
 @media (max-width: 640px) {

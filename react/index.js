@@ -1,4 +1,5 @@
 import { createElement, useId } from 'react';
+import { SelectEnhancement } from './select-enhancement.js';
 
 export function Button({
     variant = 'primary',
@@ -48,9 +49,10 @@ function Field({ as, label, hint, error, id, className, leading, trailing, ...pr
     const controlId = id ?? generatedId;
     const describedBy = [props['aria-describedby'], hint && controlId + '-hint',
         error && controlId + '-error'].filter(Boolean).join(' ');
-    const control = createElement(as, { ...props, id: controlId, className: classes('haluva-control', className),
+    const native = createElement(as, { ...props, id: controlId, className: classes('haluva-control', className),
         'aria-describedby': describedBy || undefined,
         'aria-invalid': error ? true : props['aria-invalid'] });
+    const control = as === 'select' ? createElement(SelectEnhancement, null, native) : native;
     const affix = content => createElement('span', { className: 'haluva-control-affix' }, content);
     return createElement('div', { className: 'haluva-field' },
         createElement(Text, { as: 'label', variant: 'label', htmlFor: controlId }, label),

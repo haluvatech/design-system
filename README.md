@@ -51,6 +51,14 @@ php artisan vendor:publish --tag=haluvatech-design-system-assets
 <x-haluva::button type="submit" variant="secondary">Simpan</x-haluva::button>
 ```
 
+Aktifkan dropdown Select dengan menambahkan skrip berikut satu kali di layout Blade. Select mempertahankan nama field dan nilai yang dikirim form. Gunakan `<optgroup label="…">` untuk mengelompokkan item. Opsi tunggal mendukung pencarian dan navigasi keyboard. React dan Next.js memuat interaksi Select melalui adapter React.
+
+```blade
+<script type="module" src="{{ asset('vendor/haluvatech-design-system/select-auto.js') }}"></script>
+```
+
+Tempatkan teks tambahan seperti `WIB` sebelum chevron di sisi kanan. Di sisi kiri, pilih urutan yang mudah dibaca, misalnya ikon pencarian sebelum teks dan `Rp` sebelum angka.
+
 ## Tema produk dan tipografi
 
 Library menyediakan ukuran, line height, letter spacing, bobot, spacing, radius, dan ukuran kontrol. Keluarga font dan warna produk diisi oleh aplikasi. Semua token CSS library memakai prefix `--haluva-`. Tanpa tema, kontrol memakai warna sistem browser dan font yang diwariskan. Muat stylesheet library sebelum stylesheet tema.

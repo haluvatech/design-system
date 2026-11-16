@@ -7,9 +7,11 @@
     ]));
 @endphp
 <x-haluva::field :label="$label" :id="$id" :hint="$hint" :error="$error" :leading="$leading ?? null" :trailing="$trailing ?? null">
-    <select  id="{{ $id }}" name="{{ $name }}"
-        {{ $attributes->except(['id', 'aria-describedby', 'aria-invalid'])->class('haluva-control') }}
-        @if($description) aria-describedby="{{ $description }}" @endif
-        @if($error || $attributes->get('aria-invalid') === 'true' || $attributes->get('aria-invalid') === true) aria-invalid="true" @endif
-    >{{ $slot }}</select>
+    <div class="haluva-select">
+        <select  id="{{ $id }}" name="{{ $name }}"
+            {{ $attributes->except(['id', 'aria-describedby', 'aria-invalid'])->class('haluva-control') }}
+            @if($description) aria-describedby="{{ $description }}" @endif
+            @if($error || $attributes->get('aria-invalid') === 'true' || $attributes->get('aria-invalid') === true) aria-invalid="true" @endif
+        >{{ $slot }}</select>
+    </div>
 </x-haluva::field>

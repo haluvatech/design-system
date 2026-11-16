@@ -2,6 +2,7 @@
 @import './button.css';
 
 @import './primitives.css';
+@import './select.css';
 @import './app-shell.css';
 @import './checkbox.css';
 @import './data-grid.css';

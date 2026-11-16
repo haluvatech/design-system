@@ -1,0 +1,70 @@
+.haluva-select { position: relative; min-width: 0; }
+.haluva-select > select[hidden], .haluva-select-panel[hidden] { display: none; }
+.haluva-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: start;
+    cursor: pointer;
+}
+.haluva-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.haluva-select-trigger::after, .haluva-control-group:has(.haluva-select-trigger)::after {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    color: var(--haluva-muted-text, GrayText);
+    pointer-events: none;
+}
+.haluva-control-group:has(.haluva-select-trigger) { padding-inline-end: 10px; }
+.haluva-control-group > .haluva-select { flex: 1; }
+.haluva-control-group .haluva-select-trigger::after { display: none; }
+.haluva-select-trigger[aria-expanded='true']:not(.haluva-control-group *),
+.haluva-control-group:has(.haluva-select-trigger[aria-expanded='true']) {
+    outline: 2px solid var(--haluva-focus, Highlight);
+    outline-offset: -1px;
+}
+.haluva-select-panel {
+    position: absolute;
+    inset: calc(100% + 4px) auto auto 0;
+    z-index: 5;
+    box-sizing: border-box;
+    width: max(190px, 100%);
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--haluva-field-border, GrayText);
+    border-radius: var(--haluva-radius, 8px);
+    background: var(--haluva-field-surface, Canvas);
+    color: var(--haluva-text-color, CanvasText);
+    box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+    font: inherit;
+}
+.haluva-select-panel:popover-open { position: fixed; inset: auto; }
+.haluva-select-panel .haluva-select-search.haluva-control {
+    border: 1px solid var(--haluva-field-border, GrayText);
+    outline: none;
+    margin-bottom: 4px;
+}
+.haluva-select-panel .haluva-select-search.haluva-control:focus { border-color: var(--haluva-focus, Highlight); }
+.haluva-select-list { max-height: 220px; overflow: auto; overscroll-behavior: contain; }
+.haluva-select-option, .haluva-select-option-heading, .haluva-select-empty { padding: 6px 8px; }
+.haluva-select-option { border-radius: var(--haluva-radius-sm, 6px); cursor: pointer; }
+.haluva-select-option[aria-selected='true'] { font-weight: 600; }
+.haluva-select-option:is(:hover, [data-active]):not([aria-disabled='true']) {
+    background: var(--haluva-hover-surface, ButtonFace);
+}
+.haluva-select-option-heading, .haluva-select-empty, .haluva-select-option[aria-disabled='true'] {
+    color: var(--haluva-muted-text, GrayText);
+}
+.haluva-select-option-heading { font-size: var(--haluva-font-size-caption, .75rem); }
+.haluva-select-option[aria-disabled='true'] { cursor: not-allowed; }
+@media (forced-colors: active) {
+    .haluva-select-trigger::after, .haluva-control-group:has(.haluva-select-trigger)::after {
+        forced-color-adjust: none;
+        background: ButtonText;
+    }
+    .haluva-select-option[data-active] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

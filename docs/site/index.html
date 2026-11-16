@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="/catalog-typography.css">
+<link rel="stylesheet" href="/select.css">
 <link rel="stylesheet" href="/checkbox.css">
 <link rel="stylesheet" href="/clean-primitives.css">
 <style>
@@ -359,7 +360,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
     opacity: 1;
     color: var(--haluva-muted-text, GrayText);
     -webkit-text-fill-color: currentColor;
-    background-color: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 91%, var(--haluva-text-color, FieldText)));
+    background-color: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 96%, var(--haluva-text-color, FieldText)));
     box-shadow: none;
     cursor: not-allowed;
 }
@@ -388,18 +389,19 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
     box-shadow: var(--haluva-field-shadow, 0 1px 1px rgb(0 0 0 / .035));
 }
 .haluva-control-group:has(.haluva-control:disabled) {
-    background: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 91%, var(--haluva-text-color, FieldText)));
+    background: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 96%, var(--haluva-text-color, FieldText)));
     box-shadow: none;
 }
 .haluva-control-group:has(.haluva-control[aria-invalid='true']) { border-color: var(--haluva-danger-text, FieldText); }
-.haluva-control-group:has(.haluva-control:focus-visible) { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
-.haluva-control-group .haluva-control {
+.haluva-control-group:has(.haluva-control:focus-visible) { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: -1px; }
+.haluva-control-group .haluva-control:not(.haluva-select-search) {
+    min-height: 30px;
     min-width: 0;
     border: 0;
     background-color: transparent;
     box-shadow: none;
 }
-.haluva-control-group .haluva-control:focus-visible { outline: none; }
+.haluva-control-group .haluva-control:not(.haluva-select-search):focus-visible { outline: none; }
 .haluva-control-affix {
     display: inline-flex;
     align-items: center;
@@ -412,7 +414,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .haluva-control-affix svg { width: 14px; height: 14px; }
 .haluva-field-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
 .haluva-control[aria-invalid='true'] { border-color: var(--haluva-danger-text, FieldText); }
-.haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
+.haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: -1px; }
 .haluva-field__error { color: var(--haluva-danger-text, inherit); }
 
 @media (max-width: 640px) {
@@ -535,9 +537,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-stage .haluva-control { max-width: 360px; }
 .detail-stage .sample-grid { max-width: 640px; }
 .detail-install { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
-.detail-install select {
-  min-height: 34px; width: auto;
-}
+.detail-install .haluva-select { width: fit-content; }
 .detail-command {
   display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-width: 0;
   min-height: 34px; padding: 0 5px 0 10px; border: 1px solid var(--catalog-border-strong);
@@ -575,7 +575,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
   border-radius: 12px; background: var(--catalog-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .06);
 }
 @media (max-width: 600px) {
-  .detail-install select, .detail-command { max-width: 100%; }
+  .detail-install .haluva-select, .detail-command { max-width: 100%; }
   .detail-form-card { padding: 14px; }
 }
 .detail-page > section { margin-top: 28px; }
@@ -706,7 +706,7 @@ const groups=[
  ['form','Form & aksi',[
  ['Button',"Tombol untuk aksi utama, sekunder, ghost, dan destruktif.","<button class=\"haluva-button\" data-variant=\"primary\" type=\"button\">Simpan</button> <button class=\"haluva-button\" data-variant=\"secondary\" type=\"button\">Batal</button>"],
  ['Input',"Field satu baris dengan label, petunjuk, dan pesan validasi.","<label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" placeholder=\"Studio Nusantara\"></label>"],
- ['Select',"Pilih satu nilai dari daftar opsi dengan kontrol bawaan browser.","<label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option></select></label>"],
+ ['Select',"Pilih satu nilai dari daftar dengan pencarian dan grup opsi.","<label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option></select></label>"],
  ['Checkbox',"Pilihan dengan label, deskripsi, dan status terpilih sebagian.","<label class=\"haluva-checkbox\" data-variant=\"card\"><span class=\"haluva-checkbox__control\"><input class=\"haluva-checkbox__input\" type=\"checkbox\" checked><span class=\"haluva-checkbox__box\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-checkbox__label\">Notifikasi tiket</span><span class=\"haluva-checkbox__description\">Saat ada balasan baru.</span></span></label>"],
  ["Switch","Kontrol untuk menyalakan atau mematikan pengaturan.","<label class=\"haluva-switch\"><span class=\"haluva-switch__control\"><input class=\"haluva-switch__input\" type=\"checkbox\" role=\"switch\" checked><span class=\"haluva-switch__track\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-switch__label\">Ringkasan mingguan</span><span class=\"haluva-switch__description\">Kirim setiap Senin.</span></span></label>"],
  ['Textarea',"Field beberapa baris dengan label, petunjuk, dan pesan validasi.","<label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"2\"></textarea></label>"]]],
@@ -798,7 +798,7 @@ const install='npm install "git+ssh://git@github.com/haluvatech/design-system.gi
 const guides=[
  ['React',[['Pasang package dari GitHub',install],['Impor CSS sekali di entry point dan contohkan Button.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport function SaveAction() {\n  return <Button type=\"submit\">Simpan</Button>;\n}"]]],
  ['Next.js App Router',[['Pasang package React yang sama.',install],['Impor CSS di app/layout.tsx. Letakkan handler seperti onClick dan state pada Client Component.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport default function Page() {\n  return <Button>Simpan</Button>;\n}"]]],
- ['Laravel Blade',[['Daftarkan repository Composer dan pasang package.','composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git\ncomposer require "haluvatech/design-system:dev-main#'+sha+'"'],['Publikasikan stylesheet. Gunakan --force saat memperbarui aset.','php artisan vendor:publish --tag=haluvatech-design-system-assets'],['Muat stylesheet di layout dan pakai komponen Blade.',"<link rel=\"stylesheet\" href=\"{{ asset('vendor/haluvatech-design-system/index.css') }}\">\n<x-haluva::button type=\"submit\">Simpan</x-haluva::button>"]]],
+ ['Laravel Blade',[['Daftarkan repository Composer dan pasang package.','composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git\ncomposer require "haluvatech/design-system:dev-main#'+sha+'"'],['Publikasikan stylesheet. Gunakan --force saat memperbarui aset.','php artisan vendor:publish --tag=haluvatech-design-system-assets'],['Muat stylesheet di layout dan pakai komponen Blade.',"<link rel=\"stylesheet\" href=\"{{ asset('vendor/haluvatech-design-system/index.css') }}\">\n<script type=\"module\" src=\"{{ asset('vendor/haluvatech-design-system/select-auto.js') }}\"><" + "/script>\n<x-haluva::button type=\"submit\">Simpan</x-haluva::button>"]]],
  ['Tema produk',[['Muat CSS tema setelah CSS library dan terapkan pada wrapper produk.',".tema-produk {\n  --haluva-font-family: system-ui, sans-serif;\n  --haluva-action: #b18a45;\n  --haluva-on-action: #191c1b;\n  --haluva-surface: #ffffff;\n  --haluva-text-color: #0a0a0a;\n  --haluva-border: #cbd5e1;\n  --haluva-focus: #475569;\n}"]]]];
 for(const [title,steps] of guides){
  const details=document.createElement('details');
@@ -842,6 +842,7 @@ function renderCatalogRoute(state, focus = false) {
   if(next && next!==detailItem)renderComponentDetail(next,sha);
   if(!next){
     detail.hidden=true;
+    clearDetailSelects?.();
     detail.replaceChildren();
     document.title=activeHash==='#instalasi'?'Dokumentasi · Haluvatech UI':activeHash==='#tema'?'Design System · Haluvatech UI':'Haluvatech Design System';
   }

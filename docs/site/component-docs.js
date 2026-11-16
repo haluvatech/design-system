@@ -22,7 +22,7 @@ const fieldExamples = {
 fieldExamples.input.splice(4, 0,
     { kind: 'input', name: 'verified_email', label: 'Email terverifikasi', value: 'tim@haluva.tech', type: 'email', readonly: true, trailing: { path: '<path d="m20 6-11 11-5-5"/>' } },
     [
-        { kind: 'select', name: 'country_code', label: 'Kode negara', autocomplete: 'tel-country-code', options: [['+62', '+62'], ['+60', '+60'], ['+65', '+65']] },
+        { kind: 'select', name: 'country_code', label: 'Kode negara', autocomplete: 'tel-country-code', options: [{ group: 'Asia Tenggara', items: [['+62', 'Indonesia (+62)'], ['+60', 'Malaysia (+60)'], ['+65', 'Singapura (+65)']] }, { group: 'Asia Timur', items: [['+81', 'Jepang (+81)'], ['+82', 'Korea Selatan (+82)']] }] },
         { kind: 'input', name: 'phone', label: 'Nomor telepon', type: 'tel', autocomplete: 'tel-national', placeholder: '812 3456 7890' }
     ]
 );
@@ -50,7 +50,9 @@ function renderFieldExample(field, format) {
     };
     const attributes = { name, ...native };
     if (value != null && (kind === 'input' || (react && kind === 'textarea'))) attributes[react ? 'defaultValue' : 'value'] = value;
-    if (react && options) attributes.defaultValue = options[0][0];
+    const initial = options?.[0]?.items?.[0]?.[0] ?? options?.[0]?.[0];
+    if (react && options) attributes.defaultValue = initial;
+    if (html && native.autocomplete === 'tel-national') attributes.autocomplete = 'off';
     if (html) {
         if (hint || error) attributes['aria-describedby'] = [hint && id + '-hint', error && id + '-error'].filter(Boolean).join(' ');
         if (error) attributes['aria-invalid'] = 'true';
@@ -65,8 +67,11 @@ function renderFieldExample(field, format) {
     if (react) props.push(...affixes.map(([side, content]) => typeof content === 'string'
         ? attribute([side, content]) : `${side}={${affix(content)}}`));
     const tag = html ? kind : react ? fieldComponentNames[kind] : 'x-haluva::' + kind;
+    const optionMarkup = ([key, text]) => `<option value="${escapeExample(key)}"${!react && key === initial ? ' selected' : ''}>${escapeExample(text)}</option>`;
     const children = options
-        ? options.map(([key, text], index) => `  <option value="${escapeExample(key)}"${!react && index === 0 ? ' selected' : ''}>${escapeExample(text)}</option>`).join('\n')
+        ? options.map(option => option.items
+            ? `  <optgroup label="${escapeExample(option.group)}">\n${option.items.map(item => '    ' + optionMarkup(item)).join('\n')}\n  </optgroup>`
+            : '  ' + optionMarkup(option)).join('\n')
         : !react && kind === 'textarea' && value ? escapeExample(value) : '';
     const slots = !html && !react ? affixes.map(([side, content]) => `  <x-slot:${side}>${affix(content)}</x-slot:${side}>`) : [];
     const body = [...slots, children].filter(Boolean).join('\n');
@@ -76,7 +81,8 @@ function renderFieldExample(field, format) {
     if (!html) return control;
 
     const adornment = content => content == null ? '' : `<span class="haluva-control-affix">${affix(content)}</span>`;
-    const groupedControl = affixes.length ? `<div class="haluva-control-group">${adornment(leading)}${control}${adornment(trailing)}</div>` : control;
+    const fieldControl = kind === 'select' ? `<div class="haluva-select">${control}</div>` : control;
+    const groupedControl = affixes.length ? `<div class="haluva-control-group">${adornment(leading)}${fieldControl}${adornment(trailing)}</div>` : fieldControl;
     return `<div class="haluva-field">
         <label class="haluva-text" data-variant="label" for="${id}">${escapeExample(label)}</label>
         ${groupedControl}
@@ -263,7 +269,7 @@ const componentDocumentation = {
       "Mengisi nilai singkat seperti nama, email, atau nomor."
     ],
     "Gunakan Textarea jika jawabannya perlu beberapa baris.",
-    "Sediakan label yang tetap terlihat ketika pengguna mulai mengetik.",
+    "Sediakan label yang tetap terlihat. Di sisi kanan, urutkan nilai, teks tambahan, lalu ikon. Di sisi kiri, sesuaikan urutan dengan konteks, misalnya ikon pencarian sebelum teks atau prefiks Rp sebelum angka.",
     [
       "label · Nama field",
       "hint, error · Panduan atau pesan validasi",
@@ -279,11 +285,11 @@ const componentDocumentation = {
       "Memilih satu nilai dari daftar opsi tetap."
     ],
     "Untuk dua pilihan on/off yang segera berlaku, gunakan Switch.",
-    "Gunakan label yang jelas dan biarkan kontrol native menangani keyboard.",
+    "Berikan label yang jelas. Gunakan optgroup untuk memberi nama kategori dan letakkan teks tambahan sebelum chevron di sisi kanan.",
     [
       "label · Nama field",
       "hint, error · Panduan atau pesan validasi",
-      "children / slot · Elemen option",
+      "children / slot · Elemen option dan optgroup",
       "leading, trailing · Ikon atau teks tambahan"
     ]
   ],
@@ -365,7 +371,9 @@ const componentDocumentation = {
   ]
 };
 
+let clearDetailSelects;
 function renderComponentDetail(item, revision) {
+    clearDetailSelects?.();
     const [category, categoryLabel, name, description, preview] = item;
     const slug = name.toLowerCase().replaceAll(' ', '-');
     const [exportName, reactExample, bladeExample, when, avoid, accessibility, props] = componentDocumentation[slug];
@@ -378,8 +386,8 @@ function renderComponentDetail(item, revision) {
         </nav>
         <h1 id="detail-title" class="catalog-title"></h1>
         <p id="detail-description" class="catalog-detail-description"></p>
-        <div class="detail-install">
-            <select class="haluva-control" id="detail-framework" aria-label="Framework instalasi"><option value="react">React / Next.js</option><option value="blade">Blade</option></select>
+        <div class="detail-install haluva-theme">
+            <div class="haluva-select"><select class="haluva-control" id="detail-framework" aria-label="Framework instalasi"><option value="react">React / Next.js</option><option value="blade">Blade</option></select></div>
             <div class="detail-command"><span aria-hidden="true">$</span><code id="detail-install-command" tabindex="0" aria-label="Perintah instalasi"></code><button class="detail-icon-button" id="detail-install-copy" type="button" aria-label="Salin perintah instalasi" title="Salin perintah instalasi"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg></button></div>
         </div>
         <div class="detail-toolbar">
@@ -469,7 +477,15 @@ function renderComponentDetail(item, revision) {
 
     const sample = detail.querySelector('.detail-stage .sample');
     const examples = fieldExamples[slug];
-    const renderPreview = () => { sample.innerHTML = examples ? renderFieldExamples(examples, 'html') : preview; };
+    const renderPreview = () => {
+        clearDetailSelects?.();
+        sample.innerHTML = examples ? renderFieldExamples(examples, 'html') : preview;
+        import('/select.js').then(({ initSelects, destroySelects }) => {
+            if (!sample.isConnected) return;
+            initSelects(detail);
+            clearDetailSelects = () => destroySelects(detail);
+        });
+    };
     renderPreview();
     get('detail-reset').addEventListener('click', renderPreview);
 
@@ -484,7 +500,9 @@ function renderComponentDetail(item, revision) {
             : 'npm install "git+ssh://git@github.com/haluvatech/design-system.git#' + revision + '"';
         if (examples) {
             const components = new Set(examples.flat().map(field => fieldComponentNames[field.kind]));
-            source = (blade ? '' : "import { " + [...components].join(', ') + " } from '@haluvatech/design-system/react';\n\n")
+            source = (blade ? (components.has('Select')
+                ? "{{-- Muat select-auto.js sekali di layout setelah vendor:publish. --}}\n"
+                : '') : "import { " + [...components].join(', ') + " } from '@haluvatech/design-system/react';\n\n")
                 + renderFieldExamples(examples, blade ? 'blade' : 'react');
         } else source = !exportName ? reactExample : blade ? bladeExample :
             "import { " + exportName + " } from '@haluvatech/design-system/react';\n\n" + reactExample;
