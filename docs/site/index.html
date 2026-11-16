@@ -477,11 +477,56 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-stage .sample { max-width: 640px; flex-wrap: wrap; }
 .sample .haluva-field { width: 100%; }
 .stage .haluva-card__header, .stage .haluva-card__body { padding: 8px; }
-#detail-framework-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-#detail-framework-label select { color: inherit; background: var(--catalog-surface); border: 1px solid var(--catalog-border); border-radius: 6px; padding: 4px 8px; }
 .detail-stage .haluva-control { max-width: 360px; }
 .detail-stage .sample-grid { max-width: 640px; }
-.detail-code { overflow: auto; padding: 20px; border-radius: 14px; }
+.detail-install { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+.detail-install select {
+  min-height: 34px; padding: 4px 8px; border: 1px solid var(--catalog-border-strong);
+  border-radius: 8px; color: var(--catalog-text-primary); background: var(--catalog-surface);
+}
+.detail-command {
+  display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-width: 0;
+  min-height: 34px; padding: 0 5px 0 10px; border: 1px solid var(--catalog-border-strong);
+  border-radius: 9px; color: var(--catalog-text-secondary); background: var(--catalog-hover);
+}
+.detail-command code { overflow-x: auto; white-space: nowrap; scrollbar-width: thin; color: var(--catalog-text-primary); font: inherit; }
+.detail-icon-button, .detail-copy-primary, .detail-code-header button, .detail-tabs button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.detail-icon-button { flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; color: inherit; background: transparent; }
+.detail-icon-button:hover, .detail-code-header button:hover { background: var(--catalog-hover); }
+.detail-copy-primary {
+  min-height: 30px; padding: 0 10px; border: 0; border-radius: 8px;
+  background: var(--catalog-text-primary); color: var(--catalog-surface);
+}
+.detail-code-frame { overflow: hidden; border: 1px solid var(--catalog-border-strong); border-radius: 14px; background: var(--catalog-surface); padding: 3px; }
+.detail-code-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 0 9px; color: var(--catalog-text-secondary); }
+.detail-code-header > span { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.detail-code-header button { border: 0; border-radius: 6px; padding: 4px 7px; background: transparent; color: inherit; flex: none; }
+.detail-code {
+  max-height: 520px; overflow: auto; padding: 12px 0; border-radius: 9px;
+  background: var(--catalog-soft); color: var(--catalog-text-primary); font: 13px/21px var(--catalog-font-family);
+}
+.detail-code code { display: block; width: max-content; min-width: 100%; font: inherit; }
+.detail-code-line { display: inline-flex; min-width: 100%; padding-right: 16px; }
+.detail-code-number { flex: 0 0 38px; text-align: end; margin-right: 14px; color: var(--catalog-text-secondary); user-select: none; font-variant-numeric: tabular-nums; }
+.code-string { color: #087657; }
+.code-keyword { color: #a50d52; }
+.code-value { color: #5630aa; }
+:root[data-dark] .code-string { color: #73d4ae; }
+:root[data-dark] .code-keyword { color: #ffa6c8; }
+:root[data-dark] .code-value { color: #c4aaff; }
+.detail-form-card {
+  display: grid; gap: 16px; width: min(100%, 360px); padding: 20px; border: 1px solid var(--catalog-border);
+  border-radius: 12px; background: var(--catalog-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .06);
+}
+.detail-field-note { font-size: 12px; color: var(--catalog-text-secondary); }
+.detail-field-error { color: var(--catalog-danger-text); }
+.detail-form-card input[readonly] { background: var(--catalog-soft); }
+@media (max-width: 600px) {
+  .detail-install select, .detail-command { max-width: 100%; }
+  .detail-form-card { padding: 14px; }
+}
 .detail-page > section { margin-top: 28px; }
 .detail-page > section p { margin-top: 7px; }
 .detail-page > section li, .detail-page > section p { color: var(--catalog-text-secondary); }

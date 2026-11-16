@@ -1,3 +1,36 @@
+const formPreviewCards = {
+  "input": "<div class=\"detail-form-card\">\n    <label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" value=\"Studio Nusantara\" maxlength=\"32\"></label>\n    <label class=\"haluva-field\">Slug workspace<input class=\"haluva-control\" value=\"studio-nusantara\" aria-describedby=\"input-slug-hint\"><span class=\"detail-field-note\" id=\"input-slug-hint\">Gunakan huruf kecil, angka, atau tanda hubung.</span></label>\n    <label class=\"haluva-field\">Email penagihan<input class=\"haluva-control\" type=\"email\" value=\"billing@studio\" aria-invalid=\"true\" aria-describedby=\"input-email-error\"><span class=\"detail-field-note detail-field-error\" id=\"input-email-error\">Masukkan alamat email lengkap.</span></label>\n    <label class=\"haluva-field\">ID workspace<input class=\"haluva-control\" value=\"ws_nusantara\" readonly></label>\n</div>",
+  "select": "<div class=\"detail-form-card\">\n    <label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option><option>Viewer</option></select></label>\n    <label class=\"haluva-field\">Bahasa<select class=\"haluva-control\" aria-describedby=\"select-language-hint\"><option>Indonesia</option><option>English</option></select><span class=\"detail-field-note\" id=\"select-language-hint\">Bahasa yang tampil di workspace.</span></label>\n    <label class=\"haluva-field\">Workspace<select class=\"haluva-control\" disabled><option>Studio Nusantara</option></select></label>\n</div>",
+  "textarea": "<div class=\"detail-form-card\">\n    <label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"3\" placeholder=\"Tambahkan catatan\"></textarea></label>\n    <label class=\"haluva-field\">Deskripsi workspace<textarea class=\"haluva-control\" rows=\"3\" aria-describedby=\"textarea-description-hint\">Ruang kerja tim operasional.</textarea><span class=\"detail-field-note\" id=\"textarea-description-hint\">Catatan ini dapat dilihat anggota workspace.</span></label>\n</div>"
+};
+
+function renderDetailCode(element, source) {
+    element.replaceChildren();
+    const pattern = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(import|from|export|const|return|true|false)\b|(<\/?[\w:-]+)|\b(\d+)\b/g;
+    source.split('\n').forEach((line, i, lines) => {
+        const row = document.createElement('span');
+        row.className = 'detail-code-line';
+        const number = document.createElement('span');
+        number.className = 'detail-code-number';
+        number.setAttribute('aria-hidden', 'true');
+        number.textContent = i + 1;
+        const code = document.createElement('span');
+        let offset = 0;
+        for (const match of line.matchAll(pattern)) {
+            code.append(line.slice(offset, match.index));
+            const token = document.createElement('span');
+            token.className = match[1] ? 'code-string' : match[2] ? 'code-keyword' : 'code-value';
+            token.textContent = match[0];
+            code.append(token);
+            offset = match.index + match[0].length;
+        }
+        code.append(line.slice(offset));
+        row.append(number, code);
+        element.append(row);
+        if(i < lines.length-1)element.append('\n');
+    });
+}
+
 const componentDocumentation = {
   "app-shell": [
     "AppShell",
@@ -255,16 +288,19 @@ function renderComponentDetail(item, revision) {
         </nav>
         <h1 id="detail-title" class="catalog-title"></h1>
         <p id="detail-description" class="catalog-detail-description"></p>
-        <a class="pill detail-install" href="/#instalasi">Cara instalasi</a>
+        <div class="detail-install">
+            <select id="detail-framework" aria-label="Framework instalasi"><option value="react">React / Next.js</option><option value="blade">Blade</option></select>
+            <div class="detail-command"><span aria-hidden="true">$</span><code id="detail-install-command" tabindex="0" aria-label="Perintah instalasi"></code><button class="detail-icon-button" id="detail-install-copy" type="button" aria-label="Salin perintah instalasi" title="Salin perintah instalasi"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg></button></div>
+        </div>
         <div class="detail-toolbar">
             <div class="detail-tabs" role="tablist" aria-label="Contoh komponen">
-                <button type="button" role="tab" id="detail-preview-tab" aria-controls="detail-preview" aria-selected="true">Preview</button>
-                <button type="button" role="tab" id="detail-code-tab" aria-controls="detail-code" aria-selected="false" tabindex="-1">Code</button>
+                <button type="button" role="tab" id="detail-preview-tab" aria-controls="detail-preview" aria-selected="true"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2"/></svg>Preview</button>
+                <button type="button" role="tab" id="detail-code-tab" aria-controls="detail-code" aria-selected="false" tabindex="-1"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>Code</button>
             </div>
             <div class="detail-actions">
                 <a class="detail-link" id="detail-demo" href="/semua-tiket" hidden>Buka demo Semua Tiket ↗</a>
-                <button class="pill" id="detail-reset" type="button">Reset preview</button>
-                <button class="pill" id="detail-copy" type="button">Salin kode</button>
+                <button class="detail-icon-button" id="detail-reset" type="button" aria-label="Reset preview" title="Reset preview"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 12V5m0 7h7"/></svg></button>
+                <button class="detail-copy-primary" id="detail-copy" type="button"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg><span>Salin kode</span></button>
                 <span class="sr-only" id="detail-copy-status" role="status"></span>
             </div>
         </div>
@@ -272,10 +308,10 @@ function renderComponentDetail(item, revision) {
             <div class="detail-stage haluva-theme"><div class="sample"></div></div>
         </div>
         <div role="tabpanel" id="detail-code" aria-labelledby="detail-code-tab" tabindex="0" hidden>
-            <label id="detail-framework-label">Framework
-                <select id="detail-framework"><option value="react">React / Next.js</option><option value="blade">Blade</option></select>
-            </label>
-            <pre class="detail-code"><code id="detail-example"></code></pre>
+            <div class="detail-code-frame">
+                <div class="detail-code-header"><span><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zm8 0v5h5M9 13h6m-6 4h6"/></svg><span id="detail-filename"></span></span><button id="detail-code-copy" type="button"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg><span>Salin</span></button></div>
+                <pre class="detail-code" tabindex="0" aria-label="Contoh kode"><code id="detail-example"></code></pre>
+            </div>
         </div>
         <section aria-labelledby="detail-when-title">
             <h2 class="catalog-section-title" id="detail-when-title">Kapan dipakai</h2>
@@ -321,7 +357,7 @@ function renderComponentDetail(item, revision) {
     }
     get('detail-avoid').textContent = avoid;
     get('detail-usage').textContent = exportName ?
-        'Pasang paket Haluvatech UI, lalu pilih React / Next.js atau Blade di tab Code untuk melihat contoh yang bisa disalin.' :
+        'Pilih framework di perintah instalasi. Buka tab Code untuk contoh penggunaan yang sesuai. Panduan tiap framework ada di Dokumentasi.' :
         'Muat stylesheet paket, lalu terapkan kelas tema pada wadah aplikasi. Lihat contoh CSS di tab Code.';
     get('detail-source').href = 'https://github.com/haluvatech/design-system/blob/' + revision + '/' +
         (exportName ? (slug === 'checkbox' ? 'react/checkbox.js' : 'react/index.js') : 'styles/tokens.css');
@@ -342,17 +378,25 @@ function renderComponentDetail(item, revision) {
     get('detail-accessibility').textContent = accessibility;
 
     const sample = detail.querySelector('.detail-stage .sample');
-    const renderPreview = () => { sample.innerHTML = preview; };
+    const renderPreview = () => { sample.innerHTML = formPreviewCards[slug] ?? preview; };
     renderPreview();
     get('detail-reset').addEventListener('click', renderPreview);
 
     const framework = get('detail-framework');
     const example = get('detail-example');
-    get('detail-framework-label').hidden = !exportName;
+    const command = get('detail-install-command');
+    let source = '';
     function renderCode() {
-        example.textContent = !exportName ? reactExample : framework.value === 'blade' ? bladeExample :
+        const blade = framework.value === 'blade';
+        command.textContent = blade
+            ? 'composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git && composer require "haluvatech/design-system:dev-main#' + revision + '"'
+            : 'npm install "git+ssh://git@github.com/haluvatech/design-system.git#' + revision + '"';
+        source = !exportName ? reactExample : blade ? bladeExample :
             "import { " + exportName + " } from '@haluvatech/design-system/react';\n\n" + reactExample;
-        get('detail-copy').textContent = 'Salin kode';
+        get('detail-filename').textContent = slug + (!exportName ? '.css' : blade ? '-example.blade.php' : '.example.tsx');
+        renderDetailCode(example, source);
+        get('detail-copy').lastElementChild.textContent = 'Salin kode';
+        get('detail-code-copy').lastElementChild.textContent = 'Salin';
         get('detail-copy-status').textContent = '';
     }
     framework.addEventListener('change', renderCode);
@@ -377,20 +421,36 @@ function renderComponentDetail(item, revision) {
             selectTab(next, true);
         });
     });
-    get('detail-copy').addEventListener('click', async () => {
+    async function copy(text, target, status) {
         try {
-            await navigator.clipboard.writeText(example.textContent);
-            get('detail-copy').textContent = 'Disalin';
-            get('detail-copy-status').textContent = 'Kode tersalin.';
+            await navigator.clipboard.writeText(text);
+            get('detail-copy-status').textContent = status;
+            return true;
         } catch {
-            selectTab(1);
-            const range = document.createRange();
-            range.selectNodeContents(example);
-            const selection = getSelection();
-            selection.removeAllRanges();
-            selection.addRange(range);
-            get('detail-copy-status').textContent = 'Kode dipilih. Gunakan perintah salin di browser.';
+            target();
+            return false;
+        }
+    }
+    function selectText(element) {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        get('detail-copy-status').textContent = 'Teks dipilih. Gunakan perintah salin di browser.';
+    }
+    get('detail-install-copy').addEventListener('click', async () => {
+        if(await copy(command.textContent, () => selectText(command), 'Perintah instalasi tersalin.')){
+            get('detail-install-copy').title = 'Perintah tersalin';
+            get('detail-install-copy').setAttribute('aria-label','Perintah instalasi tersalin');
         }
     });
+    for(const id of ['detail-copy','detail-code-copy']){
+        const button=get(id);
+        button.addEventListener('click', async () => {
+            if(await copy(source, () => {selectTab(1);selectText(example);}, 'Kode tersalin.'))
+                button.lastElementChild.textContent = 'Disalin';
+        });
+    }
     detail.hidden = false;
 }
