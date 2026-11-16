@@ -105,3 +105,53 @@ export function DataGrid({ label, footer, children, className, ...props }) {
         }, createElement('table', { 'aria-label': label }, children)),
         footer != null && createElement('footer', { className: 'haluva-data-grid__footer' }, footer));
 }
+
+export function Switch({
+    label, description, placement = 'start', className,
+    'aria-describedby': describedBy, ...props
+}) {
+    const id = useId();
+    const descriptionId = description != null ? id + '-description' : undefined;
+    return createElement('label', {
+        className: classes('haluva-switch', className), 'data-placement': placement,
+    },
+        createElement('span', { className: 'haluva-switch__control' },
+            createElement('input', {
+                ...props, type: 'checkbox', role: 'switch', className: 'haluva-switch__input',
+                'aria-describedby': [describedBy, descriptionId].filter(Boolean).join(' ') || undefined,
+            }),
+            createElement('span', { className: 'haluva-switch__track', 'aria-hidden': true })),
+        createElement('span', null,
+            createElement('span', { className: 'haluva-switch__label' }, label),
+            descriptionId && createElement('span', { className: 'haluva-switch__description', id: descriptionId }, description)));
+}
+
+export function Separator({ orientation = 'horizontal', label, decorative = true, className, ...props }) {
+    const id = useId();
+    const showLabel = orientation === 'horizontal' && label != null;
+    return createElement('div', {
+        ...props, className: classes('haluva-separator', className), 'data-orientation': orientation,
+        role: decorative ? undefined : 'separator',
+        'aria-orientation': decorative ? undefined : orientation,
+        'aria-hidden': decorative && !showLabel ? true : undefined,
+        'aria-labelledby': !decorative && showLabel ? id : props['aria-labelledby'],
+    }, showLabel && createElement('span', { className: 'haluva-separator__label', id }, label));
+}
+
+export function Skeleton({ variant = 'line', className, ...props }) {
+    return createElement('span', {
+        ...props, className: classes('haluva-skeleton', className), 'data-variant': variant, 'aria-hidden': true,
+    });
+}
+
+export function EmptyState({
+    title, description, icon, action, framed = false, heading = 'h3', className, ...props
+}) {
+    return createElement('div', {
+        ...props, className: classes('haluva-empty-state', className), 'data-framed': framed || undefined,
+    },
+        icon != null && createElement('span', { className: 'haluva-empty-state__icon', 'aria-hidden': true }, icon),
+        createElement(heading, { className: 'haluva-empty-state__title' }, title),
+        description != null && createElement('p', { className: 'haluva-empty-state__description' }, description),
+        action);
+}

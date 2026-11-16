@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="/catalog-typography.css">
 <link rel="stylesheet" href="/checkbox.css">
+<link rel="stylesheet" href="/clean-primitives.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; display: grid; grid-template-columns: 258px minmax(0, 1fr); min-height: 100dvh; }
@@ -518,12 +519,16 @@ const groups=[
  ['data','Tampilan data',[
  ['Data Grid','Komposisi Semua Tiket. Sumber Omni-channel tersedia di repo.','<table class="sample-grid"><thead><tr><th scope="col">Kontak</th><th scope="col">Status</th><th scope="col">SLA</th></tr></thead><tbody><tr><td>Ayu Prameswari</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="success">Sesuai target</span></td></tr><tr><td>Bagas Saputra</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="danger">Terlampaui</span></td></tr></tbody></table>',true],
  ['Badge','Label status dan kategori.',"<span class=\"haluva-badge\" data-variant=\"success\">Aktif</span> <span class=\"haluva-badge\" data-variant=\"info\">Menunggu</span>"],
+ ["Separator","Pemisah horizontal dengan label opsional.","<div class=\"haluva-separator\" style=\"width:100%\" data-orientation=\"horizontal\"><span class=\"haluva-separator__label\">atau</span></div>"],
+ ["Skeleton","Placeholder untuk konten yang sedang dimuat.","<div role=\"status\" style=\"display:grid;gap:8px;width:100%\"><span class=\"sr-only\">Memuat tiket</span><span class=\"haluva-skeleton\" data-variant=\"circle\" aria-hidden=\"true\"></span><span class=\"haluva-skeleton\" aria-hidden=\"true\" style=\"--haluva-skeleton-width:60%\"></span><span class=\"haluva-skeleton\" aria-hidden=\"true\"></span></div>"],
+ ["Empty State","Pesan ketika daftar atau pencarian kosong.","<div class=\"haluva-empty-state\" data-framed><p class=\"haluva-empty-state__title\">Belum ada tiket</p><p class=\"haluva-empty-state__description\">Tiket baru akan muncul di sini.</p></div>"],
  ['Card','Wadah dengan bagian header, isi, dan footer.',"<section class=\"haluva-card\"><header class=\"haluva-card__header\">Profil workspace</header><div class=\"haluva-card__body\">Kelola informasi workspace.</div></section>"]]],
  ['form','Form & aksi',[
  ['Button','Variasi aksi utama dan sekunder.',"<button class=\"haluva-button\" data-variant=\"primary\" type=\"button\">Simpan</button> <button class=\"haluva-button\" data-variant=\"secondary\" type=\"button\">Batal</button>"],
  ['Input','Field dengan label, hint, dan error.',"<label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" placeholder=\"Studio Nusantara\"></label>"],
  ['Select','Pilihan native dengan label.',"<label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option></select></label>"],
  ['Checkbox','Pilihan dengan label, deskripsi, dan varian kartu.',"<label class=\"haluva-checkbox\" data-variant=\"card\"><span class=\"haluva-checkbox__control\"><input class=\"haluva-checkbox__input\" type=\"checkbox\" checked><span class=\"haluva-checkbox__box\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-checkbox__label\">Notifikasi tiket</span><span class=\"haluva-checkbox__description\">Saat ada balasan baru.</span></span></label>"],
+ ["Switch","Aktifkan pengaturan dengan keyboard atau pointer.","<label class=\"haluva-switch\"><span class=\"haluva-switch__control\"><input class=\"haluva-switch__input\" type=\"checkbox\" role=\"switch\" checked><span class=\"haluva-switch__track\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-switch__label\">Ringkasan mingguan</span><span class=\"haluva-switch__description\">Kirim setiap Senin.</span></span></label>"],
  ['Textarea','Input untuk teks beberapa baris.',"<label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"2\"></textarea></label>"]]],
  ['fondasi','Fondasi',[
  ['Text','Skala ukuran, line height, dan letter spacing.',"<div><p class=\"haluva-text\" data-variant=\"display\">Judul halaman</p><p class=\"haluva-text\" data-variant=\"body\">Teks isi</p><p class=\"haluva-text\" data-variant=\"caption\" data-muted>Caption</p></div>"],

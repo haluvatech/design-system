@@ -67,3 +67,28 @@ export function DataGrid(props: ComponentPropsWithoutRef<'div'> & {
     label: string;
     footer?: ReactNode;
 }): ReactElement;
+
+export function Switch(props: Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'children'> & {
+    label: ReactNode;
+    description?: ReactNode;
+    placement?: 'start' | 'end';
+}): ReactElement;
+
+export function Separator(props: Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
+    orientation?: 'horizontal' | 'vertical';
+    decorative?: boolean;
+    label?: ReactNode;
+}): ReactElement;
+
+export function Skeleton(props: Omit<ComponentPropsWithoutRef<'span'>, 'children'> & {
+    variant?: 'line' | 'circle';
+}): ReactElement;
+
+export function EmptyState(props: Omit<ComponentPropsWithoutRef<'div'>, 'title' | 'children'> & {
+    title: ReactNode;
+    description?: ReactNode;
+    icon?: ReactNode;
+    action?: ReactNode;
+    framed?: boolean;
+    heading?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+}): ReactElement;

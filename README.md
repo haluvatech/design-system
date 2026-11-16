@@ -78,6 +78,10 @@ Definisikan token tema pada wrapper produk atau root aplikasi. `@haluvatech/desi
 | `x-haluva::badge` | `Badge` | Neutral, success, warning, danger, info. Gunakan teks status yang bermakna. |
 | `x-haluva::card` | `Card` | Header dan footer opsional, isi utama |
 | `x-haluva::input`, `select`, `textarea` | `Input`, `Select`, `Textarea` | Kontrol native dengan label, hint, error dan dukungan atribut HTML |
+| `x-haluva::switch` | `Switch` | Pengaturan on/off menggunakan kontrol native dengan role switch |
+| `x-haluva::separator` | `Separator` | Garis horizontal atau vertikal, dengan label horizontal opsional |
+| `x-haluva::skeleton` | `Skeleton` | Placeholder dekoratif untuk baris teks atau lingkaran |
+| `x-haluva::empty-state` | `EmptyState` | Pesan untuk daftar kosong, dengan ikon dan aksi opsional |
 
 ```tsx
 import { AppShell, NavItem, Text, Card, Input } from '@haluvatech/design-system/react';
@@ -142,6 +146,12 @@ import { DataGrid } from '@haluvatech/design-system/react';
 ```
 
 Komponen menyediakan area scroll horizontal yang bisa difokuskan, gaya header dan baris, serta footer di luar area scroll. Aplikasi menyediakan data, kontrol urut dan filter, state pilihan, dan navigasi halaman. Gunakan `is-selected` pada baris terpilih, `haluva-data-grid__number` pada kolom angka, dan `--haluva-grid-min-width` untuk mengatur lebar minimum tabel.
+
+## Pengaturan dan status daftar
+
+`Switch` memakai atribut input biasa seperti `checked`, `name`, dan `disabled`. Untuk deskripsi Blade, sambungkan slot deskripsi dan input dengan `aria-describedby`. Untuk `Separator` nondekoratif di Blade, sediakan `aria-label` jika perlu nama.
+
+`Skeleton` memakai `--haluva-skeleton-width` dan `--haluva-skeleton-height`. Gunakan satu pesan status di wadah daftar saat data dimuat. Posisikan judul `EmptyState` sesuai hierarki halaman dengan `heading`, lalu tambahkan deskripsi dan aksi jika diperlukan.
 
 ## Sumber dan migrasi
 
