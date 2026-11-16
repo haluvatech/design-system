@@ -349,9 +349,9 @@ pre {
     font-size: var(--haluva-font-size-body);
     color: var(--haluva-text-color, FieldText);
     background: var(--haluva-field-surface, Field);
-    border: 1px solid var(--haluva-border, GrayText);
+    border: 1px solid var(--haluva-field-border, color-mix(in srgb, var(--haluva-border, GrayText) 60%, var(--haluva-field-surface, Field)));
     border-radius: var(--haluva-radius);
-    box-shadow: var(--haluva-shadow-input);
+    box-shadow: var(--haluva-field-shadow, 0 1px 1px rgb(0 0 0 / .035));
 }
 
 textarea.haluva-control { padding-block: 6px; resize: vertical; }

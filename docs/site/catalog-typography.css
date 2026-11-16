@@ -130,6 +130,7 @@
   --haluva-surface: var(--catalog-surface);
   --haluva-shell-surface: var(--catalog-background);
   --haluva-field-surface: var(--catalog-surface);
+  --haluva-field-border: var(--catalog-border);
   --haluva-border: var(--catalog-border-strong);
   --haluva-focus: var(--catalog-focus);
   --haluva-hover-surface: var(--catalog-soft);
