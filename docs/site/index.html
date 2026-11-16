@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/clean-primitives.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; display: grid; grid-template-columns: 258px minmax(0, 1fr); min-height: 100dvh; }
+body { margin: 0; display: grid; grid-template-columns: 258px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100dvh; overflow: hidden; }
 body.collapsed { grid-template-columns: minmax(0, 1fr); }
 body.collapsed .sidebar { display: none; }
 a { color: inherit; text-decoration: none; }
@@ -53,10 +53,14 @@ h1, h2, h3, p { margin: 0; }
 .component-nav a { padding-inline-start: 28px; }
 
 .canvas {
-  min-width: 0; margin: 8px 9px 8px 0; padding: 16px 28px 32px;
+  --canvas-padding: 28px;
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  margin: 8px 9px 8px 0; overflow: hidden;
   border: 1px solid var(--catalog-border); border-radius: 19px; background: var(--catalog-canvas);
 }
-.top-actions { display: flex; justify-content: space-between; min-height: 31px; }
+.top-actions { display: flex; flex: none; justify-content: space-between; min-height: 31px; margin: 16px var(--canvas-padding) 0; }
+.canvas-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--canvas-padding) 32px; }
+.canvas-content:focus-visible { outline-offset: -2px; }
 .top-actions > div { margin-left: auto; display: flex; gap: 5px; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 100px;
@@ -135,14 +139,15 @@ pre {
 
 @media (max-width: 1100px) {
   body { grid-template-columns: 218px minmax(0, 1fr); }
-  .canvas { padding-inline: 20px; }
+  .canvas { --canvas-padding: 20px; }
 }
 @media (max-width: 930px) {
   #groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 740px) {
-  body { display: block; }
-  .canvas { margin: 6px; padding: 12px; }
+  body { grid-template-columns: minmax(0, 1fr); }
+  .canvas { --canvas-padding: 12px; margin: 6px; }
+  .top-actions { margin-top: 12px; }
   .sidebar {
     display: none; position: fixed; z-index: 2; inset: 0 auto 0 0; width: min(280px, 90vw);
     background: var(--catalog-background); box-shadow: 0 0 0 100vmax rgb(15 23 42 / .25);
@@ -500,6 +505,7 @@ SOFTWARE.
 </aside>
 <main class="canvas" id="katalog">
   <header class="top-actions"><button class="icon show-sidebar" id="expand" type="button" aria-label="Tampilkan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></svg></button><div><button id="theme" class="pill" type="button" aria-label="Tema gelap" aria-pressed="false"><span class="sun-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="moon-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button><a class="pill" href="https://github.com/haluvatech/design-system">GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></header>
+  <div class="canvas-content" role="region" aria-label="Katalog komponen dan dokumentasi" tabindex="0">
   <section class="intro"><h1 class="catalog-hero">Komponen UI untuk produk Haluvatech.<br> Satu library untuk Blade, React, dan Next.js.</h1></section>
   <nav class="catalog-tabs" id="category-tabs" aria-label="Filter kategori"></nav>
   <p id="empty" hidden>Tidak ada komponen yang cocok.</p><span id="count" class="sr-only" role="status"></span>
@@ -509,6 +515,7 @@ SOFTWARE.
 <div id="preview-stage" class="preview-stage haluva-theme"></div><a id="preview-docs" href="#instalasi">Lihat panduan instalasi</a>
 </dialog>
   <section class="docs" id="instalasi"><h2 class="catalog-section-title">Instalasi</h2><p class="catalog-description">Paket tersedia di repo GitHub private. Siapkan akses SSH untuk mesin developer dan CI sebelum memasang.</p><div id="guides"></div><a href="https://github.com/haluvatech/design-system#readme">Dokumentasi di GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></section>
+  </div>
 </main>
 <script>
 const sha='4432e1e72a7d05a11687672051b61b886e57734d';
@@ -609,6 +616,27 @@ theme.onclick=()=>{
   const dark=document.documentElement.toggleAttribute('data-dark');
   theme.setAttribute('aria-pressed',String(dark));
 };
+const canvasContent=document.querySelector('.canvas-content');
+let restoredScroll;
+try {
+  const state=JSON.parse(sessionStorage.getItem('haluva-catalog-update') || 'null');
+  sessionStorage.removeItem('haluva-catalog-update');
+  if(state){
+    restoredScroll=state.scrollTop;
+    if(state.category==='all' || groups.some(([id])=>id===state.category))category=state.category;
+    document.documentElement.toggleAttribute('data-dark',state.dark===true);
+    theme.setAttribute('aria-pressed',String(state.dark===true));
+    document.body.classList.toggle('collapsed',state.collapsed===true);
+  }
+}catch{}
+window.addEventListener('haluva:catalog-update',()=>{
+  try{
+    sessionStorage.setItem('haluva-catalog-update',JSON.stringify({
+      category,dark:document.documentElement.hasAttribute('data-dark'),
+      collapsed:document.body.classList.contains('collapsed'),scrollTop:canvasContent.scrollTop,
+    }));
+  }catch{}
+});
 filter();
 const install='npm install "git+ssh://git@github.com/haluvatech/design-system.git#'+sha+'"';
 const guides=[
@@ -632,5 +660,8 @@ for(const [title,steps] of guides){
   block.append(pre,button);body.append(p,block);
  }
  document.querySelector('#guides').append(details);
-}
-</script></body></html>
+} 
+if(Number.isFinite(restoredScroll))requestAnimationFrame(()=>{canvasContent.scrollTop=restoredScroll;});
+</script>
+<script src="/catalog-update.js" defer></script>
+</body></html>
