@@ -43,16 +43,21 @@ export function Card({ header, footer, children, className, ...props }) {
         footer != null && createElement('footer', { className: 'haluva-card__footer' }, footer));
 }
 
-function Field({ as, label, hint, error, id, className, ...props }) {
+function Field({ as, label, hint, error, id, className, leading, trailing, ...props }) {
     const generatedId = useId();
     const controlId = id ?? generatedId;
     const describedBy = [props['aria-describedby'], hint && controlId + '-hint',
         error && controlId + '-error'].filter(Boolean).join(' ');
+    const control = createElement(as, { ...props, id: controlId, className: classes('haluva-control', className),
+        'aria-describedby': describedBy || undefined,
+        'aria-invalid': error ? true : props['aria-invalid'] });
+    const affix = content => createElement('span', { className: 'haluva-control-affix' }, content);
     return createElement('div', { className: 'haluva-field' },
         createElement(Text, { as: 'label', variant: 'label', htmlFor: controlId }, label),
-        createElement(as, { ...props, id: controlId, className: classes('haluva-control', className),
-            'aria-describedby': describedBy || undefined,
-            'aria-invalid': error ? true : props['aria-invalid'] }),
+        leading != null || trailing != null
+            ? createElement('div', { className: 'haluva-control-group' },
+                leading != null && affix(leading), control, trailing != null && affix(trailing))
+            : control,
         hint && createElement(Text, { id: controlId + '-hint', variant: 'caption', muted: true }, hint),
         error && createElement(Text, { id: controlId + '-error', variant: 'caption',
             className: 'haluva-field__error' }, error));

@@ -31,8 +31,8 @@ interface FieldProps {
     error?: string;
 }
 
-export function Input(props: Omit<ComponentPropsWithoutRef<'input'>, 'children'> & FieldProps): ReactElement;
-export function Select(props: ComponentPropsWithoutRef<'select'> & FieldProps): ReactElement;
+export function Input(props: Omit<ComponentPropsWithoutRef<'input'>, 'children'> & FieldProps & { leading?: ReactNode; trailing?: ReactNode }): ReactElement;
+export function Select(props: ComponentPropsWithoutRef<'select'> & FieldProps & { leading?: ReactNode; trailing?: ReactNode }): ReactElement;
 export function Textarea(props: ComponentPropsWithoutRef<'textarea'> & FieldProps): ReactElement;
 
 export function AppShell(props: ComponentPropsWithoutRef<'div'> & {

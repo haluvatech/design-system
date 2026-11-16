@@ -6,7 +6,7 @@
         $attributes->get('aria-describedby'), $hint ? $id.'-hint' : null, $error ? $id.'-error' : null,
     ]));
 @endphp
-<x-haluva::field :label="$label" :id="$id" :hint="$hint" :error="$error">
+<x-haluva::field :label="$label" :id="$id" :hint="$hint" :error="$error" :leading="$leading ?? null" :trailing="$trailing ?? null">
     <input type="{{ $type }}" id="{{ $id }}" name="{{ $name }}"
         {{ $attributes->except(['id', 'aria-describedby', 'aria-invalid'])->class('haluva-control') }}
         @if($description) aria-describedby="{{ $description }}" @endif

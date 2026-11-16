@@ -355,7 +355,62 @@ pre {
 }
 
 textarea.haluva-control { padding-block: 6px; resize: vertical; }
-.haluva-control:disabled { opacity: .5; cursor: not-allowed; }
+.haluva-control:disabled {
+    opacity: 1;
+    color: var(--haluva-muted-text, GrayText);
+    -webkit-text-fill-color: currentColor;
+    background-color: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 91%, var(--haluva-text-color, FieldText)));
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+@media (forced-colors: none) {
+    select.haluva-control:not([multiple]):is(:not([size]), [size='1'], [size='0']) {
+        appearance: none;
+        padding-inline-end: 34px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 14px;
+        background-position: right 10px center;
+    }
+    select.haluva-control:not([multiple]):is(:not([size]), [size='1'], [size='0']):dir(rtl) {
+        background-position: left 10px center;
+    }
+}
+
+.haluva-control-group {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border: 1px solid var(--haluva-field-border, color-mix(in srgb, var(--haluva-border, GrayText) 60%, var(--haluva-field-surface, Field)));
+    border-radius: var(--haluva-radius);
+    background: var(--haluva-field-surface, Field);
+    box-shadow: var(--haluva-field-shadow, 0 1px 1px rgb(0 0 0 / .035));
+}
+.haluva-control-group:has(.haluva-control:disabled) {
+    background: var(--haluva-field-disabled-surface, color-mix(in srgb, var(--haluva-field-surface, Field) 91%, var(--haluva-text-color, FieldText)));
+    box-shadow: none;
+}
+.haluva-control-group:has(.haluva-control[aria-invalid='true']) { border-color: var(--haluva-danger-text, FieldText); }
+.haluva-control-group:has(.haluva-control:focus-visible) { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
+.haluva-control-group .haluva-control {
+    min-width: 0;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+.haluva-control-group .haluva-control:focus-visible { outline: none; }
+.haluva-control-affix {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding-inline-start: 10px;
+    color: var(--haluva-muted-text, GrayText);
+    font-size: var(--haluva-font-size-body);
+}
+.haluva-control-affix:last-child { padding-inline: 0 10px; }
+.haluva-control-affix svg { width: 14px; height: 14px; }
+.haluva-field-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
 .haluva-control[aria-invalid='true'] { border-color: var(--haluva-danger-text, FieldText); }
 .haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: 2px; }
 .haluva-field__error { color: var(--haluva-danger-text, inherit); }
@@ -481,8 +536,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-stage .sample-grid { max-width: 640px; }
 .detail-install { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
 .detail-install select {
-  min-height: 34px; padding: 4px 8px; border: 1px solid var(--catalog-border-strong);
-  border-radius: 8px; color: var(--catalog-text-primary); background: var(--catalog-surface);
+  min-height: 34px; width: auto;
 }
 .detail-command {
   display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-width: 0;
@@ -520,9 +574,6 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
   display: grid; gap: 16px; width: min(100%, 360px); padding: 20px; border: 1px solid var(--catalog-border);
   border-radius: 12px; background: var(--catalog-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .06);
 }
-.detail-field-note { font-size: 12px; color: var(--catalog-text-secondary); }
-.detail-field-error { color: var(--catalog-danger-text); }
-.detail-form-card input[readonly] { background: var(--catalog-soft); }
 @media (max-width: 600px) {
   .detail-install select, .detail-command { max-width: 100%; }
   .detail-form-card { padding: 14px; }

@@ -1,8 +1,96 @@
-const formPreviewCards = {
-  "input": "<div class=\"detail-form-card\">\n    <label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" value=\"Studio Nusantara\" maxlength=\"32\"></label>\n    <label class=\"haluva-field\">Slug workspace<input class=\"haluva-control\" value=\"studio-nusantara\" aria-describedby=\"input-slug-hint\"><span class=\"detail-field-note\" id=\"input-slug-hint\">Gunakan huruf kecil, angka, atau tanda hubung.</span></label>\n    <label class=\"haluva-field\">Email penagihan<input class=\"haluva-control\" type=\"email\" value=\"billing@studio\" aria-invalid=\"true\" aria-describedby=\"input-email-error\"><span class=\"detail-field-note detail-field-error\" id=\"input-email-error\">Masukkan alamat email lengkap.</span></label>\n    <label class=\"haluva-field\">ID workspace<input class=\"haluva-control\" value=\"ws_nusantara\" readonly></label>\n</div>",
-  "select": "<div class=\"detail-form-card\">\n    <label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option><option>Viewer</option></select></label>\n    <label class=\"haluva-field\">Bahasa<select class=\"haluva-control\" aria-describedby=\"select-language-hint\"><option>Indonesia</option><option>English</option></select><span class=\"detail-field-note\" id=\"select-language-hint\">Bahasa yang tampil di workspace.</span></label>\n    <label class=\"haluva-field\">Workspace<select class=\"haluva-control\" disabled><option>Studio Nusantara</option></select></label>\n</div>",
-  "textarea": "<div class=\"detail-form-card\">\n    <label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"3\" placeholder=\"Tambahkan catatan\"></textarea></label>\n    <label class=\"haluva-field\">Deskripsi workspace<textarea class=\"haluva-control\" rows=\"3\" aria-describedby=\"textarea-description-hint\">Ruang kerja tim operasional.</textarea><span class=\"detail-field-note\" id=\"textarea-description-hint\">Catatan ini dapat dilihat anggota workspace.</span></label>\n</div>"
+const fieldExamples = {
+    input: [
+        { kind: 'input', name: 'workspace', label: 'Nama workspace', value: 'Studio Nusantara', maxlength: 32 },
+        { kind: 'input', name: 'search', label: 'Cari kontak', placeholder: 'Cari nama atau email', leading: { path: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>' } },
+        { kind: 'input', name: 'url', label: 'Alamat workspace', value: 'studio-nusantara', trailing: '.haluva.tech' },
+        { kind: 'input', name: 'budget', label: 'Anggaran', value: '500000', inputmode: 'numeric', leading: 'Rp' },
+        { kind: 'input', name: 'billing', label: 'Email penagihan', value: 'billing@studio', type: 'email', error: 'Masukkan alamat email lengkap.' },
+        { kind: 'input', name: 'workspace_id', label: 'ID workspace', value: 'ws_nusantara', disabled: true }
+    ],
+    select: [
+        { kind: 'select', name: 'role', label: 'Peran', options: [['editor', 'Editor'], ['admin', 'Admin'], ['viewer', 'Viewer']] },
+        { kind: 'select', name: 'language', label: 'Bahasa', leading: { path: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>' }, options: [['id', 'Indonesia'], ['en', 'English']], hint: 'Bahasa yang tampil di workspace.' },
+        { kind: 'select', name: 'period', label: 'Periode rekap', trailing: 'WIB', options: [['morning', 'Pagi'], ['evening', 'Sore']] },
+        { kind: 'select', name: 'workspace', label: 'Workspace', options: [['studio', 'Studio Nusantara']], disabled: true }
+    ],
+    textarea: [
+        { kind: 'textarea', name: 'note', label: 'Catatan', rows: 3, placeholder: 'Tambahkan catatan' },
+        { kind: 'textarea', name: 'description', label: 'Deskripsi workspace', rows: 3, value: 'Ruang kerja tim operasional.', hint: 'Deskripsi ini dapat dilihat anggota workspace.' },
+        { kind: 'textarea', name: 'archive', label: 'Catatan arsip', rows: 2, value: 'Catatan dari workspace yang diarsipkan.', disabled: true }
+    ]
 };
+fieldExamples.input.splice(4, 0,
+    { kind: 'input', name: 'verified_email', label: 'Email terverifikasi', value: 'tim@haluva.tech', type: 'email', readonly: true, trailing: { path: '<path d="m20 6-11 11-5-5"/>' } },
+    [
+        { kind: 'select', name: 'country_code', label: 'Kode negara', autocomplete: 'tel-country-code', options: [['+62', '+62'], ['+60', '+60'], ['+65', '+65']] },
+        { kind: 'input', name: 'phone', label: 'Nomor telepon', type: 'tel', autocomplete: 'tel-national', placeholder: '812 3456 7890' }
+    ]
+);
+fieldExamples.select.push(fieldExamples.input.find(Array.isArray));
+
+const escapeExample = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const fieldComponentNames = { input: 'Input', select: 'Select', textarea: 'Textarea' };
+
+function renderFieldExample(field, format) {
+    if (Array.isArray(field)) {
+        const attr = format === 'react' ? 'className' : 'class';
+        return `<div ${attr}="haluva-field-row">\n${field.map(item => renderFieldExample(item, format)).join('\n').replace(/^/gm, '  ')}\n</div>`;
+    }
+    const { kind, name, label, value, options, hint, error, leading, trailing, ...native } = field;
+    const react = format === 'react';
+    const html = format === 'html';
+    const id = 'example-' + name;
+    const affix = content => typeof content === 'string' ? escapeExample(content) :
+        `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" ${react ? 'strokeWidth' : 'stroke-width'}="2" ${react ? 'strokeLinecap' : 'stroke-linecap'}="round" ${react ? 'strokeLinejoin' : 'stroke-linejoin'}="round">${content.path}</svg>`;
+    const attribute = ([key, val]) => {
+        const reactNames = { maxlength: 'maxLength', inputmode: 'inputMode', autocomplete: 'autoComplete', readonly: 'readOnly' };
+        const attr = react ? reactNames[key] ?? key : key;
+        return val === true ? attr : react && typeof val === 'number' ? `${attr}={${val}}` : `${attr}="${escapeExample(val)}"`;
+    };
+    const attributes = { name, ...native };
+    if (value != null && (kind === 'input' || (react && kind === 'textarea'))) attributes[react ? 'defaultValue' : 'value'] = value;
+    if (react && options) attributes.defaultValue = options[0][0];
+    if (html) {
+        if (hint || error) attributes['aria-describedby'] = [hint && id + '-hint', error && id + '-error'].filter(Boolean).join(' ');
+        if (error) attributes['aria-invalid'] = 'true';
+        Object.assign(attributes, { class: 'haluva-control', id });
+    } else {
+        attributes.label = label;
+        if (hint) attributes.hint = hint;
+        if (error) attributes.error = error;
+    }
+    const affixes = Object.entries({ leading, trailing }).filter(([, content]) => content != null);
+    const props = Object.entries(attributes).map(attribute);
+    if (react) props.push(...affixes.map(([side, content]) => typeof content === 'string'
+        ? attribute([side, content]) : `${side}={${affix(content)}}`));
+    const tag = html ? kind : react ? fieldComponentNames[kind] : 'x-haluva::' + kind;
+    const children = options
+        ? options.map(([key, text], index) => `  <option value="${escapeExample(key)}"${!react && index === 0 ? ' selected' : ''}>${escapeExample(text)}</option>`).join('\n')
+        : !react && kind === 'textarea' && value ? escapeExample(value) : '';
+    const slots = !html && !react ? affixes.map(([side, content]) => `  <x-slot:${side}>${affix(content)}</x-slot:${side}>`) : [];
+    const body = [...slots, children].filter(Boolean).join('\n');
+    const control = html && kind === 'input' ? `<input ${props.join(' ')}>`
+        : body ? `<${tag} ${props.join(' ')}>${options || slots.length ? '\n' + body + '\n' : body}</${tag}>`
+        : html ? `<${tag} ${props.join(' ')}></${tag}>` : `<${tag} ${props.join(' ')} />`;
+    if (!html) return control;
+
+    const adornment = content => content == null ? '' : `<span class="haluva-control-affix">${affix(content)}</span>`;
+    const groupedControl = affixes.length ? `<div class="haluva-control-group">${adornment(leading)}${control}${adornment(trailing)}</div>` : control;
+    return `<div class="haluva-field">
+        <label class="haluva-text" data-variant="label" for="${id}">${escapeExample(label)}</label>
+        ${groupedControl}
+        ${hint ? `<p class="haluva-text" data-variant="caption" data-muted id="${id}-hint">${escapeExample(hint)}</p>` : ''}
+        ${error ? `<p class="haluva-text haluva-field__error" data-variant="caption" id="${id}-error">${escapeExample(error)}</p>` : ''}
+    </div>`;
+}
+
+function renderFieldExamples(examples, format) {
+    const body = examples.map(field => renderFieldExample(field, format)).join('\n');
+    if (format === 'html') return `<div class="detail-form-card">${body}</div>`;
+    if (format === 'blade') return body;
+    return `export default function Example() {\n  return (\n    <>\n${body.replace(/^/gm, '      ')}\n    </>\n  );\n}`;
+}
 
 function renderDetailCode(element, source) {
     element.replaceChildren();
@@ -169,8 +257,8 @@ const componentDocumentation = {
   ],
   "input": [
     "Input",
-    "<Input name=\"workspace\" label=\"Nama workspace\" required />",
-    "<x-haluva::input name=\"workspace\" label=\"Nama workspace\" required />",
+    null,
+    null,
     [
       "Mengisi nilai singkat seperti nama, email, atau nomor."
     ],
@@ -179,13 +267,14 @@ const componentDocumentation = {
     [
       "label · Nama field",
       "hint, error · Panduan atau pesan validasi",
-      "type, required · Atribut input native"
+      "type, required, disabled · Atribut input native",
+      "leading, trailing · Ikon atau teks sebelum dan sesudah nilai"
     ]
   ],
   "select": [
     "Select",
-    "<Select name=\"role\" label=\"Peran\" defaultValue=\"editor\">\n  <option value=\"editor\">Editor</option>\n  <option value=\"admin\">Admin</option>\n</Select>",
-    "<x-haluva::select name=\"role\" label=\"Peran\">\n    <option value=\"editor\" selected>Editor</option>\n    <option value=\"admin\">Admin</option>\n</x-haluva::select>",
+    null,
+    null,
     [
       "Memilih satu nilai dari daftar opsi tetap."
     ],
@@ -194,7 +283,8 @@ const componentDocumentation = {
     [
       "label · Nama field",
       "hint, error · Panduan atau pesan validasi",
-      "children / slot · Elemen option"
+      "children / slot · Elemen option",
+      "leading, trailing · Ikon atau teks tambahan"
     ]
   ],
   "checkbox": [
@@ -230,8 +320,8 @@ const componentDocumentation = {
   ],
   "textarea": [
     "Textarea",
-    "<Textarea name=\"note\" label=\"Catatan\" rows={4} />",
-    "<x-haluva::textarea name=\"note\" label=\"Catatan\" rows=\"4\" />",
+    null,
+    null,
     [
       "Catatan, deskripsi, atau jawaban yang bisa terdiri dari beberapa baris."
     ],
@@ -289,7 +379,7 @@ function renderComponentDetail(item, revision) {
         <h1 id="detail-title" class="catalog-title"></h1>
         <p id="detail-description" class="catalog-detail-description"></p>
         <div class="detail-install">
-            <select id="detail-framework" aria-label="Framework instalasi"><option value="react">React / Next.js</option><option value="blade">Blade</option></select>
+            <select class="haluva-control" id="detail-framework" aria-label="Framework instalasi"><option value="react">React / Next.js</option><option value="blade">Blade</option></select>
             <div class="detail-command"><span aria-hidden="true">$</span><code id="detail-install-command" tabindex="0" aria-label="Perintah instalasi"></code><button class="detail-icon-button" id="detail-install-copy" type="button" aria-label="Salin perintah instalasi" title="Salin perintah instalasi"><svg class="lucide-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg></button></div>
         </div>
         <div class="detail-toolbar">
@@ -378,7 +468,8 @@ function renderComponentDetail(item, revision) {
     get('detail-accessibility').textContent = accessibility;
 
     const sample = detail.querySelector('.detail-stage .sample');
-    const renderPreview = () => { sample.innerHTML = formPreviewCards[slug] ?? preview; };
+    const examples = fieldExamples[slug];
+    const renderPreview = () => { sample.innerHTML = examples ? renderFieldExamples(examples, 'html') : preview; };
     renderPreview();
     get('detail-reset').addEventListener('click', renderPreview);
 
@@ -391,7 +482,11 @@ function renderComponentDetail(item, revision) {
         command.textContent = blade
             ? 'composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git && composer require "haluvatech/design-system:dev-main#' + revision + '"'
             : 'npm install "git+ssh://git@github.com/haluvatech/design-system.git#' + revision + '"';
-        source = !exportName ? reactExample : blade ? bladeExample :
+        if (examples) {
+            const components = new Set(examples.flat().map(field => fieldComponentNames[field.kind]));
+            source = (blade ? '' : "import { " + [...components].join(', ') + " } from '@haluvatech/design-system/react';\n\n")
+                + renderFieldExamples(examples, blade ? 'blade' : 'react');
+        } else source = !exportName ? reactExample : blade ? bladeExample :
             "import { " + exportName + " } from '@haluvatech/design-system/react';\n\n" + reactExample;
         get('detail-filename').textContent = slug + (!exportName ? '.css' : blade ? '-example.blade.php' : '.example.tsx');
         renderDetailCode(example, source);
