@@ -40,7 +40,7 @@ h1, h2, h3, p { margin: 0; }
 .search::placeholder { color: var(--catalog-text-secondary); opacity: 1; }
 .catalog-key { white-space: nowrap; background: var(--catalog-background); padding: 3px 4px; border-radius: 4px; }
 .side-links { margin-top: 11px; }
-.component-nav { margin-top: 24px; }
+.component-nav { margin-top: 18px; }
 .side-links a, .component-nav summary, .component-nav a {
   display: block; padding: 6px 9px; border-radius: 7px; color: var(--catalog-text-secondary);
 }
@@ -48,9 +48,22 @@ h1, h2, h3, p { margin: 0; }
 .side-links a[aria-current], .side-links a:hover, .component-nav a:hover {
   background: var(--catalog-hover); color: var(--catalog-text-primary);
 }
-.component-nav summary { color: var(--catalog-text-primary); font-weight: var(--catalog-weight-medium); cursor: pointer; }
-.component-nav summary span, .catalog-tabs span { margin-inline-start: 4px; }
-.component-nav a { padding-inline-start: 28px; }
+.component-nav summary {
+  display: flex; align-items: center; gap: 8px; list-style: none;
+  color: var(--catalog-text-primary); font-weight: var(--catalog-weight-medium); cursor: pointer;
+}
+.component-nav summary::-webkit-details-marker { display: none; }
+.component-nav summary:hover { background: var(--catalog-hover); }
+.component-nav .component-chevron { width: 13px; height: 13px; margin-inline-start: auto; color: var(--catalog-text-secondary); }
+.component-nav details[open] .component-chevron { transform: rotate(90deg); }
+.catalog-tabs span { margin-inline-start: 4px; }
+.component-nav a { padding-inline-start: 33px; }
+.foundation-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#tema .foundation-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+#tema .foundation-swatches li { border: 1px solid var(--catalog-border); border-radius: 8px; padding: 10px; background: var(--catalog-surface); }
+.foundation-swatches span { display: block; height: 28px; border: 1px solid var(--catalog-border); border-radius: 5px; margin-bottom: 6px; }
+.foundation-swatches code { display: block; margin-top: 2px; font-size: .75rem; overflow-wrap: anywhere; }
+#theme-guides { margin-top: 12px; }
 
 .canvas {
   --canvas-padding: 28px;
@@ -530,7 +543,7 @@ SOFTWARE.
   <div class="sidehead"><a href="index.html" class="brand"><svg class="brand-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="180 199 860 860" ><title id="title">Haluvatech — Momentum</title><desc id="desc">Simbol Momentum Haluvatech dengan bentuk miring, lengkungan terbuka, dan aksen emas yang lebih lebar di kanan atas.</desc><path fill="#191c1b" d="M226 966L513 344C527 309 551 291 586 291H744L604 619C599 630 601 641 612 637C673 591 724 578 783 578C908 578 995 649 995 743C995 780 987 808 972 843L924 966H687L744 829C782 747 728 678 646 678C590 678 552 706 527 760L440 966Z"/><path fill="#b18a45" d="M756 291H874C925 291 956 334 942 374L890 490C870 536 828 565 776 571C716 574 659 589 617 625Z"/></svg>Haluvatech UI</a><button type="button" class="icon" id="collapse" aria-label="Sembunyikan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></svg></button></div>
   <label class="search-box"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><input class="search" aria-label="Cari komponen" placeholder="Cari komponen…" type="search"><kbd class="catalog-key" aria-hidden="true">⌘ K</kbd></label>
   <nav class="side-links" aria-label="Utama"><a aria-current="page" href="#katalog"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg>Library</a><a href="#instalasi"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>Dokumentasi</a><a href="#tema"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg>Design System</a></nav>
-  <nav class="component-nav" aria-label="Komponen"><details open><summary>Komponen <span id="side-count" class="catalog-meta"></span></summary><div id="component-links"></div></details></nav>
+  <nav class="component-nav" aria-label="Komponen"><details open><summary><svg class="lucide-icon " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Komponen</span><span id="side-count" class="catalog-meta"></span><svg class="lucide-icon component-chevron" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary><div id="component-links"></div></details></nav>
 </aside>
 <main class="canvas" id="katalog">
   <header class="top-actions"><button class="icon show-sidebar" id="expand" type="button" aria-label="Tampilkan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></svg></button><div><button id="theme" class="pill" type="button" aria-label="Tema gelap" aria-pressed="false"><span class="sun-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="moon-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button><a class="pill" href="https://github.com/haluvatech/design-system">GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></header>
@@ -542,7 +555,30 @@ SOFTWARE.
   <div id="groups"></div>
   </div>
   <article id="component-detail" class="detail-page" hidden></article>
-  <section class="docs" id="instalasi"><h2 class="catalog-section-title">Instalasi</h2><p class="catalog-description">Paket tersedia di repo GitHub private. Siapkan akses SSH untuk mesin developer dan CI sebelum memasang.</p><div id="guides"></div><a href="https://github.com/haluvatech/design-system#readme">Dokumentasi di GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></section>
+  <section class="docs detail-page" id="instalasi" hidden><h1 class="catalog-title">Dokumentasi</h1><p class="catalog-detail-description">Instalasi dan konfigurasi Haluvatech UI untuk React, Next.js, dan Laravel Blade.</p><h2 class="catalog-section-title" style="margin-top:24px">Instalasi</h2><p class="catalog-description">Paket tersedia di repo GitHub private. Siapkan akses SSH untuk mesin developer dan CI sebelum memasang.</p><div id="guides"></div><a href="https://github.com/haluvatech/design-system#readme">Dokumentasi di GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></section>
+  <article class="docs detail-page" id="tema" hidden>
+    <h1 class="catalog-title">Design System</h1>
+    <p class="catalog-detail-description">Fondasi warna, tipografi, dan tema produk Haluvatech UI.</p>
+    <section aria-labelledby="foundation-colors">
+      <h2 class="catalog-section-title" id="foundation-colors">Warna</h2>
+      <p>Gunakan token berdasarkan perannya agar tema bisa berubah di satu tempat.</p>
+      <ul class="foundation-swatches">
+        <li><span style="background:var(--catalog-surface)" aria-hidden="true"></span>Permukaan<code>--haluva-surface</code></li>
+        <li><span style="background:var(--catalog-text-primary)" aria-hidden="true"></span>Teks utama<code>--haluva-text-color</code></li>
+        <li><span style="background:var(--catalog-primary)" aria-hidden="true"></span>Aksi utama<code>--haluva-action</code></li>
+      </ul>
+    </section>
+    <section aria-labelledby="foundation-type">
+      <h2 class="catalog-section-title" id="foundation-type">Tipografi</h2>
+      <p>Pilih varian sesuai hierarki, seperti judul bagian, teks isi, label, atau caption.</p>
+      <div class="foundation-links"><a class="pill" href="/?komponen=text">Lihat skala Text</a></div>
+    </section>
+    <section aria-labelledby="foundation-theme">
+      <h2 class="catalog-section-title" id="foundation-theme">Tema produk</h2>
+      <div id="theme-guides"></div>
+      <div class="foundation-links"><a class="pill" href="/?komponen=theme-tokens">Lihat Theme tokens</a></div>
+    </section>
+  </article>
   </div>
 </main>
 <script src="/component-docs.js"></script>
@@ -602,7 +638,7 @@ tabs.addEventListener('click',event=>{
 });
 search.addEventListener('input',filter);
 search.addEventListener('keydown',event=>{
-  if(detailItem&&event.key==='Enter'&&search.value.trim()){event.preventDefault();navigateCatalog('/?cari='+encodeURIComponent(search.value.trim()));}
+  if(document.querySelector('#catalog-listing').hidden&&event.key==='Enter'&&search.value.trim()){event.preventDefault();navigateCatalog('/?cari='+encodeURIComponent(search.value.trim()));}
 });
 document.addEventListener('keydown',event=>{
   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
@@ -658,8 +694,8 @@ const guides=[
  ['Tema produk',[['Muat CSS tema setelah CSS library dan terapkan pada wrapper produk.',".tema-produk {\n  --haluva-font-family: system-ui, sans-serif;\n  --haluva-action: #b18a45;\n  --haluva-on-action: #191c1b;\n  --haluva-surface: #ffffff;\n  --haluva-text-color: #0a0a0a;\n  --haluva-border: #cbd5e1;\n  --haluva-focus: #475569;\n}"]]]];
 for(const [title,steps] of guides){
  const details=document.createElement('details');
- details.open=title==='React';
- if(title==='Tema produk')details.id='tema';
+ const isTheme=title==='Tema produk';
+ details.open=title==='React'||isTheme;
  const summary=document.createElement('summary');
  summary.textContent=title;details.append(summary);
  const body=document.createElement('div');body.className='doc-body';details.append(body);
@@ -671,33 +707,41 @@ for(const [title,steps] of guides){
   button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(example);button.innerHTML='<svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg> Disalin';}catch{const selection=getSelection();const range=document.createRange();range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);button.textContent='Teks dipilih';}});
   block.append(pre,button);body.append(p,block);
  }
- document.querySelector('#guides').append(details);
+ document.querySelector(isTheme?'#theme-guides':'#guides').append(details);
 } 
 function renderCatalogRoute(state, focus = false) {
   const params=new URLSearchParams(location.search);
   const next=items.find(item=>slug(item[2])===params.get('komponen'));
   const detail=document.querySelector('#component-detail');
-  document.querySelector('#catalog-listing').hidden=!!next;
-  document.querySelector('#instalasi').hidden=!!next;
+  const activeHash=!next&&['#instalasi','#tema'].includes(location.hash)?location.hash:'#katalog';
+  const listing=document.querySelector('#catalog-listing');
+  const docsPage=document.querySelector('#instalasi');
+  const foundationPage=document.querySelector('#tema');
+  listing.hidden=!!next||activeHash!=='#katalog';
+  docsPage.hidden=!!next||activeHash!=='#instalasi';
+  foundationPage.hidden=!!next||activeHash!=='#tema';
   category=validCategory(state?.category ?? params.get('kategori'));
   search.value=state?.search ?? params.get('cari') ?? '';
   for(const link of document.querySelectorAll('#component-links a')){
     if(next && link.dataset.component===slug(next[2]))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  const library=document.querySelector('.side-links a[href="/#katalog"]');
-  if(next)library.removeAttribute('aria-current');
-  else library.setAttribute('aria-current','page');
+  for(const link of document.querySelectorAll('.side-links a')){
+    if(!next&&link.hash===activeHash)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(next)document.querySelector('.component-nav details').open=true;
   if(next && next!==detailItem)renderComponentDetail(next,sha);
   if(!next){
     detail.hidden=true;
     detail.replaceChildren();
-    document.title='Haluvatech Design System';
+    document.title=activeHash==='#instalasi'?'Dokumentasi · Haluvatech UI':activeHash==='#tema'?'Design System · Haluvatech UI':'Haluvatech Design System';
   }
   detailItem=next;
   filter();
   if(focus){
-    const heading=next?detail.querySelector('h1'):document.querySelector('.catalog-hero');
+    const panel=next?detail:activeHash==='#instalasi'?docsPage:activeHash==='#tema'?foundationPage:listing;
+    const heading=panel.querySelector('h1');
     heading.tabIndex=-1;
     heading.focus({preventScroll:true});
   }
@@ -705,7 +749,7 @@ function renderCatalogRoute(state, focus = false) {
   else {
     canvasContent.scrollTop=0;
     const anchor=location.hash.slice(1);
-    if(anchor && anchor!=='katalog')document.getElementById(anchor)?.scrollIntoView();
+    if(activeHash==='#katalog'&&anchor&&anchor!=='katalog')document.getElementById(anchor)?.scrollIntoView({block:'start'});
   }
 }
 
