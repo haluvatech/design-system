@@ -282,17 +282,22 @@ function renderComponentDetail(item, revision) {
             <ul id="detail-when"></ul>
         </section>
         <section aria-labelledby="detail-avoid-title">
-            <h2 class="catalog-section-title" id="detail-avoid-title">Kapan pilih pola lain</h2>
+            <h2 class="catalog-section-title" id="detail-avoid-title">Kapan tidak dipakai</h2>
             <p id="detail-avoid"></p>
         </section>
         <section aria-labelledby="detail-usage-title">
-            <h2 class="catalog-section-title" id="detail-usage-title">Cara pakai</h2>
+            <h2 class="catalog-section-title" id="detail-usage-title">Penggunaan</h2>
             <p id="detail-usage"></p>
             <p><a class="detail-link" id="detail-source">Lihat sumber di GitHub ↗</a></p>
         </section>
         <section aria-labelledby="detail-props-title">
             <h2 class="catalog-section-title" id="detail-props-title"></h2>
-            <dl class="detail-props" id="detail-props"></dl>
+            <div class="detail-props-wrap">
+                <table class="detail-props" aria-labelledby="detail-props-title">
+                    <thead><tr><th scope="col">Nama</th><th scope="col">Deskripsi</th></tr></thead>
+                    <tbody id="detail-props"></tbody>
+                </table>
+            </div>
         </section>
         <section aria-labelledby="detail-accessibility-title">
             <h2 class="catalog-section-title" id="detail-accessibility-title">Aksesibilitas</h2>
@@ -320,14 +325,19 @@ function renderComponentDetail(item, revision) {
         'Muat stylesheet paket, lalu terapkan kelas tema pada wadah aplikasi. Lihat contoh CSS di tab Code.';
     get('detail-source').href = 'https://github.com/haluvatech/design-system/blob/' + revision + '/' +
         (exportName ? (slug === 'checkbox' ? 'react/checkbox.js' : 'react/index.js') : 'styles/tokens.css');
-    get('detail-props-title').textContent = exportName ? 'Props utama' : 'Token utama';
+    get('detail-props-title').textContent = exportName ? 'Props' : 'Token';
     for (const prop of props) {
         const [label, help] = prop.split(' · ');
-        const dt = document.createElement('dt');
-        const dd = document.createElement('dd');
-        dt.textContent = label;
-        dd.textContent = help;
-        get('detail-props').append(dt, dd);
+        const row = document.createElement('tr');
+        const nameCell = document.createElement('th');
+        const nameCode = document.createElement('code');
+        const descriptionCell = document.createElement('td');
+        nameCell.scope = 'row';
+        nameCode.textContent = label;
+        descriptionCell.textContent = help;
+        nameCell.append(nameCode);
+        row.append(nameCell, descriptionCell);
+        get('detail-props').append(row);
     }
     get('detail-accessibility').textContent = accessibility;
 

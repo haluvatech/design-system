@@ -461,7 +461,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
   .component:hover .catalog-card-title a { text-decoration: underline; }
 }
 .component-nav a[aria-current="page"] { background: var(--catalog-hover); color: var(--catalog-text-primary); }
-.detail-page { width: min(100%, 896px); margin: 30px auto 0; min-width: 0; }
+.detail-page { width: min(100%, 894px); margin: 30px auto 0; min-width: 0; }
 .detail-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--catalog-text-secondary); margin-bottom: 18px; }
 .detail-breadcrumb [aria-current] { color: var(--catalog-text-primary); }
 .detail-breadcrumb a:hover, .detail-page .detail-link:hover { text-decoration: underline; }
@@ -469,10 +469,10 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-install { display: inline-flex; margin-top: 16px; }
 .detail-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 28px 0 12px; }
 .detail-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--catalog-soft); }
-.detail-tabs button { border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--catalog-text-secondary); padding: 5px 12px; }
+.detail-tabs button { font-weight: var(--catalog-weight-medium); border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--catalog-text-secondary); padding: 5px 12px; }
 .detail-tabs [aria-selected="true"] { border-color: var(--catalog-border); background: var(--catalog-surface); color: var(--catalog-text-primary); }
 .detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.detail-actions button { min-height: 30px; }
+.detail-actions button { min-height: 30px; font-weight: var(--catalog-weight-medium); }
 .detail-stage { display: grid; place-items: center; min-height: 300px; padding: clamp(16px, 5vw, 52px); border: 1px solid var(--catalog-border); border-radius: 18px; background: var(--catalog-soft); }
 .detail-stage .sample { max-width: 640px; flex-wrap: wrap; }
 .sample .haluva-field { width: 100%; }
@@ -484,13 +484,25 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-code { overflow: auto; padding: 20px; border-radius: 14px; }
 .detail-page section { margin-top: 28px; }
 .detail-page section p { margin-top: 7px; }
-.detail-page ul { padding-inline-start: 20px; }
-.detail-page li + li { margin-top: 4px; }
 .detail-page li, .detail-page section p { color: var(--catalog-text-secondary); }
-.detail-props { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin: 10px 0; border: 1px solid var(--catalog-border); border-radius: 8px; overflow: hidden; }
-.detail-props :is(dt, dd) { margin: 0; padding: 8px 10px; border-bottom: 1px solid var(--catalog-border); overflow-wrap: anywhere; }
-.detail-props :nth-last-child(-n+2) { border-bottom: none; }
-.detail-props dt { background: var(--catalog-soft); }
+.detail-page ul { padding-inline-start: 20px; }
+#component-detail section { margin: 0; padding-top: 48px; scroll-margin-top: 24px; }
+#component-detail section h2 { margin: 0; padding-bottom: 8px; }
+#component-detail section :is(p, ul) { margin: 0; font-size: var(--catalog-type-doc-body); line-height: var(--catalog-leading-doc-body); }
+#component-detail section p + p { margin-top: 8px; }
+#component-detail section li + li { margin-top: 4px; }
+.detail-props-wrap { overflow-x: auto; border: 1px solid var(--catalog-border); border-radius: 8px; }
+.detail-props { width: 100%; border-collapse: collapse; font-size: var(--catalog-type-body); line-height: var(--catalog-leading-table); text-align: start; }
+.detail-props :is(th,td) { padding: 9px 10px; border-bottom: 1px solid var(--catalog-border); text-align: start; overflow-wrap: anywhere; }
+.detail-props thead th { background: var(--catalog-soft); font-weight: var(--catalog-weight-medium); }
+.detail-props tbody th { font-weight: var(--catalog-weight-regular); }
+.detail-props tbody code { font-family: inherit; font-size: var(--catalog-type-prop); }
+.detail-props tbody td { color: var(--catalog-text-secondary); }
+.detail-props tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 600px) {
+  #component-detail section { padding-top: 32px; }
+}
+
 
 </style>
 <!-- Lucide icons · https://lucide.dev
@@ -549,7 +561,7 @@ SOFTWARE.
   <header class="top-actions"><button class="icon show-sidebar" id="expand" type="button" aria-label="Tampilkan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></svg></button><div><button id="theme" class="pill" type="button" aria-label="Tema gelap" aria-pressed="false"><span class="sun-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="moon-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button><a class="pill" href="https://github.com/haluvatech/design-system">GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></header>
   <div class="canvas-content" role="region" aria-label="Katalog komponen dan dokumentasi" tabindex="0">
   <div id="catalog-listing">
-  <section class="intro"><h1 class="catalog-hero">Satu library UI Haluvatech untuk Blade, React, dan Next.js.</h1></section>
+  <section class="intro"><h1 class="catalog-hero">Komponen Haluvatech untuk Blade, React, dan Next.js.</h1></section>
   <nav class="catalog-tabs" id="category-tabs" aria-label="Filter kategori"></nav>
   <p id="empty" hidden>Tidak ada komponen yang cocok.</p><span id="count" class="sr-only" role="status"></span>
   <div id="groups"></div>
@@ -586,25 +598,25 @@ SOFTWARE.
 const sha='2a5db97d6038e9db274b697f73328c9e51379024';
 const groups=[
  ['layout','Layout & navigasi',[
- ['App Shell','Header, rail, panel konteks, dan area konten.','<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
- ['Nav Item','Tautan navigasi dengan indikator halaman aktif.',"<nav aria-label=\"Contoh navigasi\"><a href=\"#nav-item\" class=\"haluva-nav-item\" aria-current=\"page\">Semua Tiket</a></nav>"]]],
+ ['App Shell',"Kerangka workspace dengan header, sidebar, panel konteks, dan area konten yang bergulir.",'<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
+ ['Nav Item',"Tautan sidebar dengan ikon opsional dan penanda halaman aktif.","<nav aria-label=\"Contoh navigasi\"><a href=\"#nav-item\" class=\"haluva-nav-item\" aria-current=\"page\">Semua Tiket</a></nav>"]]],
  ['data','Tampilan data',[
- ['Data Grid','Komposisi Semua Tiket. Sumber Omni-channel tersedia di repo.','<table class="sample-grid"><thead><tr><th scope="col">Kontak</th><th scope="col">Status</th><th scope="col">SLA</th></tr></thead><tbody><tr><td>Ayu Prameswari</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="success">Sesuai target</span></td></tr><tr><td>Bagas Saputra</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="danger">Terlampaui</span></td></tr></tbody></table>',true],
- ['Badge','Label status dan kategori.',"<span class=\"haluva-badge\" data-variant=\"success\">Aktif</span> <span class=\"haluva-badge\" data-variant=\"info\">Menunggu</span>"],
- ["Separator","Pemisah horizontal dengan label opsional.","<div class=\"haluva-separator\" style=\"width:100%\" data-orientation=\"horizontal\"><span class=\"haluva-separator__label\">atau</span></div>"],
- ["Skeleton","Placeholder untuk konten yang sedang dimuat.","<div role=\"status\" style=\"display:grid;gap:8px;width:100%\"><span class=\"sr-only\">Memuat tiket</span><span class=\"haluva-skeleton\" data-variant=\"circle\" aria-hidden=\"true\"></span><span class=\"haluva-skeleton\" aria-hidden=\"true\" style=\"--haluva-skeleton-width:60%\"></span><span class=\"haluva-skeleton\" aria-hidden=\"true\"></span></div>"],
- ["Empty State","Pesan ketika daftar atau pencarian kosong.","<div class=\"haluva-empty-state\" data-framed><p class=\"haluva-empty-state__title\">Belum ada tiket</p><p class=\"haluva-empty-state__description\">Tiket baru akan muncul di sini.</p></div>"],
- ['Card','Wadah dengan bagian header, isi, dan footer.',"<section class=\"haluva-card\"><header class=\"haluva-card__header\">Profil workspace</header><div class=\"haluva-card__body\">Kelola informasi workspace.</div></section>"]]],
+ ['Data Grid',"Tabel operasional dengan header kolom, scroll horizontal, dan footer di luar area scroll.",'<table class="sample-grid"><thead><tr><th scope="col">Kontak</th><th scope="col">Status</th><th scope="col">SLA</th></tr></thead><tbody><tr><td>Ayu Prameswari</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="success">Sesuai target</span></td></tr><tr><td>Bagas Saputra</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="danger">Terlampaui</span></td></tr></tbody></table>',true],
+ ['Badge',"Label ringkas untuk menandai status atau kategori.","<span class=\"haluva-badge\" data-variant=\"success\">Aktif</span> <span class=\"haluva-badge\" data-variant=\"info\">Menunggu</span>"],
+ ["Separator","Garis pemisah horizontal atau vertikal, dengan label opsional di tengah.","<div class=\"haluva-separator\" style=\"width:100%\" data-orientation=\"horizontal\"><span class=\"haluva-separator__label\">atau</span></div>"],
+ ["Skeleton","Placeholder yang menjaga ukuran konten saat data dimuat.","<div role=\"status\" style=\"display:grid;gap:8px;width:100%\"><span class=\"sr-only\">Memuat tiket</span><span class=\"haluva-skeleton\" data-variant=\"circle\" aria-hidden=\"true\"></span><span class=\"haluva-skeleton\" aria-hidden=\"true\" style=\"--haluva-skeleton-width:60%\"></span><span class=\"haluva-skeleton\" aria-hidden=\"true\"></span></div>"],
+ ["Empty State","Judul, penjelasan, dan aksi opsional untuk daftar atau pencarian kosong.","<div class=\"haluva-empty-state\" data-framed><p class=\"haluva-empty-state__title\">Belum ada tiket</p><p class=\"haluva-empty-state__description\">Tiket baru akan muncul di sini.</p></div>"],
+ ['Card',"Wadah untuk konten yang berkaitan, dengan header dan footer opsional.","<section class=\"haluva-card\"><header class=\"haluva-card__header\">Profil workspace</header><div class=\"haluva-card__body\">Kelola informasi workspace.</div></section>"]]],
  ['form','Form & aksi',[
- ['Button','Variasi aksi utama dan sekunder.',"<button class=\"haluva-button\" data-variant=\"primary\" type=\"button\">Simpan</button> <button class=\"haluva-button\" data-variant=\"secondary\" type=\"button\">Batal</button>"],
- ['Input','Field dengan label, hint, dan error.',"<label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" placeholder=\"Studio Nusantara\"></label>"],
- ['Select','Pilihan native dengan label.',"<label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option></select></label>"],
- ['Checkbox','Pilihan dengan label, deskripsi, dan varian kartu.',"<label class=\"haluva-checkbox\" data-variant=\"card\"><span class=\"haluva-checkbox__control\"><input class=\"haluva-checkbox__input\" type=\"checkbox\" checked><span class=\"haluva-checkbox__box\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-checkbox__label\">Notifikasi tiket</span><span class=\"haluva-checkbox__description\">Saat ada balasan baru.</span></span></label>"],
- ["Switch","Aktifkan pengaturan dengan keyboard atau pointer.","<label class=\"haluva-switch\"><span class=\"haluva-switch__control\"><input class=\"haluva-switch__input\" type=\"checkbox\" role=\"switch\" checked><span class=\"haluva-switch__track\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-switch__label\">Ringkasan mingguan</span><span class=\"haluva-switch__description\">Kirim setiap Senin.</span></span></label>"],
- ['Textarea','Input untuk teks beberapa baris.',"<label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"2\"></textarea></label>"]]],
+ ['Button',"Tombol untuk aksi utama, sekunder, ghost, dan destruktif.","<button class=\"haluva-button\" data-variant=\"primary\" type=\"button\">Simpan</button> <button class=\"haluva-button\" data-variant=\"secondary\" type=\"button\">Batal</button>"],
+ ['Input',"Field satu baris dengan label, petunjuk, dan pesan validasi.","<label class=\"haluva-field\">Nama workspace<input class=\"haluva-control\" placeholder=\"Studio Nusantara\"></label>"],
+ ['Select',"Pilih satu nilai dari daftar opsi dengan kontrol bawaan browser.","<label class=\"haluva-field\">Peran<select class=\"haluva-control\"><option>Editor</option><option>Admin</option></select></label>"],
+ ['Checkbox',"Pilihan dengan label, deskripsi, dan status terpilih sebagian.","<label class=\"haluva-checkbox\" data-variant=\"card\"><span class=\"haluva-checkbox__control\"><input class=\"haluva-checkbox__input\" type=\"checkbox\" checked><span class=\"haluva-checkbox__box\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-checkbox__label\">Notifikasi tiket</span><span class=\"haluva-checkbox__description\">Saat ada balasan baru.</span></span></label>"],
+ ["Switch","Kontrol untuk menyalakan atau mematikan pengaturan.","<label class=\"haluva-switch\"><span class=\"haluva-switch__control\"><input class=\"haluva-switch__input\" type=\"checkbox\" role=\"switch\" checked><span class=\"haluva-switch__track\" aria-hidden=\"true\"></span></span><span><span class=\"haluva-switch__label\">Ringkasan mingguan</span><span class=\"haluva-switch__description\">Kirim setiap Senin.</span></span></label>"],
+ ['Textarea',"Field beberapa baris dengan label, petunjuk, dan pesan validasi.","<label class=\"haluva-field\">Catatan<textarea class=\"haluva-control\" rows=\"2\"></textarea></label>"]]],
  ['fondasi','Fondasi',[
- ['Text','Skala ukuran, line height, dan letter spacing.',"<div><p class=\"haluva-text\" data-variant=\"display\">Judul halaman</p><p class=\"haluva-text\" data-variant=\"body\">Teks isi</p><p class=\"haluva-text\" data-variant=\"caption\" data-muted>Caption</p></div>"],
- ['Theme tokens','Produk menentukan warna dan keluarga font.','<div class="sample-inline"><span class="haluva-badge">Surface</span><span class="haluva-badge" data-variant="info">Status</span><button class="haluva-button" data-variant="primary" type="button">Aksi utama</button></div>']]]];
+ ['Text',"Varian tipografi untuk judul, isi, label, dan caption.","<div><p class=\"haluva-text\" data-variant=\"display\">Judul halaman</p><p class=\"haluva-text\" data-variant=\"body\">Teks isi</p><p class=\"haluva-text\" data-variant=\"caption\" data-muted>Caption</p></div>"],
+ ['Theme tokens',"Token CSS untuk mengatur warna dan tipografi produk dari satu tempat.",'<div class="sample-inline"><span class="haluva-badge">Surface</span><span class="haluva-badge" data-variant="info">Status</span><button class="haluva-button" data-variant="primary" type="button">Aksi utama</button></div>']]]];
 const catalog=document.querySelector('#groups');
 const slug=name=>name.toLowerCase().replaceAll(' ','-');
 const items=groups.flatMap(([id,title,entries])=>entries.map(entry=>[id,title,...entry]));

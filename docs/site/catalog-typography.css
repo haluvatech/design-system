@@ -8,9 +8,13 @@
   --catalog-type-section: 20px;
   --catalog-type-title: 32px;
   --catalog-type-detail-body: 16px;
+  --catalog-type-doc-body: 14px;
+  --catalog-type-prop: 12.5px;
   --catalog-leading-body: 18.571px;
   --catalog-leading-hero: 30px;
-  --catalog-leading-section: 25px;
+  --catalog-leading-section: 24px;
+  --catalog-leading-doc-body: 22px;
+  --catalog-leading-table: 20px;
   --catalog-leading-title: 44px;
   --catalog-leading-detail-body: 24px;
   --catalog-tracking-heading: -.025em;
@@ -69,6 +73,7 @@
   color: var(--catalog-text-primary);
   background: var(--catalog-background);
   font: var(--catalog-weight-regular) var(--catalog-type-body)/var(--catalog-leading-body) var(--catalog-font-family);
+  font-optical-sizing: none;
 }
 
 .catalog-hero, .catalog-title, .catalog-section-title {
@@ -77,7 +82,6 @@
 .catalog-hero {
   width: min(100%, 384px);
   text-wrap: balance;
-  font-optical-sizing: none;
   font-size: var(--catalog-type-hero);
   line-height: var(--catalog-leading-hero);
   font-weight: var(--catalog-weight-medium);
@@ -90,7 +94,8 @@
 .catalog-section-title {
   font-size: var(--catalog-type-section);
   line-height: var(--catalog-leading-section);
-  font-weight: var(--catalog-weight-medium);
+  font-weight: var(--catalog-weight-semibold);
+  letter-spacing: -.4px;
 }
 .catalog-card-title, .catalog-description {
   font-size: var(--catalog-type-body);
