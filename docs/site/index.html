@@ -691,7 +691,7 @@ SOFTWARE.
 </main>
 <script src="/component-docs.js"></script>
 <script>
-const sha='d1c72ce362088a56947faf35e724a99a9b16621b';
+const sha='7117aca4d513e4284c8a22baf2f186feff108011';
 const groups=[
  ['layout','Layout & navigasi',[
  ['App Shell',"Kerangka workspace dengan header, sidebar, panel konteks, dan area konten yang bergulir.",'<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
@@ -798,7 +798,7 @@ const install='npm install "git+ssh://git@github.com/haluvatech/design-system.gi
 const guides=[
  ['React',[['Pasang package dari GitHub',install],['Impor CSS sekali di entry point dan contohkan Button.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport function SaveAction() {\n  return <Button type=\"submit\">Simpan</Button>;\n}"]]],
  ['Next.js App Router',[['Pasang package React yang sama.',install],['Impor CSS di app/layout.tsx. Letakkan handler seperti onClick dan state pada Client Component.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport default function Page() {\n  return <Button>Simpan</Button>;\n}"]]],
- ['Laravel Blade',[['Daftarkan repository Composer dan pasang package.','composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git\ncomposer require "haluvatech/design-system:dev-main#'+sha+'"'],['Publikasikan stylesheet. Gunakan --force saat memperbarui aset.','php artisan vendor:publish --tag=haluvatech-design-system-assets'],['Muat stylesheet di layout dan pakai komponen Blade.',"<link rel=\"stylesheet\" href=\"{{ asset('vendor/haluvatech-design-system/index.css') }}\">\n<script type=\"module\" src=\"{{ asset('vendor/haluvatech-design-system/select-auto.js') }}\"><" + "/script>\n<x-haluva::button type=\"submit\">Simpan</x-haluva::button>"]]],
+ ['Laravel Blade',[['Daftarkan repository Composer dan pasang package.','composer config repositories.haluvatech-design-system vcs git@github.com:haluvatech/design-system.git\ncomposer require "haluvatech/design-system:dev-main#'+sha+'"'],['Publikasikan stylesheet dan skrip. Gunakan --force saat memperbarui aset.','php artisan vendor:publish --tag=haluvatech-design-system-assets'],['Muat stylesheet di layout dan pakai komponen Blade.',"<link rel=\"stylesheet\" href=\"{{ asset('vendor/haluvatech-design-system/index.css') }}\">\n<script type=\"module\" src=\"{{ asset('vendor/haluvatech-design-system/select-auto.js') }}\"><" + "/script>\n<x-haluva::button type=\"submit\">Simpan</x-haluva::button>"]]],
  ['Tema produk',[['Muat CSS tema setelah CSS library dan terapkan pada wrapper produk.',".tema-produk {\n  --haluva-font-family: system-ui, sans-serif;\n  --haluva-action: #b18a45;\n  --haluva-on-action: #191c1b;\n  --haluva-surface: #ffffff;\n  --haluva-text-color: #0a0a0a;\n  --haluva-border: #cbd5e1;\n  --haluva-focus: #475569;\n}"]]]];
 for(const [title,steps] of guides){
  const details=document.createElement('details');
