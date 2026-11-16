@@ -482,15 +482,15 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-stage .haluva-control { max-width: 360px; }
 .detail-stage .sample-grid { max-width: 640px; }
 .detail-code { overflow: auto; padding: 20px; border-radius: 14px; }
-.detail-page section { margin-top: 28px; }
-.detail-page section p { margin-top: 7px; }
-.detail-page li, .detail-page section p { color: var(--catalog-text-secondary); }
-.detail-page ul { padding-inline-start: 20px; }
-#component-detail section { margin: 0; padding-top: 48px; scroll-margin-top: 24px; }
-#component-detail section h2 { margin: 0; padding-bottom: 8px; }
-#component-detail section :is(p, ul) { margin: 0; font-size: var(--catalog-type-doc-body); line-height: var(--catalog-leading-doc-body); }
-#component-detail section p + p { margin-top: 8px; }
-#component-detail section li + li { margin-top: 4px; }
+.detail-page > section { margin-top: 28px; }
+.detail-page > section p { margin-top: 7px; }
+.detail-page > section li, .detail-page > section p { color: var(--catalog-text-secondary); }
+.detail-page > section ul { padding-inline-start: 20px; }
+#component-detail > section { margin: 0; padding-top: 48px; scroll-margin-top: 24px; }
+#component-detail > section h2 { margin: 0; padding-bottom: 8px; }
+#component-detail > section :is(p, ul) { margin: 0; font-size: var(--catalog-type-doc-body); line-height: var(--catalog-leading-doc-body); }
+#component-detail > section p + p { margin-top: 8px; }
+#component-detail > section li + li { margin-top: 4px; }
 .detail-props-wrap { overflow-x: auto; border: 1px solid var(--catalog-border); border-radius: 8px; }
 .detail-props { width: 100%; border-collapse: collapse; font-size: var(--catalog-type-body); line-height: var(--catalog-leading-table); text-align: start; }
 .detail-props :is(th,td) { padding: 9px 10px; border-bottom: 1px solid var(--catalog-border); text-align: start; overflow-wrap: anywhere; }
@@ -500,7 +500,7 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-props tbody td { color: var(--catalog-text-secondary); }
 .detail-props tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 600px) {
-  #component-detail section { padding-top: 32px; }
+  #component-detail > section { padding-top: 32px; }
 }
 
 

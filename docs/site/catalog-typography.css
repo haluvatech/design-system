@@ -74,6 +74,7 @@
   background: var(--catalog-background);
   font: var(--catalog-weight-regular) var(--catalog-type-body)/var(--catalog-leading-body) var(--catalog-font-family);
   font-optical-sizing: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 .catalog-hero, .catalog-title, .catalog-section-title {
