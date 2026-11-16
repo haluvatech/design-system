@@ -44,7 +44,8 @@ export function enhanceSelect(select) {
     const topLayer = typeof panel.showPopover === 'function';
 
     function sync() {
-        value.textContent = select.selectedOptions[0]?.label || 'Pilih opsi';
+        const selected = select.selectedOptions[0];
+        value.textContent = selected?.dataset.display || selected?.label || 'Pilih opsi';
         trigger.disabled = select.matches(':disabled');
         const labels = [...select.labels];
         labels.forEach((label, i) => { if (!label.id) label.id = id + '-label-' + i; });
@@ -223,7 +224,7 @@ export function enhanceSelect(select) {
     }, options);
     select.form?.addEventListener('reset', () => requestAnimationFrame(() => { close(false); sync(); }), options);
     const observer = new MutationObserver(() => { sync(); if (!panel.hidden) renderOptions(); });
-    observer.observe(select, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'selected', 'value', 'label', 'hidden', 'aria-label', 'aria-labelledby', 'aria-invalid', 'aria-describedby'] });
+    observer.observe(select, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'selected', 'value', 'label', 'data-display', 'hidden', 'aria-label', 'aria-labelledby', 'aria-invalid', 'aria-describedby'] });
     const fieldset = select.closest('fieldset');
     if (fieldset) observer.observe(fieldset, { attributes: true, attributeFilter: ['disabled'] });
 

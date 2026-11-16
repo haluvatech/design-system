@@ -22,7 +22,7 @@ const fieldExamples = {
 fieldExamples.input.splice(4, 0,
     { kind: 'input', name: 'verified_email', label: 'Email terverifikasi', value: 'tim@haluva.tech', type: 'email', readonly: true, trailing: { path: '<path d="m20 6-11 11-5-5"/>' } },
     [
-        { kind: 'select', name: 'country_code', label: 'Kode negara', autocomplete: 'tel-country-code', options: [{ group: 'Asia Tenggara', items: [['+62', 'Indonesia (+62)'], ['+60', 'Malaysia (+60)'], ['+65', 'Singapura (+65)']] }, { group: 'Asia Timur', items: [['+81', 'Jepang (+81)'], ['+82', 'Korea Selatan (+82)']] }] },
+        { kind: 'select', name: 'country_code', label: 'Kode negara', autocomplete: 'tel-country-code', options: [{ group: 'Asia Tenggara', items: [['+62', 'Indonesia (+62)', '+62'], ['+60', 'Malaysia (+60)', '+60'], ['+65', 'Singapura (+65)', '+65']] }, { group: 'Asia Timur', items: [['+81', 'Jepang (+81)', '+81'], ['+82', 'Korea Selatan (+82)', '+82']] }] },
         { kind: 'input', name: 'phone', label: 'Nomor telepon', type: 'tel', autocomplete: 'tel-national', placeholder: '812 3456 7890' }
     ]
 );
@@ -67,7 +67,7 @@ function renderFieldExample(field, format) {
     if (react) props.push(...affixes.map(([side, content]) => typeof content === 'string'
         ? attribute([side, content]) : `${side}={${affix(content)}}`));
     const tag = html ? kind : react ? fieldComponentNames[kind] : 'x-haluva::' + kind;
-    const optionMarkup = ([key, text]) => `<option value="${escapeExample(key)}"${!react && key === initial ? ' selected' : ''}>${escapeExample(text)}</option>`;
+    const optionMarkup = ([key, text, display]) => `<option value="${escapeExample(key)}"${display ? ` data-display="${escapeExample(display)}"` : ''}${!react && key === initial ? ' selected' : ''}>${escapeExample(text)}</option>`;
     const children = options
         ? options.map(option => option.items
             ? `  <optgroup label="${escapeExample(option.group)}">\n${option.items.map(item => '    ' + optionMarkup(item)).join('\n')}\n  </optgroup>`
