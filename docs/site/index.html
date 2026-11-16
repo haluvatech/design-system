@@ -438,18 +438,48 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
     clip-path: inset(50%);
 }
 
-#component-preview {
-    max-height: calc(100dvh - 24px); width: min(640px, calc(100% - 24px)); padding: 20px;
-    border: 1px solid var(--catalog-border); border-radius: 14px; color: inherit; background: var(--catalog-surface);
+
+.component { position: relative; }
+.component .sample { pointer-events: none; }
+.component .catalog-card-title a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.component .catalog-card-title a:focus-visible { outline: none; }
+.component:has(.catalog-card-title a:focus-visible) { outline: 2px solid var(--catalog-focus); outline-offset: 2px; }
+@media (hover: hover) {
+  .component:hover { border-color: var(--catalog-border-strong); }
+  .component:hover .catalog-card-title a { text-decoration: underline; }
 }
-#component-preview::backdrop { background: rgb(15 23 42 / .5); }
-.preview-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-.preview-head > div { min-width: 0; overflow-wrap: anywhere; }
-.preview-stage { margin-block: 16px; background: var(--catalog-soft); padding: 20px; border-radius: 8px; }
+.component-nav a[aria-current="page"] { background: var(--catalog-hover); color: var(--catalog-text-primary); }
+.detail-page { width: min(100%, 896px); margin: 30px auto 0; min-width: 0; }
+.detail-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--catalog-text-secondary); margin-bottom: 18px; }
+.detail-breadcrumb [aria-current] { color: var(--catalog-text-primary); }
+.detail-breadcrumb a:hover, .detail-page .detail-link:hover { text-decoration: underline; }
+.detail-page .catalog-detail-description { margin-top: 8px; }
+.detail-install { display: inline-flex; margin-top: 16px; }
+.detail-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 28px 0 12px; }
+.detail-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--catalog-soft); }
+.detail-tabs button { border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--catalog-text-secondary); padding: 5px 12px; }
+.detail-tabs [aria-selected="true"] { border-color: var(--catalog-border); background: var(--catalog-surface); color: var(--catalog-text-primary); }
+.detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.detail-actions button { min-height: 30px; }
+.detail-stage { display: grid; place-items: center; min-height: 300px; padding: clamp(16px, 5vw, 52px); border: 1px solid var(--catalog-border); border-radius: 18px; background: var(--catalog-soft); }
+.detail-stage .sample { max-width: 640px; flex-wrap: wrap; }
 .sample .haluva-field { width: 100%; }
-.preview-stage .sample { flex-wrap: wrap; }
 .stage .haluva-card__header, .stage .haluva-card__body { padding: 8px; }
-#preview-docs { text-decoration: underline; }
+#detail-framework-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+#detail-framework-label select { color: inherit; background: var(--catalog-surface); border: 1px solid var(--catalog-border); border-radius: 6px; padding: 4px 8px; }
+.detail-stage .haluva-control { max-width: 360px; }
+.detail-stage .sample-grid { max-width: 640px; }
+.detail-code { overflow: auto; padding: 20px; border-radius: 14px; }
+.detail-page section { margin-top: 28px; }
+.detail-page section p { margin-top: 7px; }
+.detail-page ul { padding-inline-start: 20px; }
+.detail-page li + li { margin-top: 4px; }
+.detail-page li, .detail-page section p { color: var(--catalog-text-secondary); }
+.detail-props { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin: 10px 0; border: 1px solid var(--catalog-border); border-radius: 8px; overflow: hidden; }
+.detail-props :is(dt, dd) { margin: 0; padding: 8px 10px; border-bottom: 1px solid var(--catalog-border); overflow-wrap: anywhere; }
+.detail-props :nth-last-child(-n+2) { border-bottom: none; }
+.detail-props dt { background: var(--catalog-soft); }
+
 </style>
 <!-- Lucide icons · https://lucide.dev
 ISC License
@@ -506,19 +536,19 @@ SOFTWARE.
 <main class="canvas" id="katalog">
   <header class="top-actions"><button class="icon show-sidebar" id="expand" type="button" aria-label="Tampilkan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></svg></button><div><button id="theme" class="pill" type="button" aria-label="Tema gelap" aria-pressed="false"><span class="sun-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="moon-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button><a class="pill" href="https://github.com/haluvatech/design-system">GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></header>
   <div class="canvas-content" role="region" aria-label="Katalog komponen dan dokumentasi" tabindex="0">
+  <div id="catalog-listing">
   <section class="intro"><h1 class="catalog-hero">Komponen UI untuk produk Haluvatech.<br> Satu library untuk Blade, React, dan Next.js.</h1></section>
   <nav class="catalog-tabs" id="category-tabs" aria-label="Filter kategori"></nav>
   <p id="empty" hidden>Tidak ada komponen yang cocok.</p><span id="count" class="sr-only" role="status"></span>
   <div id="groups"></div>
-<dialog id="component-preview" aria-labelledby="preview-title">
-<div class="preview-head"><div><h2 class="catalog-title" id="preview-title"></h2><p id="preview-description" class="catalog-detail-description"></p></div><form method="dialog"><button class="pill" type="submit" autofocus>Tutup</button></form></div>
-<div id="preview-stage" class="preview-stage haluva-theme"></div><a id="preview-docs" href="#instalasi">Lihat panduan instalasi</a>
-</dialog>
+  </div>
+  <article id="component-detail" class="detail-page" hidden></article>
   <section class="docs" id="instalasi"><h2 class="catalog-section-title">Instalasi</h2><p class="catalog-description">Paket tersedia di repo GitHub private. Siapkan akses SSH untuk mesin developer dan CI sebelum memasang.</p><div id="guides"></div><a href="https://github.com/haluvatech/design-system#readme">Dokumentasi di GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></section>
   </div>
 </main>
+<script src="/component-docs.js"></script>
 <script>
-const sha='4432e1e72a7d05a11687672051b61b886e57734d';
+const sha='2a5db97d6038e9db274b697f73328c9e51379024';
 const groups=[
  ['layout','Layout & navigasi',[
  ['App Shell','Header, rail, panel konteks, dan area konten.','<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
@@ -543,41 +573,24 @@ const groups=[
 const catalog=document.querySelector('#groups');
 const slug=name=>name.toLowerCase().replaceAll(' ','-');
 const items=groups.flatMap(([id,title,entries])=>entries.map(entry=>[id,title,...entry]));
+const detailHref=name=>'/?komponen='+encodeURIComponent(slug(name));
+const catalogParams=new URLSearchParams(location.search);
+const detailItem=items.find(item=>slug(item[2])===catalogParams.get('komponen'));
 catalog.innerHTML=items.map(([id,title,name,desc,preview,ref])=>{
-  const link=ref||name==='App Shell'?'semua-tiket.html':'#'+slug(name);
-  return '<article class="component" id="'+slug(name)+'" data-category="'+id+'"><div class="stage"><span class="category catalog-label">'+title+'</span>'+(ref?'<span class="reference catalog-label">Referensi</span>':'')+'<div class="sample haluva-theme">'+preview+'</div></div><div class="info"><div class="card-copy"><h3 class="catalog-card-title"><a href="'+link+'">'+name+'</a></h3><p class="catalog-description">'+desc+'</p></div><a class="icon card-action" href="'+link+'" aria-label="'+'Buka preview '+name+'"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></article>';
+  const link=detailHref(name);
+  return '<article class="component" id="'+slug(name)+'" data-category="'+id+'"><div class="stage"><span class="category catalog-label">'+title+'</span>'+(ref?'<span class="reference catalog-label">Referensi</span>':'')+'<div class="sample haluva-theme" inert aria-hidden="true">'+preview+'</div></div><div class="info"><div class="card-copy"><h3 class="catalog-card-title"><a href="'+link+'">'+name+'</a></h3><p class="catalog-description">'+desc+'</p></div></div></article>';
 }).join('');
-document.querySelector('#component-links').innerHTML=items.map(([, ,name])=>'<a href="#'+slug(name)+'" data-component="'+slug(name)+'">'+name+'</a>').join('');
+document.querySelector('#component-links').innerHTML=items.map(([, ,name])=>'<a href="'+detailHref(name)+'" data-component="'+slug(name)+'"'+(detailItem?.[2]===name?' aria-current="page"':'')+'>'+name+'</a>').join('');
 document.querySelector('#side-count').textContent=items.length;
 const tabs=document.querySelector('#category-tabs');
 tabs.innerHTML=[['all','Komponen',items.length],...groups.map(([id,title,entries])=>[id,title,entries.length])].map(([id,title,total])=>'<button type="button" data-category="'+id+'" aria-pressed="'+(id==='all')+'">'+title+' <span class="catalog-meta">'+total+'</span></button>').join('');
-const dialog=document.querySelector('#component-preview');
-const stage=document.querySelector('#preview-stage');
-const docs=document.querySelector('#preview-docs');
-let trigger;
-catalog.addEventListener('click',event=>{
-  const link=event.target.closest('.info a');
-  if(!link||!link.getAttribute('href').startsWith('#'))return;
-  event.preventDefault();
-  const [, ,name,description,sample]=items.find(item=>slug(item[2])===link.closest('article').id);
-  trigger=link;
-  document.querySelector('#preview-title').textContent=name;
-  document.querySelector('#preview-description').textContent=description;
-  stage.innerHTML='<div class="sample">'+sample+'</div>';
-  docs.href=name==='Theme tokens'?'#tema':'#instalasi';
-  dialog.showModal();
-});
-let navigating=false;
-docs.addEventListener('click',()=>{navigating=true;dialog.close();});
-dialog.addEventListener('close',()=>{
-  if(!navigating)trigger?.focus({preventScroll:true});
-  navigating=false;
-  stage.replaceChildren();
-});
 const search=document.querySelector('.search');
-let category='all';
+const requestedCategory=catalogParams.get('kategori');
+let category=groups.some(([id])=>id===requestedCategory)?requestedCategory:'all';
+search.value=catalogParams.get('cari')||'';
 function filter(){
   const term=search.value.trim().toLowerCase();
+  for(const link of document.querySelectorAll('#component-links a'))link.hidden=!!term&&!link.textContent.toLowerCase().includes(term);
   let total=0;
   for(const card of catalog.children){
     card.hidden=(category!=='all'&&card.dataset.category!==category)||!card.textContent.toLowerCase().includes(term);
@@ -592,6 +605,9 @@ tabs.addEventListener('click',event=>{
   if(button){category=button.dataset.category;filter();}
 });
 search.addEventListener('input',filter);
+search.addEventListener('keydown',event=>{
+  if(detailItem&&event.key==='Enter'&&search.value.trim())location.href='/?cari='+encodeURIComponent(search.value.trim());
+});
 document.querySelector('#component-links').addEventListener('click',event=>{
   if(!event.target.closest('a'))return;
   category='all';search.value='';filter();
@@ -612,8 +628,14 @@ document.querySelector('#expand').onclick=()=>{
   document.body.classList.remove('collapsed');document.body.classList.add('mobile-open');search.focus();
 };
 const theme=document.querySelector('#theme');
+try {
+  const dark=sessionStorage.getItem('haluva-catalog-dark')==='true';
+  document.documentElement.toggleAttribute('data-dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+}catch{}
 theme.onclick=()=>{
   const dark=document.documentElement.toggleAttribute('data-dark');
+  try{sessionStorage.setItem('haluva-catalog-dark',String(dark));}catch{}
   theme.setAttribute('aria-pressed',String(dark));
 };
 const canvasContent=document.querySelector('.canvas-content');
@@ -661,6 +683,15 @@ for(const [title,steps] of guides){
  }
  document.querySelector('#guides').append(details);
 } 
+if(detailItem){
+  document.querySelector('#catalog-listing').hidden=true;
+  document.querySelector('#instalasi').hidden=true;
+  for(const link of document.querySelectorAll('.side-links a')){
+    link.href='/'+link.getAttribute('href');
+    link.removeAttribute('aria-current');
+  }
+  renderComponentDetail(detailItem,sha);
+}
 if(Number.isFinite(restoredScroll))requestAnimationFrame(()=>{canvasContent.scrollTop=restoredScroll;});
 </script>
 <script src="/catalog-update.js" defer></script>
