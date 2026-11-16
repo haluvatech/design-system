@@ -62,3 +62,8 @@ export function Checkbox(props: Omit<ComponentPropsWithoutRef<'input'>, 'childre
     variant?: 'plain' | 'card';
     indeterminate?: boolean;
 }): ReactElement;
+
+export function DataGrid(props: ComponentPropsWithoutRef<'div'> & {
+    label: string;
+    footer?: ReactNode;
+}): ReactElement;

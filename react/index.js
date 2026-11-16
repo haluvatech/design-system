@@ -97,3 +97,11 @@ export function NavItem({ icon, active = false, children, className, ...props })
 }
 
 export { Checkbox } from './checkbox.js';
+
+export function DataGrid({ label, footer, children, className, ...props }) {
+    return createElement('div', { ...props, className: classes('haluva-data-grid', className) },
+        createElement('div', {
+            className: 'haluva-data-grid__scroll', role: 'region', 'aria-label': label, tabIndex: 0,
+        }, createElement('table', { 'aria-label': label }, children)),
+        footer != null && createElement('footer', { className: 'haluva-data-grid__footer' }, footer));
+}

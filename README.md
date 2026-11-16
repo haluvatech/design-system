@@ -120,6 +120,29 @@ Gunakan prop `indeterminate` untuk pilihan sebagian, serta `description` dan `er
 Di Blade, gunakan atribut `aria-describedby` untuk menghubungkan slot deskripsi atau error.
 Set properti DOM `input.indeterminate` untuk pilihan sebagian.
 
+## Data Grid
+
+`DataGrid` tersedia lewat `@haluvatech/design-system/react`. Di Blade, gunakan `x-haluva::data-grid`. Isi komponen menggunakan `thead` dan `tbody` native.
+
+```tsx
+import { DataGrid } from '@haluvatech/design-system/react';
+
+<DataGrid label="Tiket" footer={<span>1 tiket</span>}>
+    <thead><tr><th scope="col">Kontak</th><th scope="col">Status</th></tr></thead>
+    <tbody><tr><td>Ayu</td><td>Terbuka</td></tr></tbody>
+</DataGrid>
+```
+
+```blade
+<x-haluva::data-grid label="Tiket">
+    <thead><tr><th scope="col">Kontak</th><th scope="col">Status</th></tr></thead>
+    <tbody><tr><td>Ayu</td><td>Terbuka</td></tr></tbody>
+    <x-slot:footer>1 tiket</x-slot:footer>
+</x-haluva::data-grid>
+```
+
+Komponen menyediakan area scroll horizontal yang bisa difokuskan, gaya header dan baris, serta footer di luar area scroll. Aplikasi menyediakan data, kontrol urut dan filter, state pilihan, dan navigasi halaman. Gunakan `is-selected` pada baris terpilih, `haluva-data-grid__number` pada kolom angka, dan `--haluva-grid-min-width` untuk mengatur lebar minimum tabel.
+
 ## Sumber dan migrasi
 
 Sumber desain adalah [Omni-channel v2](https://github.com/haluvatech/omni-channel), terutama `resources/css/tk-tokens.css`, `resources/css/design-system/v2.css`, `resources/css/design-system/workspace.css`, dan katalog `/app/design-system`. Adaptasi ini mencakup kerangka workspace serta primitive di atas. Rail yang bisa diperluas, drawer asli, password toggle, tombol loading dengan Livewire, dan primitive interaktif seperti dropdown, modal, tab, tabel, toast, serta OTP masih membutuhkan adaptasi dan verifikasi.

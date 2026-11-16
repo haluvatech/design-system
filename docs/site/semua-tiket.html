@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="/catalog-typography.css">
+<link rel="stylesheet" href="/data-grid.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; --preview-navigation-height: 40px; }
@@ -98,9 +99,18 @@ body { margin: 0; --preview-navigation-height: 40px; }
 .tk-v2-shell__content { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 24px; }
 
 .tk-v2-admin-tabel-wadah {
+  --haluva-border: var(--tk-v2-border-soft);
+  --haluva-muted-text: var(--catalog-text-on-soft);
+  --haluva-hover-surface: var(--tk-v2-subtle);
+  --haluva-nav-active-surface: var(--tk-v2-navigation-active-surface);
+  --haluva-focus: var(--tk-v2-focus);
+  --haluva-grid-min-width: 740px;
+  --haluva-text-color: var(--tk-v2-text);
+  --haluva-grid-font-size: var(--catalog-type-body);
+  --haluva-grid-line-height: var(--catalog-leading-body);
   border: 1px solid var(--tk-v2-border-soft); border-radius: var(--tk-v2-radius-lg); background: var(--tk-v2-surface);
 }
-.tk-v2-admin-tabel { min-width: 740px; }
+
 .tk-v2-admin-tabel th:first-child { width: 42px; }
 .tk-v2-admin-tabel th:nth-child(2) { width: 23%; }
 .tk-v2-admin-tabel time { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -150,15 +160,6 @@ body { margin: 0; --preview-navigation-height: 40px; }
 .tk-v2 .tk-v2-data-grid__footer { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: var(--catalog-type-meta); color: var(--tk-v2-muted); }
 .tk-v2 .tk-v2-data-grid-search { min-width: 0; }
 .tk-v2 .tk-v2-data-grid-search .tk-v2-field__heading { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tk-v2 .tk-v2-data-grid-table { min-width: 0; max-width: 100%; overflow: hidden; }
-.tk-v2 .tk-v2-data-grid-table__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-.tk-v2 .tk-v2-data-grid-table__scroll:focus-visible { outline: 1px solid var(--tk-v2-focus); outline-offset: -2px; }
-.tk-v2 .tk-v2-data-grid-table table { width: 100%; border-collapse: collapse; font-size: var(--catalog-type-body); line-height: var(--catalog-leading-body); }
-.tk-v2 .tk-v2-data-grid-table :is(th,td) { padding: 8px 12px; vertical-align: middle; border-inline-end: 1px solid var(--tk-v2-border-soft); border-bottom: 1px solid var(--tk-v2-border-soft); }
-.tk-v2 .tk-v2-data-grid-table th { text-align: start; white-space: nowrap; color: var(--catalog-text-on-soft); font-size: var(--catalog-type-body); font-weight: var(--catalog-weight-medium); background: var(--tk-v2-subtle); }
-.tk-v2 .tk-v2-data-grid-table tr:last-child td { border-bottom: 0; }
-.tk-v2 .tk-v2-data-grid-table tbody tr:is(:hover, :focus-within) td { background: var(--tk-v2-subtle); }
-.tk-v2 .tk-v2-data-grid-table tbody tr.is-selected td { background: var(--tk-v2-navigation-active-surface); }
 .tk-v2 .tk-v2-data-grid-identity { display: grid; gap: 3px; min-width: 140px; }
 .tk-v2 .tk-v2-data-grid-identity__primary { font-weight: var(--catalog-weight-medium); color: var(--tk-v2-text); text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
 .tk-v2 a.tk-v2-data-grid-identity__primary:hover { text-decoration: underline; }
@@ -181,7 +182,6 @@ body { margin: 0; --preview-navigation-height: 40px; }
  .tk-v2 .tk-v2-data-grid__actions { margin-inline-start: 0; }
 }
 
-.tk-v2 .tk-v2-data-grid-table .tk-v2-data-grid-cell--number { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tk-v2 th.tk-v2-data-grid-cell--number .tk-v2-admin-tabel__sort { justify-content: end; width: 100%; }
 .tk-v2 .tk-v2-data-grid__sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -204,7 +204,6 @@ body { margin: 0; --preview-navigation-height: 40px; }
 .tk-v2 .tk-v2-data-grid-ordering__hint { font-size: var(--catalog-type-meta); color: var(--tk-v2-muted); }
 
 .tk-v2 .tk-v2-data-grid__label { font-size: 14px; font-weight: var(--catalog-weight-medium); color: var(--tk-v2-text); }
-.tk-v2 .tk-v2-data-grid-table :is(th,td):last-child { border-inline-end: 0; }
 .tk-v2 .tk-v2-data-grid-table :is(th,td).tk-v2-data-grid-cell--actions { width: 1%; padding-inline: 16px; white-space: nowrap; text-align: end; }
 .tk-v2 .tk-v2-data-grid-cell--description { min-width: 240px; max-width: 32rem; white-space: normal; overflow-wrap: anywhere; }
 .tk-v2 .tk-v2-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: max-content; min-width: 0; margin-inline-start: auto; }
@@ -526,8 +525,8 @@ SOFTWARE. -->
               </div>
             </header>
             <div class="tk-v2-data-grid__active-filters" id="active-filters" hidden></div>
-            <div class="tk-v2-admin-tabel-wadah tk-v2-data-grid-table">
-              <div class="tk-v2-admin-tabel-gulir tk-v2-data-grid-table__scroll" role="region" aria-label="Tabel tiket" tabindex="0">
+            <div class="haluva-data-grid tk-v2-admin-tabel-wadah tk-v2-data-grid-table">
+              <div class="haluva-data-grid__scroll tk-v2-admin-tabel-gulir tk-v2-data-grid-table__scroll" role="region" aria-label="Tabel tiket" tabindex="0">
                 <table class="tk-v2-admin-tabel" aria-label="Tabel tiket">
                   <thead><tr>
                     <th scope="col"><input type="checkbox" id="select-page" aria-label="Pilih semua tiket di halaman ini"></th>

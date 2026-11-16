@@ -1,0 +1,14 @@
+.haluva-data-grid { min-width: 0; max-width: 100%; overflow: hidden; }
+.haluva-data-grid__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.haluva-data-grid__scroll:focus-visible { outline: 1px solid var(--haluva-focus, Highlight); outline-offset: -2px; }
+.haluva-data-grid table { width: 100%; border-collapse: collapse; font-size: var(--haluva-grid-font-size, .8125rem); line-height: var(--haluva-grid-line-height, 20px); }
+.haluva-data-grid :is(th,td) { padding: 8px 12px; vertical-align: middle; border-inline-end: 1px solid var(--haluva-border, GrayText); border-bottom: 1px solid var(--haluva-border, GrayText); }
+.haluva-data-grid th { text-align: start; white-space: nowrap; color: var(--haluva-muted-text, CanvasText); font-size: var(--haluva-grid-font-size, .8125rem); font-weight: var(--haluva-weight-medium, 500); background: var(--haluva-hover-surface, ButtonFace); }
+.haluva-data-grid tr:last-child td { border-bottom: 0; }
+.haluva-data-grid tbody tr:is(:hover, :focus-within) td { background: var(--haluva-hover-surface, ButtonFace); }
+.haluva-data-grid tbody tr.is-selected td { background: var(--haluva-nav-active-surface, ButtonFace); }
+.haluva-data-grid :is(.haluva-data-grid__number, .tk-v2-data-grid-cell--number) { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.haluva-data-grid :is(th,td):last-child { border-inline-end: 0; }
+.haluva-data-grid { border: 1px solid var(--haluva-border, GrayText); border-radius: var(--haluva-radius, 8px); background: var(--haluva-surface, Canvas); color: var(--haluva-text-color, CanvasText); font-family: var(--haluva-font-family, inherit); }
+.haluva-data-grid table { min-width: var(--haluva-grid-min-width, 32rem); }
+.haluva-data-grid__footer { padding: 12px 16px; border-top: 1px solid var(--haluva-border, GrayText); }
