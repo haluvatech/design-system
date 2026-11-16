@@ -160,7 +160,6 @@ pre {
 @media (max-width: 440px) {
   #groups { grid-template-columns: minmax(0, 1fr); }
   .stage { aspect-ratio: 1.8; }
-  .intro br { display: none; }
 }
 :where(.haluva-theme, .haluva-button, .haluva-app-shell, .haluva-text, .haluva-card, .haluva-badge, .haluva-field, .haluva-nav-item) {
     --haluva-font-size-body: .875rem;
@@ -537,7 +536,7 @@ SOFTWARE.
   <header class="top-actions"><button class="icon show-sidebar" id="expand" type="button" aria-label="Tampilkan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></svg></button><div><button id="theme" class="pill" type="button" aria-label="Tema gelap" aria-pressed="false"><span class="sun-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="moon-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button><a class="pill" href="https://github.com/haluvatech/design-system">GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></header>
   <div class="canvas-content" role="region" aria-label="Katalog komponen dan dokumentasi" tabindex="0">
   <div id="catalog-listing">
-  <section class="intro"><h1 class="catalog-hero">Komponen UI untuk produk Haluvatech.<br> Satu library untuk Blade, React, dan Next.js.</h1></section>
+  <section class="intro"><h1 class="catalog-hero">Komponen UI untuk produk Haluvatech. Satu library untuk Blade, React, dan Next.js.</h1></section>
   <nav class="catalog-tabs" id="category-tabs" aria-label="Filter kategori"></nav>
   <p id="empty" hidden>Tidak ada komponen yang cocok.</p><span id="count" class="sr-only" role="status"></span>
   <div id="groups"></div>
@@ -574,20 +573,17 @@ const catalog=document.querySelector('#groups');
 const slug=name=>name.toLowerCase().replaceAll(' ','-');
 const items=groups.flatMap(([id,title,entries])=>entries.map(entry=>[id,title,...entry]));
 const detailHref=name=>'/?komponen='+encodeURIComponent(slug(name));
-const catalogParams=new URLSearchParams(location.search);
-const detailItem=items.find(item=>slug(item[2])===catalogParams.get('komponen'));
+let detailItem;
 catalog.innerHTML=items.map(([id,title,name,desc,preview,ref])=>{
   const link=detailHref(name);
   return '<article class="component" id="'+slug(name)+'" data-category="'+id+'"><div class="stage"><span class="category catalog-label">'+title+'</span>'+(ref?'<span class="reference catalog-label">Referensi</span>':'')+'<div class="sample haluva-theme" inert aria-hidden="true">'+preview+'</div></div><div class="info"><div class="card-copy"><h3 class="catalog-card-title"><a href="'+link+'">'+name+'</a></h3><p class="catalog-description">'+desc+'</p></div></div></article>';
 }).join('');
-document.querySelector('#component-links').innerHTML=items.map(([, ,name])=>'<a href="'+detailHref(name)+'" data-component="'+slug(name)+'"'+(detailItem?.[2]===name?' aria-current="page"':'')+'>'+name+'</a>').join('');
+document.querySelector('#component-links').innerHTML=items.map(([, ,name])=>'<a href="'+detailHref(name)+'" data-component="'+slug(name)+'">'+name+'</a>').join('');
 document.querySelector('#side-count').textContent=items.length;
 const tabs=document.querySelector('#category-tabs');
 tabs.innerHTML=[['all','Komponen',items.length],...groups.map(([id,title,entries])=>[id,title,entries.length])].map(([id,title,total])=>'<button type="button" data-category="'+id+'" aria-pressed="'+(id==='all')+'">'+title+' <span class="catalog-meta">'+total+'</span></button>').join('');
 const search=document.querySelector('.search');
-const requestedCategory=catalogParams.get('kategori');
-let category=groups.some(([id])=>id===requestedCategory)?requestedCategory:'all';
-search.value=catalogParams.get('cari')||'';
+let category='all';
 function filter(){
   const term=search.value.trim().toLowerCase();
   for(const link of document.querySelectorAll('#component-links a'))link.hidden=!!term&&!link.textContent.toLowerCase().includes(term);
@@ -606,12 +602,7 @@ tabs.addEventListener('click',event=>{
 });
 search.addEventListener('input',filter);
 search.addEventListener('keydown',event=>{
-  if(detailItem&&event.key==='Enter'&&search.value.trim())location.href='/?cari='+encodeURIComponent(search.value.trim());
-});
-document.querySelector('#component-links').addEventListener('click',event=>{
-  if(!event.target.closest('a'))return;
-  category='all';search.value='';filter();
-  if(matchMedia('(max-width:740px)').matches)document.body.classList.remove('mobile-open');
+  if(detailItem&&event.key==='Enter'&&search.value.trim()){event.preventDefault();navigateCatalog('/?cari='+encodeURIComponent(search.value.trim()));}
 });
 document.addEventListener('keydown',event=>{
   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
@@ -639,13 +630,13 @@ theme.onclick=()=>{
   theme.setAttribute('aria-pressed',String(dark));
 };
 const canvasContent=document.querySelector('.canvas-content');
-let restoredScroll;
+let updateState;
+const validCategory=value=>groups.some(([id])=>id===value)?value:'all';
 try {
   const state=JSON.parse(sessionStorage.getItem('haluva-catalog-update') || 'null');
   sessionStorage.removeItem('haluva-catalog-update');
-  if(state){
-    restoredScroll=state.scrollTop;
-    if(state.category==='all' || groups.some(([id])=>id===state.category))category=state.category;
+  if(state && (!state.url || state.url===location.href)){
+    updateState=state;
     document.documentElement.toggleAttribute('data-dark',state.dark===true);
     theme.setAttribute('aria-pressed',String(state.dark===true));
     document.body.classList.toggle('collapsed',state.collapsed===true);
@@ -654,12 +645,11 @@ try {
 window.addEventListener('haluva:catalog-update',()=>{
   try{
     sessionStorage.setItem('haluva-catalog-update',JSON.stringify({
-      category,dark:document.documentElement.hasAttribute('data-dark'),
+      url:location.href,category,search:search.value,dark:document.documentElement.hasAttribute('data-dark'),
       collapsed:document.body.classList.contains('collapsed'),scrollTop:canvasContent.scrollTop,
     }));
   }catch{}
 });
-filter();
 const install='npm install "git+ssh://git@github.com/haluvatech/design-system.git#'+sha+'"';
 const guides=[
  ['React',[['Pasang package dari GitHub',install],['Impor CSS sekali di entry point dan contohkan Button.',"import '@haluvatech/design-system/styles.css';\nimport { Button } from '@haluvatech/design-system/react';\n\nexport function SaveAction() {\n  return <Button type=\"submit\">Simpan</Button>;\n}"]]],
@@ -683,16 +673,67 @@ for(const [title,steps] of guides){
  }
  document.querySelector('#guides').append(details);
 } 
-if(detailItem){
-  document.querySelector('#catalog-listing').hidden=true;
-  document.querySelector('#instalasi').hidden=true;
-  for(const link of document.querySelectorAll('.side-links a')){
-    link.href='/'+link.getAttribute('href');
-    link.removeAttribute('aria-current');
+function renderCatalogRoute(state, focus = false) {
+  const params=new URLSearchParams(location.search);
+  const next=items.find(item=>slug(item[2])===params.get('komponen'));
+  const detail=document.querySelector('#component-detail');
+  document.querySelector('#catalog-listing').hidden=!!next;
+  document.querySelector('#instalasi').hidden=!!next;
+  category=validCategory(state?.category ?? params.get('kategori'));
+  search.value=state?.search ?? params.get('cari') ?? '';
+  for(const link of document.querySelectorAll('#component-links a')){
+    if(next && link.dataset.component===slug(next[2]))link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
   }
-  renderComponentDetail(detailItem,sha);
+  const library=document.querySelector('.side-links a[href="/#katalog"]');
+  if(next)library.removeAttribute('aria-current');
+  else library.setAttribute('aria-current','page');
+  if(next && next!==detailItem)renderComponentDetail(next,sha);
+  if(!next){
+    detail.hidden=true;
+    detail.replaceChildren();
+    document.title='Haluvatech Design System';
+  }
+  detailItem=next;
+  filter();
+  if(focus){
+    const heading=next?detail.querySelector('h1'):document.querySelector('.catalog-hero');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+  }
+  if(Number.isFinite(state?.scrollTop))canvasContent.scrollTop=state.scrollTop;
+  else {
+    canvasContent.scrollTop=0;
+    const anchor=location.hash.slice(1);
+    if(anchor && anchor!=='katalog')document.getElementById(anchor)?.scrollIntoView();
+  }
 }
-if(Number.isFinite(restoredScroll))requestAnimationFrame(()=>{canvasContent.scrollTop=restoredScroll;});
+
+function navigateCatalog(href) {
+  const target=new URL(href,location.href);
+  if(target.href!==location.href){
+    history.replaceState({scrollTop:canvasContent.scrollTop,category,search:search.value},'');
+    history.pushState(null,'',target);
+  }
+  document.body.classList.remove('mobile-open');
+  renderCatalogRoute(undefined,true);
+}
+
+for(const link of document.querySelectorAll('.side-links a'))link.setAttribute('href','/'+link.getAttribute('href'));
+document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest('a[href]');
+  if(!link||link.target||link.hasAttribute('download'))return;
+  const href=link.getAttribute('href');
+  if(!href.startsWith('/') && !href.startsWith('#'))return;
+  const target=new URL(href,location.href);
+  if(target.origin!==location.origin||target.pathname!=='/')return;
+  event.preventDefault();
+  navigateCatalog(target);
+});
+history.scrollRestoration='manual';
+window.addEventListener('popstate',event=>renderCatalogRoute(event.state,true));
+renderCatalogRoute(updateState ?? history.state);
 </script>
 <script src="/catalog-update.js" defer></script>
 </body></html>

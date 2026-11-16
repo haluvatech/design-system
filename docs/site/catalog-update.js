@@ -1,6 +1,6 @@
 (() => {
-    const checkInterval = 30_000;
-    const idleDelay = 20_000;
+    const checkInterval = 15_000;
+    const idleDelay = 5_000;
     const assets = [...new Set([
         new URL(location.pathname, location.origin).href,
         ...Array.from(document.querySelectorAll('link[rel="stylesheet"][href], script[src]'),
@@ -12,6 +12,7 @@
     let checking = false;
     let updatePending = false;
     let reloading = false;
+    let updateButton;
 
     function markActivity() {
         lastActivity = performance.now();
@@ -21,9 +22,8 @@
         return document.visibilityState === 'visible'
             && performance.now() - lastActivity >= idleDelay
             && !document.querySelector('dialog[open]')
-            && !document.activeElement?.matches('input, select, textarea, [contenteditable="true"]')
-            && !document.getSelection()?.toString()
-            && !document.querySelector('.search')?.value;
+            && !document.activeElement?.matches('#component-detail :is(input, select, textarea, [contenteditable="true"])')
+            && !document.getSelection()?.toString();
     }
 
     async function checkForUpdate() {
@@ -52,16 +52,30 @@
         }
 
         if (updatePending && canReload()) {
-            reloading = true;
-            window.dispatchEvent(new Event('haluva:catalog-update'));
-            location.reload();
+            reloadCatalog();
+        } else if (updatePending && !updateButton) {
+            const actions = document.querySelector('.top-actions > div');
+            if (!actions) return;
+            updateButton = document.createElement('button');
+            updateButton.type = 'button';
+            updateButton.className = 'pill';
+            updateButton.textContent = 'Muat versi baru';
+            updateButton.addEventListener('click', reloadCatalog);
+            actions.prepend(updateButton);
         }
+    }
+
+    function reloadCatalog() {
+        if (reloading) return;
+        reloading = true;
+        window.dispatchEvent(new Event('haluva:catalog-update'));
+        location.reload();
     }
 
     for (const event of ['pointerdown', 'keydown', 'input', 'scroll']) {
         window.addEventListener(event, markActivity, { capture: true, passive: true });
     }
     document.addEventListener('visibilitychange', checkForUpdate);
-    setInterval(checkForUpdate, 5_000);
+    setInterval(checkForUpdate, 3_000);
     checkForUpdate();
 })();

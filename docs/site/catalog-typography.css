@@ -75,6 +75,9 @@
   letter-spacing: var(--catalog-tracking-heading);
 }
 .catalog-hero {
+  width: min(100%, 384px);
+  text-wrap: balance;
+  font-optical-sizing: none;
   font-size: var(--catalog-type-hero);
   line-height: var(--catalog-leading-hero);
   font-weight: var(--catalog-weight-medium);
