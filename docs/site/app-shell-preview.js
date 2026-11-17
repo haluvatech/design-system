@@ -73,6 +73,11 @@ function appShellPreview(variant, thumbnail = false) {
 }
 
 function bindAppShellPreview(sample) {
+    sample.querySelector('.haluva-shell__skip').addEventListener('click', event => {
+        event.preventDefault();
+        sample.querySelector('.haluva-shell__main').focus();
+    });
+
     const nav = [...sample.querySelectorAll('[data-workspace-nav]')];
     nav.forEach(button => button.addEventListener('click', () => {
         nav.forEach(item => item.removeAttribute('aria-current'));
