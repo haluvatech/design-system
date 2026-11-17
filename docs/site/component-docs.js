@@ -131,8 +131,8 @@ const componentDocumentation = {
     "<AppShell brand=\"Haluvatech\" heading={<h1>Tiket</h1>}>\n  <p>Daftar tiket workspace.</p>\n</AppShell>",
     "<x-haluva::app-shell>\n    <x-slot:brand>Haluvatech</x-slot:brand>\n    <x-slot:heading><h1>Tiket</h1></x-slot:heading>\n    <p>Daftar tiket workspace.</p>\n</x-haluva::app-shell>",
     [
-      "Halaman workspace yang berbagi header dan navigasi.",
-      "Halaman dengan panel konteks dan area konten yang bergulir."
+      "Dashboard yang memerlukan ruang horizontal untuk tabel, metrik, atau panel data.",
+      "Gunakan rail ikon agar navigasi tetap dekat dan konten mendapat ruang lebih luas."
     ],
     "Gunakan layout sederhana untuk halaman publik dengan satu fokus.",
     "Isi navigasi desktop dan mobile jika pengguna perlu berpindah halaman.",
@@ -404,9 +404,9 @@ function renderComponentDetail(item, revision) {
     clearDetailSelects?.();
     clearWorkspacePreview?.();
     const [category, categoryLabel, name, description, preview] = item;
-    const slug = name.toLowerCase().replaceAll(' ', '-');
-    const shellVariant = slug === 'app-shell-flat' ? 'flat' : slug === 'app-shell-inset' ? 'inset' : null;
-    const [exportName, reactExample, bladeExample, when, avoid, accessibility, props] = componentDocumentation[slug];
+    const componentSlug = slug(name);
+    const shellVariant = componentSlug === 'app-shell-flat' ? 'flat' : componentSlug === 'app-shell-inset' ? 'inset' : componentSlug === 'app-shell' ? 'wide' : null;
+    const [exportName, reactExample, bladeExample, when, avoid, accessibility, props] = componentDocumentation[componentSlug];
     const detail = document.getElementById('component-detail');
     detail.innerHTML = `
         <nav class="detail-breadcrumb" aria-label="Breadcrumb">
@@ -476,7 +476,7 @@ function renderComponentDetail(item, revision) {
     get('detail-title').textContent = name;
     get('detail-description').textContent = description;
     document.title = name + ' · Haluvatech UI';
-    get('detail-demo').hidden = slug !== 'app-shell' && slug !== 'data-grid';
+    get('detail-demo').hidden = componentSlug !== 'app-shell' && componentSlug !== 'data-grid';
 
     for (const text of when) {
         const li = document.createElement('li');
@@ -488,7 +488,7 @@ function renderComponentDetail(item, revision) {
         'Pilih framework di perintah instalasi. Buka tab Code untuk contoh penggunaan yang sesuai. Panduan tiap framework ada di Dokumentasi.' :
         'Muat stylesheet paket, lalu terapkan kelas tema pada wadah aplikasi. Lihat contoh CSS di tab Code.';
     get('detail-source').href = 'https://github.com/haluvatech/design-system/blob/' + revision + '/' +
-        (exportName ? (slug === 'checkbox' ? 'react/checkbox.js' : 'react/index.js') : 'styles/tokens.css');
+        (exportName ? (componentSlug === 'checkbox' ? 'react/checkbox.js' : 'react/index.js') : 'styles/tokens.css');
     get('detail-props-title').textContent = exportName ? 'Props' : 'Token';
     for (const prop of props) {
         const [label, help] = prop.split(' · ');
@@ -506,11 +506,11 @@ function renderComponentDetail(item, revision) {
     get('detail-accessibility').textContent = accessibility;
 
     const sample = detail.querySelector('.detail-stage .sample');
-    const examples = fieldExamples[slug];
+    const examples = fieldExamples[componentSlug];
     if (shellVariant) sample.parentElement.dataset.workspacePreview = '';
     const renderPreview = () => {
         clearDetailSelects?.();
-        sample.innerHTML = shellVariant ? appShellPreview(shellVariant) : examples ? renderFieldExamples(examples, 'html') : preview;
+        sample.innerHTML = shellVariant === 'wide' ? wideAppShellPreview() : shellVariant ? appShellPreview(shellVariant) : examples ? renderFieldExamples(examples, 'html') : preview;
         if (shellVariant) {
             clearWorkspacePreview?.();
             clearWorkspacePreview = bindAppShellPreview(sample);
@@ -541,7 +541,7 @@ function renderComponentDetail(item, revision) {
                 + renderFieldExamples(examples, blade ? 'blade' : 'react');
         } else source = !exportName ? reactExample : blade ? bladeExample :
             "import { " + exportName + " } from '@haluvatech/design-system/react';\n\n" + reactExample;
-        get('detail-filename').textContent = slug + (!exportName ? '.css' : blade ? '-example.blade.php' : '.example.tsx');
+        get('detail-filename').textContent = componentSlug + (!exportName ? '.css' : blade ? '-example.blade.php' : '.example.tsx');
         renderDetailCode(example, source);
         get('detail-copy').lastElementChild.textContent = 'Salin kode';
         get('detail-code-copy').lastElementChild.textContent = 'Salin';

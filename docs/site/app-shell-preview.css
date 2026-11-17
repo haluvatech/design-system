@@ -95,3 +95,20 @@
 .workspace-thumbnail .workspace-empty { font-size: 8px; }
 .workspace-thumbnail svg { width: 9px; height: 9px; }
 .workspace-thumbnail .workspace-empty-icon { width: 23px; height: 23px; }
+
+.detail-stage[data-workspace-preview] .workspace-wide { height: var(--haluva-workspace-height); }
+.workspace-wide .haluva-shell__rail { display: block; }
+.workspace-wide .haluva-shell__frame { margin-inline-start: 0; }
+.workspace-wide .workspace-account { padding: 0; }
+.workspace-wide .haluva-shell__heading h2 { margin: 0; font-size: 22px; }
+.workspace-wide .haluva-shell__heading p { margin: 4px 0 0; color: var(--catalog-text-secondary); }
+.workspace-wide-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.workspace-wide-metrics > div, .workspace-wide-tickets { border: 1px solid var(--catalog-border); border-radius: 9px; }
+.workspace-wide-metrics > div { padding: 14px; }
+.workspace-wide-metrics dt { color: var(--catalog-text-secondary); }
+.workspace-wide-metrics dd { margin: 5px 0 0; font-size: 20px; font-weight: 600; }
+.workspace-wide-tickets { overflow: hidden; }
+.workspace-wide-tickets h3 { margin: 0; padding: 12px; font-size: 13px; }
+.workspace-wide-tickets table { width: 100%; border-collapse: collapse; text-align: start; }
+.workspace-wide-tickets :is(th, td) { padding: 11px 12px; text-align: start; border-block-start: 1px solid var(--catalog-border); }
+.workspace-wide-tickets thead { background: var(--catalog-soft); }

@@ -106,3 +106,48 @@ function bindAppShellPreview(sample) {
     fit();
     return () => observer.disconnect();
 }
+
+function wideAppShellPreview() {
+    const metrics = [['Tiket masuk', '184'], ['Dalam antrean', '27'], ['Selesai', '157'], ['Respons pertama', '4 m 12 d']];
+    const tickets = [
+        ['#HT-1042', 'Pembayaran belum terkonfirmasi', 'WhatsApp', 'Ayu', 'Dalam antrean'],
+        ['#HT-1041', 'Pembaruan alamat pengiriman', 'Email', 'Bagas', 'Ditangani'],
+        ['#HT-1040', 'Permintaan salinan invoice', 'Live Chat', 'Dina', 'Selesai'],
+        ['#HT-1039', 'Aktivasi akun workspace', 'Email', 'Ayu', 'Selesai']
+    ];
+    return `<div class="haluva-app-shell workspace-preview workspace-wide">
+        <a class="haluva-shell__skip" href="#workspace-wide-main">Langsung ke konten</a>
+        <header class="haluva-shell__header">
+            <div class="workspace-account"><b class="workspace-monogram">H</b><strong>Haluvatech Omnichannel</strong></div>
+            <div class="workspace-account"><b class="workspace-monogram">AN</b> Andi Nusa</div>
+        </header>
+        <div class="haluva-shell__body">
+            <nav class="haluva-shell__rail" aria-label="Navigasi utama">
+                <span class="haluva-nav-item" aria-current="page" title="Ringkasan">
+                    <span class="haluva-nav-item__icon" aria-hidden="true">${workspaceIcon('grid')}</span>
+                    <span class="haluva-nav-item__label">Ringkasan</span>
+                </span>
+            </nav>
+            <div class="haluva-shell__frame">
+                <div class="haluva-shell__page">
+                    <div class="haluva-shell__heading">
+                        <h2>Ringkasan operasional</h2>
+                        <p>Pantau volume tiket dan aktivitas tim.</p>
+                    </div>
+                    <div class="haluva-shell__main" id="workspace-wide-main" tabindex="-1">
+                        <dl class="workspace-wide-metrics">
+                            ${metrics.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+                        </dl>
+                        <section class="workspace-wide-tickets" aria-labelledby="workspace-wide-tickets">
+                            <h3 id="workspace-wide-tickets">Tiket terbaru</h3>
+                            <table>
+                                <thead><tr>${['Tiket', 'Subjek', 'Kanal', 'Agen', 'Status'].map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+                                <tbody>${tickets.map(row => `<tr>${row.map((value, i) => i === 0 ? `<th scope="row">${value}</th>` : `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody>
+                            </table>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>`;
+}

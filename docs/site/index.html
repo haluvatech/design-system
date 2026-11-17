@@ -700,7 +700,7 @@ const groups=[
  ['layout','Layout & navigasi',[
  ['Nav Item',"Tautan sidebar dengan ikon opsional dan penanda halaman aktif.","<nav aria-label=\"Contoh navigasi\"><a href=\"#nav-item\" class=\"haluva-nav-item\" aria-current=\"page\">Semua Tiket</a></nav>"]]],
  ['screens','Screens',[
- ['App Shell',"Kerangka workspace dengan header, sidebar, panel konteks, dan area konten yang bergulir.",'<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
+ ['App Shell Wide',"Dashboard dengan header atas dan rail ikon yang memberi ruang lebih luas untuk konten.",'<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
  ['App Shell Flat','Sidebar, konten utama, dan panel kerja yang berdampingan dengan pemisah tipis.',appShellPreview('flat',true)],
  ['App Shell Inset','Sidebar dengan area konten dan panel kerja dalam bingkai terpisah dan bersudut membulat.',appShellPreview('inset',true)]]],
  ['data','Tampilan data',[
@@ -721,7 +721,7 @@ const groups=[
  ['Text',"Varian tipografi untuk judul, isi, label, dan caption.","<div><p class=\"haluva-text\" data-variant=\"display\">Judul halaman</p><p class=\"haluva-text\" data-variant=\"body\">Teks isi</p><p class=\"haluva-text\" data-variant=\"caption\" data-muted>Caption</p></div>"],
  ['Theme tokens',"Token CSS untuk mengatur warna dan tipografi produk dari satu tempat.",'<div class="sample-inline"><span class="haluva-badge">Surface</span><span class="haluva-badge" data-variant="info">Status</span><button class="haluva-button" data-variant="primary" type="button">Aksi utama</button></div>']]]];
 const catalog=document.querySelector('#groups');
-const slug=name=>name.toLowerCase().replaceAll(' ','-');
+const slug=name=>name==='App Shell Wide'?'app-shell':name.toLowerCase().replaceAll(' ','-');
 const items=groups.flatMap(([id,title,entries])=>entries.map(entry=>[id,title,...entry]));
 const detailHref=name=>'/?komponen='+encodeURIComponent(slug(name));
 let detailItem;
