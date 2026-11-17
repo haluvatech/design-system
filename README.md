@@ -79,7 +79,7 @@ Definisikan token tema pada wrapper produk atau root aplikasi. `@haluvatech/desi
 
 | Blade | React / Next.js | Perilaku |
 | --- | --- | --- |
-| `x-haluva::app-shell` | `AppShell` | Topbar, rail desktop, panel konteks, menu mobile, heading dan area konten |
+| `x-haluva::app-shell` | `AppShell` | Topbar dengan rail, atau layout tiga kolom Flat dan Inset dengan panel kerja opsional |
 | `x-haluva::nav-item` | `NavItem` | Tautan navigasi dengan state halaman aktif dan slot ikon |
 | `x-haluva::text` | `Text` | Body 14 px, caption 12 px, label 13 px, title 20 px, display 24 px pada root 16 px. Pilih tag semantik lewat `as`. |
 | `x-haluva::button` | `Button` | Primary, secondary, ghost, destructive. Ukuran 24/28/32 px. |
@@ -90,6 +90,8 @@ Definisikan token tema pada wrapper produk atau root aplikasi. `@haluvatech/desi
 | `x-haluva::separator` | `Separator` | Garis horizontal atau vertikal, dengan label horizontal opsional |
 | `x-haluva::skeleton` | `Skeleton` | Placeholder dekoratif untuk baris teks atau lingkaran |
 | `x-haluva::empty-state` | `EmptyState` | Pesan untuk daftar kosong, dengan ikon dan aksi opsional |
+
+Gunakan `variant="flat"` untuk sidebar, konten, dan panel kerja yang dipisah garis tipis. Gunakan `variant="inset"` untuk membingkai area konten dan panel kerja secara terpisah. Teruskan panel kanan melalui prop atau slot `workArea`. Opsi ini menggunakan `navigation` di sidebar dan menumpuk panel pada container sempit. Tanpa `variant`, AppShell menggunakan layout topbar dan rail yang sudah tersedia.
 
 ```tsx
 import { AppShell, NavItem, Text, Card, Input } from '@haluvatech/design-system/react';

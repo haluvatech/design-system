@@ -371,11 +371,39 @@ const componentDocumentation = {
   ]
 };
 
+for (const variant of ['flat', 'inset']) {
+    const heading = variant === 'flat' ? ' heading={<strong>Percakapan baru</strong>}' : '';
+    const bladeHeading = variant === 'flat' ? '  <x-slot:heading><strong>Percakapan baru</strong></x-slot:heading>\n' : '';
+    componentDocumentation['app-shell-' + variant] = [
+        'AppShell',
+        `<AppShell variant="${variant}" brand="Haluvatech"${heading}
+  navigation={<a href="/percakapan">Percakapan</a>}
+  workArea={<section><h2>Panel kerja</h2><p>Sumber tim</p></section>}
+>
+  <h1>Konten halaman</h1>
+</AppShell>`,
+        `<x-haluva::app-shell variant="${variant}">
+  <x-slot:brand>Haluvatech</x-slot:brand>
+${bladeHeading}  <x-slot:navigation><a href="/percakapan">Percakapan</a></x-slot:navigation>
+  <x-slot:workArea><section><h2>Panel kerja</h2><p>Sumber tim</p></section></x-slot:workArea>
+  <h1>Konten halaman</h1>
+</x-haluva::app-shell>`,
+        [variant === 'flat'
+            ? 'Workspace dengan area yang menyatu dan pemisah tipis.'
+            : 'Workspace yang memerlukan batas visual yang jelas di sekitar konten dan panel kerja.'],
+        'Gunakan layout yang lebih sederhana untuk halaman publik dengan satu fokus.',
+        'Beri nama yang spesifik pada navigasi dan panel kerja. Pada layar sempit, panel tersusun vertikal.',
+        ['variant · flat atau inset', 'brand, navigation · Identitas dan navigasi sidebar',
+            'heading, actions · Header area utama', 'workArea, workAreaLabel · Isi dan nama panel kerja']
+    ];
+}
+
 let clearDetailSelects;
 function renderComponentDetail(item, revision) {
     clearDetailSelects?.();
     const [category, categoryLabel, name, description, preview] = item;
     const slug = name.toLowerCase().replaceAll(' ', '-');
+    const shellVariant = slug === 'app-shell-flat' ? 'flat' : slug === 'app-shell-inset' ? 'inset' : null;
     const [exportName, reactExample, bladeExample, when, avoid, accessibility, props] = componentDocumentation[slug];
     const detail = document.getElementById('component-detail');
     detail.innerHTML = `
@@ -477,9 +505,11 @@ function renderComponentDetail(item, revision) {
 
     const sample = detail.querySelector('.detail-stage .sample');
     const examples = fieldExamples[slug];
+    if (shellVariant) sample.parentElement.dataset.workspacePreview = '';
     const renderPreview = () => {
         clearDetailSelects?.();
-        sample.innerHTML = examples ? renderFieldExamples(examples, 'html') : preview;
+        sample.innerHTML = shellVariant ? appShellPreview(shellVariant) : examples ? renderFieldExamples(examples, 'html') : preview;
+        if (shellVariant) bindAppShellPreview(sample);
         import('/select.js').then(({ initSelects, destroySelects }) => {
             if (!sample.isConnected) return;
             initSelects(detail);

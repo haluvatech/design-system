@@ -36,6 +36,9 @@ export function Select(props: ComponentPropsWithoutRef<'select'> & FieldProps & 
 export function Textarea(props: ComponentPropsWithoutRef<'textarea'> & FieldProps): ReactElement;
 
 export function AppShell(props: ComponentPropsWithoutRef<'div'> & {
+    variant?: 'flat' | 'inset';
+    workArea?: ReactNode;
+    workAreaLabel?: string;
     brand?: ReactNode;
     actions?: ReactNode;
     navigation?: ReactNode;

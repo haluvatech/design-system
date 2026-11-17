@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="/catalog-typography.css">
 <link rel="stylesheet" href="/select.css">
+<link rel="stylesheet" href="/app-shell-workspace.css">
+<link rel="stylesheet" href="/app-shell-preview.css">
 <link rel="stylesheet" href="/checkbox.css">
 <link rel="stylesheet" href="/clean-primitives.css">
 <style>
@@ -689,6 +691,7 @@ SOFTWARE.
   </article>
   </div>
 </main>
+<script src="/app-shell-preview.js"></script>
 <script src="/component-docs.js"></script>
 <script>
 const sha='2256801025edc6372476b6fdd24148ff5a7fe99c';
@@ -696,6 +699,9 @@ const groups=[
  ['layout','Layout & navigasi',[
  ['App Shell',"Kerangka workspace dengan header, sidebar, panel konteks, dan area konten yang bergulir.",'<div class="sample-shell"><header>Haluva Omnichannel</header><section><aside>Tiket</aside><div><p class="catalog-card-title">Semua Tiket</p><p class="catalog-description">Daftar percakapan tim</p></div></section></div>'],
  ['Nav Item',"Tautan sidebar dengan ikon opsional dan penanda halaman aktif.","<nav aria-label=\"Contoh navigasi\"><a href=\"#nav-item\" class=\"haluva-nav-item\" aria-current=\"page\">Semua Tiket</a></nav>"]]],
+ ['screens','Screens',[
+ ['App Shell Flat','Sidebar, konten utama, dan panel kerja yang berdampingan dengan pemisah tipis.',appShellPreview('flat',true)],
+ ['App Shell Inset','Sidebar dengan area konten dan panel kerja dalam bingkai terpisah dan bersudut membulat.',appShellPreview('inset',true)]]],
  ['data','Tampilan data',[
  ['Data Grid',"Tabel operasional dengan header kolom, scroll horizontal, dan footer di luar area scroll.",'<table class="sample-grid"><thead><tr><th scope="col">Kontak</th><th scope="col">Status</th><th scope="col">SLA</th></tr></thead><tbody><tr><td>Ayu Prameswari</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="success">Sesuai target</span></td></tr><tr><td>Bagas Saputra</td><td><span class="haluva-badge">Terbuka</span></td><td><span class="haluva-badge" data-variant="danger">Terlampaui</span></td></tr></tbody></table>',true],
  ['Badge',"Label ringkas untuk menandai status atau kategori.","<span class=\"haluva-badge\" data-variant=\"success\">Aktif</span> <span class=\"haluva-badge\" data-variant=\"info\">Menunggu</span>"],

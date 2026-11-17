@@ -73,8 +73,25 @@ export function AppShell({
     brand, actions, navigation, contextNavigation, mobileNavigation, heading, children,
     contentId = 'haluva-content', navigationLabel = 'Navigasi utama',
     contextLabel = 'Navigasi bagian', menuLabel = 'Menu', skipLabel = 'Langsung ke konten',
-    className, ...props
+    variant, workArea, workAreaLabel = 'Panel kerja', className, ...props
 }) {
+    if (variant === 'flat' || variant === 'inset') {
+        return createElement('div', { ...props, className: classes('haluva-app-shell', className), 'data-variant': variant },
+            createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),
+            createElement('div', { className: 'haluva-shell__workspace' },
+                (brand != null || navigation != null) && createElement('aside', { className: 'haluva-shell__sidebar' },
+                    brand != null && createElement('div', { className: 'haluva-shell__brand' }, brand),
+                    navigation != null && createElement('nav', { className: 'haluva-shell__navigation',
+                        'aria-label': navigationLabel }, navigation)),
+                createElement('div', { className: 'haluva-shell__page' },
+                    (heading != null || actions != null) && createElement('header', { className: 'haluva-shell__workspace-heading' },
+                        heading, createElement('div', { className: 'haluva-shell__actions' }, actions)),
+                    contextNavigation != null && createElement('nav', { className: 'haluva-shell__workspace-context',
+                        'aria-label': contextLabel }, contextNavigation),
+                    createElement('main', { className: 'haluva-shell__main', id: contentId, tabIndex: -1 }, children)),
+                workArea != null && createElement('aside', { className: 'haluva-shell__work-area',
+                    'aria-label': workAreaLabel }, workArea)));
+    }
     return createElement('div', { ...props, className: classes('haluva-app-shell', className) },
         createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),
         createElement('header', { className: 'haluva-shell__header' },
