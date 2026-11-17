@@ -399,8 +399,10 @@ ${bladeHeading}  <x-slot:navigation><a href="/percakapan">Percakapan</a></x-slot
 }
 
 let clearDetailSelects;
+let clearWorkspacePreview;
 function renderComponentDetail(item, revision) {
     clearDetailSelects?.();
+    clearWorkspacePreview?.();
     const [category, categoryLabel, name, description, preview] = item;
     const slug = name.toLowerCase().replaceAll(' ', '-');
     const shellVariant = slug === 'app-shell-flat' ? 'flat' : slug === 'app-shell-inset' ? 'inset' : null;
@@ -509,7 +511,10 @@ function renderComponentDetail(item, revision) {
     const renderPreview = () => {
         clearDetailSelects?.();
         sample.innerHTML = shellVariant ? appShellPreview(shellVariant) : examples ? renderFieldExamples(examples, 'html') : preview;
-        if (shellVariant) bindAppShellPreview(sample);
+        if (shellVariant) {
+            clearWorkspacePreview?.();
+            clearWorkspacePreview = bindAppShellPreview(sample);
+        }
         import('/select.js').then(({ initSelects, destroySelects }) => {
             if (!sample.isConnected) return;
             initSelects(detail);

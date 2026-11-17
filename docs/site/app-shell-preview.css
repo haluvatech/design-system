@@ -4,9 +4,26 @@
     padding: 0;
     overflow: hidden;
 }
-.detail-stage[data-workspace-preview] > .sample { display: block; max-width: none; }
+/* Scale the desktop canvas as a unit, including type, icons and spacing. */
+.detail-stage[data-workspace-preview] > .sample {
+    display: block;
+    position: relative;
+    aspect-ratio: 1280 / 800;
+    max-width: none;
+    overflow: hidden;
+}
+.detail-stage[data-workspace-preview] .workspace-preview {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 1280px;
+    max-width: none;
+    --haluva-workspace-height: 800px;
+    transform: scale(var(--workspace-preview-scale, 1));
+    transform-origin: top left;
+}
+.detail-stage[data-workspace-preview] .workspace-preview:dir(rtl) { transform-origin: top right; }
 .haluva-app-shell.workspace-preview {
-    --haluva-workspace-height: clamp(470px, 62vw, 680px);
     --haluva-border: var(--catalog-border);
     --haluva-shell-surface: var(--catalog-soft);
     --haluva-font-size-label: .75rem;
@@ -78,10 +95,3 @@
 .workspace-thumbnail .workspace-empty { font-size: 8px; }
 .workspace-thumbnail svg { width: 9px; height: 9px; }
 .workspace-thumbnail .workspace-empty-icon { width: 23px; height: 23px; }
-
-@container (max-width: 560px) {
-    .workspace-preview:not(.workspace-thumbnail) .workspace-sidebar-footer { display: none; }
-    .workspace-preview:not(.workspace-thumbnail) .haluva-shell__navigation { flex-flow: row wrap; align-items: center; }
-    .workspace-preview:not(.workspace-thumbnail) .haluva-shell__navigation .workspace-search { flex-basis: 100%; }
-    .workspace-preview:not(.workspace-thumbnail) .haluva-shell__navigation .workspace-group-label { display: none; }
-}

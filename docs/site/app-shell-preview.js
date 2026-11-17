@@ -95,4 +95,14 @@ function bindAppShellPreview(sample) {
             }
         });
     }
+
+    const workspace = sample.querySelector('.workspace-preview');
+    const fit = () => {
+        const scale = sample.clientWidth / workspace.offsetWidth;
+        if (scale > 0) workspace.style.setProperty('--workspace-preview-scale', scale);
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(sample);
+    fit();
+    return () => observer.disconnect();
 }
