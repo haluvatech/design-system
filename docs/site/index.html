@@ -747,7 +747,8 @@ function affectPreviewUrl(id, thumbnail = false) {
     layout:widePreviews.has(id)?'wide':'center'
   });
   if(thumbnail)params.set('thumbnail','1');
-  return '/affect-preview.html?'+params;
+  const previewPath=thumbnail?'/affect-thumbnails/'+encodeURIComponent(id)+'.html':'/affect-preview.html';
+  return previewPath+'?'+params;
 }
 
 for(const [key, entry] of Object.entries(affectCatalog)){
@@ -922,6 +923,11 @@ function renderCatalogRoute(state, focus = false) {
     const heading=panel.querySelector('h1');
     heading.tabIndex=-1;
     heading.focus({preventScroll:true});
+    if(next&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      import('/catalog-motion.js').then(({ revealHeading })=>{
+        if(heading.isConnected&&!detail.hidden)revealHeading(heading);
+      }).catch(()=>{});
+    }
   }
   if(Number.isFinite(state?.scrollTop))canvasContent.scrollTop=state.scrollTop;
   else {

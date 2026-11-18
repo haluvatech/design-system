@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview Affect UI Clean</title>
+<style>
+  :root { color-scheme: light; --preview-surface: #fff; background: #fafafa; color: #171717; font: 14px/1.5 system-ui, sans-serif; }
+  :root.dark { color-scheme: dark; --preview-surface: #222; background: #161616; color: #ededed; }
+  body { margin: 0; }
+  #affect-preview { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: clamp(16px, 5vw, 48px); }
+  .preview-example { box-sizing: border-box; width: max-content; max-width: 100%; min-width: 0; }
+  :root[data-layout="wide"] .preview-example { width: min(100%, 540px); }
+  :root[data-surface="card"] .preview-example {
+    width: min(100%, 350px); padding: clamp(14px, 4vw, 24px); background: var(--preview-surface);
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent); border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 4%);
+  }
+  :root[data-layout="wide"][data-surface="card"] .preview-example { width: min(100%, 520px); }
+  :root[data-thumbnail] #affect-preview { padding: 16px 12px; }
+  :root[data-thumbnail] .preview-example { zoom: .72; }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.dark) { color-scheme: light; }
+  }
+</style>
+<script>
+  const options = new URLSearchParams(location.search);
+  document.documentElement.classList.toggle('dark', options.get('theme') === 'dark');
+  document.documentElement.dataset.surface = options.get('surface') === 'card' ? 'card' : 'plain';
+  document.documentElement.dataset.layout = options.get('layout') === 'wide' ? 'wide' : 'center';
+  document.documentElement.toggleAttribute('data-thumbnail', options.has('thumbnail'));
+</script>
+<style>* { animation: none !important; transition: none !important; }</style>
+</head>
+<body><main id="affect-preview"><div class="preview-example" id="affect-example" inert><style data-precedence="default" data-href="ui-context-menu-clean ui-button-clean">
+/* Colors and motion as variables – override them on .ui-ctxc (see Theming in the docs) */
+.ui-ctxc {
+  --ui-ctxc-surface: var(--aui-overlay, var(--aui-surface, #ffffff));
+  --ui-ctxc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-ctxc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-ctxc-icon: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-ctxc-faint: var(--aui-placeholder, rgba(0, 0, 0, 0.27));
+  --ui-ctxc-line: var(--aui-border, rgba(0, 0, 0, 0.06));
+  --ui-ctxc-glow: rgba(0, 0, 0, 0.035);
+  --ui-ctxc-danger: var(--aui-red, #f04438);
+  --ui-ctxc-danger-glow: color-mix(in srgb, var(--aui-red, #f04438) 8%, transparent);
+  --ui-ctxc-shadow: var(--aui-shadow-popover, 0 0 0 0.5px var(--aui-border-strong, rgba(0, 0, 0, 0.1)), 0 12px 32px -8px rgba(0, 0, 0, 0.16));
+  --ui-ctxc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-ctxc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-ctxc-radius: calc(var(--aui-radius-lg, 10px) + 2px);
+  --ui-ctxc-row-radius: calc(var(--aui-radius-sm, 5px) + 3px);
+}
+
+/* The menu: a white card in the top layer, a 0.5px edge and a soft drop */
+.ui-ctxc__panel {
+  position: fixed;
+  inset: auto;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 168px;
+  /* Fits its content up to 320px – long items shorten with … (full text on hover) instead of stretching it; the width prop lifts the cap */
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--ui-ctxc-radius);
+  background: var(--ui-ctxc-surface);
+  box-shadow: var(--ui-ctxc-shadow);
+  color: var(--ui-ctxc-ink);
+  font-family: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  text-align: start;
+  overflow: visible;
+  -webkit-font-smoothing: antialiased;
+  transform-origin: top left;
+  animation: ui-ctxc-in 220ms var(--ui-ctxc-ease) both;
+}
+.ui-ctxc__panel::backdrop { display: none; }
+.ui-ctxc__panel[data-align="end"] { transform-origin: top right; }
+.ui-ctxc__panel[data-side="top"] { transform-origin: bottom left; animation-name: ui-ctxc-in-up; }
+.ui-ctxc__panel[data-side="top"][data-align="end"] { transform-origin: bottom right; }
+.ui-ctxc__panel[data-side="right"] { transform-origin: top left; animation-name: ui-ctxc-in-side; animation-duration: 160ms; }
+.ui-ctxc__panel[data-side="left"] { transform-origin: top right; animation-name: ui-ctxc-in-side; animation-duration: 160ms; }
+
+.ui-ctxc__title { display: block; flex: none; padding: 6px 10px 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ui-ctxc-faint); }
+
+/* The rows; a long menu scrolls inside the card */
+.ui-ctxc__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ui-ctxc__list:focus { outline: none; }
+
+/* One soft highlight that glides between the rows */
+.ui-ctxc__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: var(--ui-ctxc-row-radius);
+  background: var(--ui-ctxc-glow);
+  pointer-events: none;
+  transition: transform 180ms var(--ui-ctxc-ease), height 180ms var(--ui-ctxc-ease), background-color 120ms ease;
+}
+.ui-ctxc__glow[data-danger] { background: var(--ui-ctxc-danger-glow); }
+
+.ui-ctxc__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--ui-ctxc-row-radius);
+  color: var(--ui-ctxc-text);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 120ms ease;
+}
+.ui-ctxc__item[data-rich] { min-height: 44px; padding: 6px 10px; }
+.ui-ctxc__item:focus { outline: none; color: var(--ui-ctxc-ink); }
+.ui-ctxc__item:focus-visible { outline: 2px solid var(--ui-ctxc-focus); outline-offset: -2px; }
+/* The item whose submenu is open keeps a highlight while the focus is in the submenu */
+.ui-ctxc__item[data-open] { color: var(--ui-ctxc-ink); }
+.ui-ctxc__item[data-open]:not(:focus) { background: var(--ui-ctxc-glow); }
+.ui-ctxc__item[aria-checked="true"] { color: var(--ui-ctxc-ink); font-weight: 500; }
+.ui-ctxc__item[data-danger], .ui-ctxc__item[data-danger]:focus { color: var(--ui-ctxc-danger); }
+.ui-ctxc__item[aria-disabled="true"] { color: var(--ui-ctxc-faint); cursor: default; }
+
+.ui-ctxc__icon { display: grid; flex: none; place-items: center; width: 16px; height: 16px; color: var(--ui-ctxc-icon); transition: color 120ms ease; }
+.ui-ctxc__icon > svg { display: block; width: 15px; height: 15px; }
+.ui-ctxc__icon[data-logo] > svg, .ui-ctxc__icon[data-logo] > img { width: 14px; height: 14px; }
+.ui-ctxc__item:focus .ui-ctxc__icon:not([data-logo]), .ui-ctxc__item[data-open] .ui-ctxc__icon:not([data-logo]) { color: var(--ui-ctxc-ink); }
+.ui-ctxc__item[data-danger] .ui-ctxc__icon { color: var(--ui-ctxc-danger); }
+.ui-ctxc__item[aria-disabled="true"] .ui-ctxc__icon { opacity: 0.5; color: var(--ui-ctxc-icon); }
+
+/* Long names stay on one line – the full name on hover */
+.ui-ctxc__label { display: grid; flex: 1; gap: 1px; min-width: 0; }
+.ui-ctxc__text, .ui-ctxc__desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-ctxc__desc { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ui-ctxc-faint); }
+
+.ui-ctxc__kbd { flex: none; padding-left: 16px; font: inherit; font-size: 12px; font-weight: 400; letter-spacing: 0.04em; color: var(--ui-ctxc-faint); }
+.ui-ctxc__more, .ui-ctxc__check { display: grid; flex: none; place-items: center; width: 14px; height: 14px; }
+.ui-ctxc__more { color: var(--ui-ctxc-faint); }
+.ui-ctxc__check { color: var(--ui-ctxc-ink); }
+.ui-ctxc__more > svg, .ui-ctxc__check > svg { display: block; width: 14px; height: 14px; }
+.ui-ctxc__tick { stroke-dasharray: 1; animation: ui-ctxc-draw 280ms 40ms var(--ui-ctxc-ease) both; }
+
+.ui-ctxc__sep { display: block; height: 1px; margin: 4px 6px; background: var(--ui-ctxc-line); }
+.ui-ctxc__empty { display: block; padding: 6px 8px; color: var(--ui-ctxc-faint); }
+
+@keyframes ui-ctxc-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+@keyframes ui-ctxc-in-up { from { opacity: 0; transform: scale(0.96) translateY(4px); } }
+@keyframes ui-ctxc-in-side { from { opacity: 0; transform: scale(0.98); } }
+@keyframes ui-ctxc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Touch screens: rows a finger can hit */
+@media (pointer: coarse) {
+  .ui-ctxc__item { min-height: 40px; }
+  .ui-ctxc__item[data-rich] { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ctxc__panel, .ui-ctxc__tick { animation-duration: 1ms; }
+  .ui-ctxc__glow, .ui-ctxc__item, .ui-ctxc__icon { transition-duration: 1ms; }
+}
+
+/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
+:where(.dark, [data-theme="dark"]) .ui-ctxc {
+  --ui-ctxc-surface: var(--aui-overlay, var(--aui-surface, #1b1b1e));
+  --ui-ctxc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-ctxc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-ctxc-icon: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-ctxc-faint: var(--aui-placeholder, rgba(255, 255, 255, 0.28));
+  --ui-ctxc-line: var(--aui-border, rgba(255, 255, 255, 0.08));
+  --ui-ctxc-glow: rgba(255, 255, 255, 0.06);
+  --ui-ctxc-danger: var(--aui-red, #ff6b5f);
+  --ui-ctxc-danger-glow: color-mix(in srgb, var(--aui-red, #ff6b5f) 14%, transparent);
+  --ui-ctxc-shadow: var(--aui-shadow-popover, 0 0 0 0.5px var(--aui-border-strong, rgba(255, 255, 255, 0.14)), 0 12px 32px -8px rgba(0, 0, 0, 0.6));
+  --ui-ctxc-focus: var(--aui-focus, rgba(77, 141, 255, 0.8));
+  color-scheme: dark;
+}
+
+/* Colors and motion as variables – override them on .ui-buttonc (see Theming in the docs) */
+.ui-buttonc {
+  --ui-btnc-title: var(--aui-ink, #000);
+  --ui-btnc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-btnc-muted: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-btnc-icon: var(--aui-muted, rgba(0, 0, 0, 0.447));
+  --ui-btnc-solid: var(--aui-primary, rgba(0, 0, 0, 0.88));
+  --ui-btnc-solid-hover: rgba(0, 0, 0, 0.8);
+  --ui-btnc-on-solid: var(--aui-on-primary, #fcfcfc);
+  --ui-btnc-surface: var(--aui-surface, #ffffff);
+  --ui-btnc-shadow: 0 0 0 0.5px var(--aui-border, rgba(0, 0, 0, 0.06)), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ui-btnc-shadow-hover: 0 0 0 0.5px var(--aui-border-strong, rgba(0, 0, 0, 0.1)), 0 1px 1px -1px rgba(0, 0, 0, 0.12), 0 1px 3px 0 rgba(0, 0, 0, 0.07);
+  --ui-btnc-wash: rgba(0, 0, 0, 0.03);
+  --ui-btnc-danger: var(--aui-danger, #c4320a);
+  --ui-btnc-danger-bg: color-mix(in srgb, var(--aui-red, #f04438) 8%, transparent);
+  --ui-btnc-danger-bg-hover: color-mix(in srgb, var(--aui-red, #f04438) 12%, transparent);
+  --ui-btnc-shine: rgba(255, 255, 255, 0.82);
+  --ui-btnc-shine-on-solid: #ffffff;
+  --ui-btnc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-btnc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-btnc-load: 650ms;
+
+  --h: 28px;
+  --px: 10px;
+  --gap: 6px;
+  --fs: 13px;
+  --lh: 20px;
+  --icon: 16px;
+  --radius: var(--aui-radius, 6px);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  box-sizing: border-box;
+  height: var(--h);
+  padding: 0 var(--px);
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: var(--lh);
+  letter-spacing: 0;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease,
+    transform 160ms var(--ui-btnc-ease),
+    opacity 140ms ease;
+}
+
+/* Sizes: 24 · 28 · 32 high (taller on touch screens, see below) */
+.ui-buttonc[data-size="sm"] {
+  --h: 24px;
+  --px: 8px;
+  --gap: 4px;
+  --fs: 12px;
+  --lh: 16px;
+  --icon: 14px;
+  --radius: var(--aui-radius, 6px);
+}
+.ui-buttonc[data-size="lg"] {
+  --h: 32px;
+  --px: 12px;
+  --gap: 6px;
+  --fs: 13px;
+  --icon: 16px;
+  --radius: var(--aui-radius, 6px);
+}
+/* Touch screens: every size grows to a comfortable tap height – 32 · 34 · 36 – the look stays the same */
+@media (pointer: coarse) {
+  .ui-buttonc[data-size="sm"] { --h: 32px; }
+  .ui-buttonc[data-size="md"] { --h: 34px; }
+  .ui-buttonc[data-size="lg"] { --h: 36px; }
+}
+/* An icon sits closer to the edge than the text, so both look evenly spaced */
+.ui-buttonc[data-icon-left] {
+  padding-left: calc(var(--px) - 2px);
+}
+.ui-buttonc[data-icon-right] {
+  padding-right: calc(var(--px) - 2px);
+}
+.ui-buttonc[data-icon-only] {
+  width: var(--h);
+  padding: 0;
+}
+
+/* primary: a dark chip */
+.ui-buttonc[data-variant="primary"] {
+  background: var(--ui-btnc-solid);
+  color: var(--ui-btnc-on-solid);
+}
+.ui-buttonc[data-variant="primary"]:hover:not(:disabled) {
+  background: var(--ui-btnc-solid-hover);
+}
+
+/* secondary: white with the card's hairline shadow */
+.ui-buttonc[data-variant="secondary"] {
+  background: var(--ui-btnc-surface);
+  color: var(--ui-btnc-title);
+  box-shadow: var(--ui-btnc-shadow);
+}
+.ui-buttonc[data-variant="secondary"] .ui-buttonc__icon {
+  color: var(--ui-btnc-icon);
+}
+.ui-buttonc[data-variant="secondary"]:hover:not(:disabled) {
+  box-shadow: var(--ui-btnc-shadow-hover);
+}
+
+/* ghost: a muted label, a soft wash appears on hover */
+.ui-buttonc[data-variant="ghost"] {
+  background: transparent;
+  color: var(--ui-btnc-muted);
+}
+.ui-buttonc[data-variant="ghost"] .ui-buttonc__icon {
+  color: var(--ui-btnc-icon);
+}
+.ui-buttonc[data-variant="ghost"]:hover:not(:disabled) {
+  background: var(--ui-btnc-wash);
+  color: var(--ui-btnc-ink);
+}
+.ui-buttonc[data-variant="ghost"]:hover:not(:disabled) .ui-buttonc__icon {
+  color: var(--ui-btnc-ink);
+}
+
+/* destructive: red label on a minimal red fill, no stroke */
+.ui-buttonc[data-variant="destructive"] {
+  background: var(--ui-btnc-danger-bg);
+  color: var(--ui-btnc-danger);
+}
+.ui-buttonc[data-variant="destructive"]:hover:not(:disabled) {
+  background: var(--ui-btnc-danger-bg-hover);
+}
+
+.ui-buttonc .ui-buttonc__icon {
+  transition: color 140ms ease;
+}
+.ui-buttonc:active:not(:disabled):not([data-loading]) {
+  transform: scale(0.97);
+}
+.ui-buttonc:focus-visible {
+  outline: 2px solid var(--ui-btnc-focus);
+  outline-offset: 2px;
+}
+.ui-buttonc:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ui-buttonc[data-loading] {
+  cursor: default;
+}
+
+.ui-buttonc__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+.ui-buttonc__icon {
+  overflow: hidden;
+}
+.ui-buttonc__icon > svg,
+.ui-buttonc__icon > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ui-buttonc__icon > img {
+  object-fit: contain;
+}
+
+/* Morph: the button clips while its width glides; changed parts blur in */
+.ui-buttonc {
+  overflow: clip;
+}
+.ui-buttonc[data-ready] .ui-buttonc__label {
+  animation: ui-buttonc-label-in 480ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+.ui-buttonc[data-ready] .ui-buttonc__icon {
+  animation: ui-buttonc-icon-in 520ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* Loading: a light band sweeps across a copy of the dimmed label */
+/* A label too long for its parent ends in "…" – the full text shows on hover */
+.ui-buttonc__label {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-buttonc__label::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, transparent 38%, var(--ui-btnc-shine) 50%, transparent 62%) 100% 0 / 300% 100%
+    no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-buttonc[data-variant="primary"] .ui-buttonc__label::after {
+  --ui-btnc-shine: var(--ui-btnc-shine-on-solid);
+}
+.ui-buttonc[data-loading] .ui-buttonc__label {
+  color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.ui-buttonc[data-loading] .ui-buttonc__label::after {
+  opacity: 1;
+  animation: ui-buttonc-sweep calc(var(--ui-btnc-load) * 1.6) linear infinite;
+}
+.ui-buttonc__spinner {
+  animation: ui-buttonc-spin 900ms linear infinite;
+}
+
+@keyframes ui-buttonc-label-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(25%);
+  }
+}
+@keyframes ui-buttonc-icon-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.7);
+  }
+}
+
+@keyframes ui-buttonc-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ui-buttonc-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-buttonc[data-ready] .ui-buttonc__label,
+  .ui-buttonc[data-ready] .ui-buttonc__icon {
+    animation: none;
+  }
+  .ui-buttonc {
+    transition-duration: 1ms;
+  }
+  .ui-buttonc[data-loading] .ui-buttonc__label::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
+:where(.dark, [data-theme="dark"]) .ui-buttonc {
+  /* primary inverts: a light chip with dark text */
+  --ui-btnc-solid: var(--aui-primary, rgba(255, 255, 255, 0.9));
+  --ui-btnc-solid-hover: rgba(255, 255, 255, 0.82);
+  --ui-btnc-on-solid: var(--aui-on-primary, #161618);
+  --ui-btnc-shine-on-solid: #ffffff;
+
+  --ui-btnc-title: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-btnc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-btnc-muted: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-btnc-icon: var(--aui-muted, rgba(255, 255, 255, 0.5));
+  --ui-btnc-surface: var(--aui-surface, #1c1c1e);
+  --ui-btnc-shadow: 0 0 0 0.5px var(--aui-border, rgba(255, 255, 255, 0.1)), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --ui-btnc-shadow-hover: 0 0 0 0.5px var(--aui-border-strong, rgba(255, 255, 255, 0.16)), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --ui-btnc-wash: rgba(255, 255, 255, 0.06);
+  --ui-btnc-danger: var(--aui-danger, #ff8a7a);
+  --ui-btnc-danger-bg: color-mix(in srgb, var(--aui-red, #ff6b5f) 14%, transparent);
+  --ui-btnc-danger-bg-hover: color-mix(in srgb, var(--aui-red, #ff6b5f) 20%, transparent);
+  --ui-btnc-shine: #ffffff;
+  --ui-btnc-focus: var(--aui-focus, rgba(77, 141, 255, 0.8));
+}
+
+/* Hover of the primary button follows its fill – also a brand color from --aui-primary. Browsers without
+   color-mix() (Safari before 16.2) keep the fixed hover above */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .ui-buttonc {
+    --ui-btnc-solid-hover: color-mix(in srgb, var(--ui-btnc-solid) 91%, transparent);
+  }
+}
+</style><div style="text-align:center"><button type="button" class="ui-buttonc" data-variant="secondary" data-size="md" aria-describedby="context-menu-hint" style="-webkit-touch-callout:none"><span class="ui-buttonc__label" data-text="Folder Operasional" dir="auto">Folder Operasional</span></button><p id="context-menu-hint" style="margin:10px 0 0;font-size:12px">Klik kanan atau tekan Shift + F10.</p><p role="status" style="min-height:1.5em;margin:8px 0 0;font-size:12px"></p></div></div></main></body>
+</html>

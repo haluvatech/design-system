@@ -25,6 +25,7 @@
 </style>
 <script>
   const options = new URLSearchParams(location.search);
+  document.documentElement.classList.toggle('dark', options.get('theme') === 'dark');
   document.documentElement.dataset.surface = options.get('surface') === 'card' ? 'card' : 'plain';
   document.documentElement.dataset.layout = options.get('layout') === 'wide' ? 'wide' : 'center';
   document.documentElement.toggleAttribute('data-thumbnail', options.has('thumbnail'));
