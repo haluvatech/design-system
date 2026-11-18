@@ -532,6 +532,10 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .detail-tabs [aria-selected="true"] { border-color: var(--catalog-border); background: var(--catalog-surface); color: var(--catalog-text-primary); }
 .detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .detail-actions button { min-height: 30px; font-weight: var(--catalog-weight-medium); }
+.affect-reference-card { padding: 5px 9px; border-radius: 6px; color: var(--catalog-text-secondary); background: var(--catalog-hover); }
+.detail-stage[data-affect-preview] { display: block; padding: 0; overflow: hidden; }
+.detail-stage[data-affect-preview] > .sample { max-width: none; }
+.affect-preview-frame { display: block; border: 0; width: 100%; height: 420px; }
 .detail-stage { display: grid; place-items: center; min-height: 300px; padding: clamp(16px, 5vw, 52px); border: 1px solid var(--catalog-border); border-radius: 18px; background: var(--catalog-soft); }
 .detail-stage .sample { max-width: 640px; flex-wrap: wrap; }
 .sample .haluva-field { width: 100%; }
@@ -655,6 +659,7 @@ SOFTWARE.
   <nav class="side-links" aria-label="Utama"><a aria-current="page" href="#katalog"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg>Library</a><a href="#instalasi"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>Dokumentasi</a><a href="#tema"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg>Design System</a></nav>
   <nav class="component-nav" aria-label="Komponen"><details open><summary><svg class="lucide-icon " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Komponen</span><span id="side-count" class="catalog-meta"></span><svg class="lucide-icon component-chevron" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary><div id="component-links"></div></details></nav>
   <nav class="component-nav" aria-label="Screens"><details><summary><svg class="lucide-icon " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg><span>Screens</span><span id="screen-count" class="catalog-meta"></span><svg class="lucide-icon component-chevron" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary><div id="screen-links"></div></details></nav>
+  <nav class="component-nav" aria-label="Affect UI Clean"><details><summary><svg class="lucide-icon " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg><span>Affect UI Clean</span><span id="affect-count" class="catalog-meta"></span><svg class="lucide-icon component-chevron" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary><div id="affect-links"></div></details></nav>
 </aside>
 <main class="canvas" id="katalog">
   <header class="top-actions"><button class="icon show-sidebar" id="expand" type="button" aria-label="Tampilkan sidebar"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></svg></button><div><button id="theme" class="pill" type="button" aria-label="Tema gelap" aria-pressed="false"><span class="sun-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="moon-icon"><svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button><a class="pill" href="https://github.com/haluvatech/design-system">GitHub <svg class="lucide-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></header>
@@ -693,6 +698,7 @@ SOFTWARE.
   </div>
 </main>
 <script src="/app-shell-preview.js"></script>
+<script src="/affect-catalog.js"></script>
 <script src="/component-docs.js"></script>
 <script>
 const sha='615320eaa7b34883fdfd288cc756b2cb4d333066';
@@ -721,7 +727,10 @@ const groups=[
  ['Text',"Varian tipografi untuk judul, isi, label, dan caption.","<div><p class=\"haluva-text\" data-variant=\"display\">Judul halaman</p><p class=\"haluva-text\" data-variant=\"body\">Teks isi</p><p class=\"haluva-text\" data-variant=\"caption\" data-muted>Caption</p></div>"],
  ['Theme tokens',"Token CSS untuk mengatur warna dan tipografi produk dari satu tempat.",'<div class="sample-inline"><span class="haluva-badge">Surface</span><span class="haluva-badge" data-variant="info">Status</span><button class="haluva-button" data-variant="primary" type="button">Aksi utama</button></div>']]]];
 const catalog=document.querySelector('#groups');
-const slug=name=>name==='App Shell Wide'?'app-shell':name.toLowerCase().replaceAll(' ','-');
+groups.push(['affect', 'Affect UI Clean', Object.values(affectCatalog).map(entry => [
+  entry.title + ' · Clean', entry.description, '<span class="affect-reference-card">React / Next.js</span>'
+])]);
+const slug=name=>name.endsWith(' · Clean')?'affect-'+name.slice(0,-8).toLowerCase().replaceAll(' ','-'):name==='App Shell Wide'?'app-shell':name.toLowerCase().replaceAll(' ','-');
 const items=groups.flatMap(([id,title,entries])=>entries.map(entry=>[id,title,...entry]));
 const detailHref=name=>'/?komponen='+encodeURIComponent(slug(name));
 let detailItem;
@@ -730,12 +739,15 @@ catalog.innerHTML=items.map(([id,title,name,desc,preview,ref])=>{
   return '<article class="component" id="'+slug(name)+'" data-category="'+id+'"><div class="stage"><span class="category catalog-label">'+title+'</span>'+(ref?'<span class="reference catalog-label">Referensi</span>':'')+'<div class="sample haluva-theme" inert aria-hidden="true">'+preview+'</div></div><div class="info"><div class="card-copy"><h3 class="catalog-card-title"><a href="'+link+'">'+name+'</a></h3><p class="catalog-description">'+desc+'</p></div></div></article>';
 }).join('');
 const screenItems=items.filter(([id])=>id==='screens');
-const componentItems=items.filter(([id])=>id!=='screens');
+const affectItems=items.filter(([id])=>id==='affect');
+const componentItems=items.filter(([id])=>id!=='screens'&&id!=='affect');
 const renderSideLinks=entries=>entries.map(([, ,name])=>'<a href="'+detailHref(name)+'" data-component="'+slug(name)+'">'+name+'</a>').join('');
 document.querySelector('#component-links').innerHTML=renderSideLinks(componentItems);
 document.querySelector('#screen-links').innerHTML=renderSideLinks(screenItems);
+document.querySelector('#affect-links').innerHTML=renderSideLinks(affectItems);
 document.querySelector('#side-count').textContent=componentItems.length;
 document.querySelector('#screen-count').textContent=screenItems.length;
+document.querySelector('#affect-count').textContent=affectItems.length;
 const sidebarCatalogLinks=document.querySelectorAll('.component-nav [data-component]');
 const tabs=document.querySelector('#category-tabs');
 tabs.innerHTML=[['all','Semua',items.length],...groups.map(([id,title,entries])=>[id,title,entries.length])].map(([id,title,total])=>'<button type="button" data-category="'+id+'" aria-pressed="'+(id==='all')+'">'+title+' <span class="catalog-meta">'+total+'</span></button>').join('');
@@ -788,6 +800,7 @@ theme.onclick=()=>{
   const dark=document.documentElement.toggleAttribute('data-dark');
   try{sessionStorage.setItem('haluva-catalog-dark',String(dark));}catch{}
   theme.setAttribute('aria-pressed',String(dark));
+  if (document.querySelector('.affect-preview-frame')) document.getElementById('detail-reset')?.click();
 };
 const canvasContent=document.querySelector('.canvas-content');
 let updateState;

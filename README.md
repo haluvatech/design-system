@@ -172,3 +172,21 @@ Produk yang mengambil versi starter sebelumnya perlu memindahkan warna workspace
 ## Sumber komponen Omni-channel
 
 Lihat [snapshot komponen asli](reference/omni-channel/README.md) untuk komponen Blade, App Shell, Data Grid, dan contoh halaman Semua Tiket.
+
+## Affect UI Clean
+
+Grup **Affect UI Clean** di katalog menyediakan contoh interaktif untuk 51 komponen Clean dari [registry publik Affect UI](https://github.com/flohoeller/affectui). Sumber MIT disalin dari commit `dffb785adc13dece05a5b02a8e06b7f8100cee10` dan lisensinya ada di [affect/LICENSE](affect/LICENSE).
+
+Gunakan React 19 untuk koleksi ini. Di Next.js, gunakan contoh interaktif di Client Component. Contoh dan subpath impor tersedia per komponen di tab Code.
+
+```tsx
+"use client";
+
+import { Avatar } from '@haluvatech/design-system/affect/avatar';
+
+export default function Example() {
+    return <Avatar name="Ayu Rahma" status="online" />;
+}
+```
+
+Komponen yang diimpor dari koleksi ini menyediakan API React. Komponen Blade Haluvatech ada di namespace `x-haluva::`. Untuk memperbarui hasil build katalog dan modul React setelah mengubah contoh, jalankan `npm ci` lalu `npm run build:affect`.

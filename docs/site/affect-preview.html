@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview Affect UI Clean</title>
+<style>
+  :root { color-scheme: light; background: #fafafa; color: #171717; font: 14px/1.5 system-ui, sans-serif; }
+  :root.dark { color-scheme: dark; background: #161616; color: #ededed; }
+  body { margin: 0; }
+  #affect-preview { box-sizing: border-box; width: min(100%, 620px); min-height: 370px; margin-inline: auto; display: grid; align-content: center; justify-items: stretch; padding: 34px 24px; }
+  #affect-preview > :is(button, nav, [role="group"], svg) { justify-self: center; }
+</style>
+<script type="module" src="/affect-preview.bundle.js"></script>
+</head>
+<body><main id="affect-preview"></main></body>
+</html>
