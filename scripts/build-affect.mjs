@@ -75,7 +75,7 @@ const params = new URLSearchParams(location.search);
 const id = params.get('id');
 document.documentElement.classList.toggle('dark', params.get('theme') === 'dark');
 document.documentElement.dataset.theme = params.get('theme') === 'dark' ? 'dark' : 'light';
-const root = document.getElementById('affect-preview');
+const root = document.getElementById('affect-example');
 if (Object.hasOwn(previews, id)) {
   const Preview = previews[id];
   createRoot(root).render(<Preview />);

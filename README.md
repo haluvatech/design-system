@@ -175,7 +175,7 @@ Lihat [snapshot komponen asli](reference/omni-channel/README.md) untuk komponen 
 
 ## Affect UI Clean
 
-Grup **Affect UI Clean** di katalog menyediakan contoh interaktif untuk 51 komponen Clean dari [registry publik Affect UI](https://github.com/flohoeller/affectui). Sumber MIT disalin dari commit `dffb785adc13dece05a5b02a8e06b7f8100cee10` dan lisensinya ada di [affect/LICENSE](affect/LICENSE).
+Katalog menampilkan komponen Clean di kategori Haluvatech yang sesuai, dengan satu entri per fungsi. Paket React menyediakan 51 komponen Clean dari [registry publik Affect UI](https://github.com/flohoeller/affectui). Sumber MIT disalin dari commit `dffb785adc13dece05a5b02a8e06b7f8100cee10` dan lisensinya ada di [affect/LICENSE](affect/LICENSE).
 
 Gunakan React 19 untuk koleksi ini. Di Next.js, gunakan contoh interaktif di Client Component. Contoh dan subpath impor tersedia per komponen di tab Code.
 

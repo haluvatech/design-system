@@ -405,7 +405,7 @@ function renderComponentDetail(item, revision) {
     clearWorkspacePreview?.();
     const [category, categoryLabel, name, description, preview] = item;
     const componentSlug = slug(name);
-    const affect = Object.hasOwn(affectCatalog, componentSlug) ? affectCatalog[componentSlug] : null;
+    const affect = affectComponents.get(componentSlug);
     const shellVariant = componentSlug === 'app-shell-flat' ? 'flat' : componentSlug === 'app-shell-inset' ? 'inset' : componentSlug === 'app-shell' ? 'wide' : null;
     const [exportName, reactExample, bladeExample, when, avoid, accessibility, props] = affect ? [affect.primary, null, null, [affect.description], "", "", []] : componentDocumentation[componentSlug];
     const detail = document.getElementById('component-detail');
@@ -518,10 +518,9 @@ function renderComponentDetail(item, revision) {
         clearDetailSelects?.();
         if (affect) {
             const frame = document.createElement('iframe');
-            const theme = document.documentElement.hasAttribute('data-dark') ? 'dark' : 'light';
             frame.className = 'affect-preview-frame';
             frame.title = 'Preview ' + name;
-            frame.src = '/affect-preview.html?id=' + encodeURIComponent(componentSlug.slice(7)) + '&theme=' + theme;
+            frame.src = affectPreviewUrl(componentSlug);
             sample.replaceChildren(frame);
             return;
         }

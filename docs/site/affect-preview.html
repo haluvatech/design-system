@@ -5,13 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preview Affect UI Clean</title>
 <style>
-  :root { color-scheme: light; background: #fafafa; color: #171717; font: 14px/1.5 system-ui, sans-serif; }
-  :root.dark { color-scheme: dark; background: #161616; color: #ededed; }
+  :root { color-scheme: light; --preview-surface: #fff; background: #fafafa; color: #171717; font: 14px/1.5 system-ui, sans-serif; }
+  :root.dark { color-scheme: dark; --preview-surface: #222; background: #161616; color: #ededed; }
   body { margin: 0; }
-  #affect-preview { box-sizing: border-box; width: min(100%, 620px); min-height: 370px; margin-inline: auto; display: grid; align-content: center; justify-items: stretch; padding: 34px 24px; }
-  #affect-preview > :is(button, nav, [role="group"], svg) { justify-self: center; }
+  #affect-preview { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: clamp(16px, 5vw, 48px); }
+  .preview-example { box-sizing: border-box; width: max-content; max-width: 100%; min-width: 0; }
+  :root[data-layout="wide"] .preview-example { width: min(100%, 540px); }
+  :root[data-surface="card"] .preview-example {
+    width: min(100%, 350px); padding: clamp(14px, 4vw, 24px); background: var(--preview-surface);
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent); border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 4%);
+  }
+  :root[data-layout="wide"][data-surface="card"] .preview-example { width: min(100%, 520px); }
+  :root[data-thumbnail] #affect-preview { padding: 16px 12px; }
+  :root[data-thumbnail] .preview-example { zoom: .72; }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.dark) { color-scheme: light; }
+  }
 </style>
+<script>
+  const options = new URLSearchParams(location.search);
+  document.documentElement.dataset.surface = options.get('surface') === 'card' ? 'card' : 'plain';
+  document.documentElement.dataset.layout = options.get('layout') === 'wide' ? 'wide' : 'center';
+  document.documentElement.toggleAttribute('data-thumbnail', options.has('thumbnail'));
+</script>
 <script type="module" src="/affect-preview.bundle.js"></script>
 </head>
-<body><main id="affect-preview"></main></body>
+<body><main id="affect-preview"><div class="preview-example" id="affect-example"></div></main></body>
 </html>
