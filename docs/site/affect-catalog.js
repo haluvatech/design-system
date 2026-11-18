@@ -73,7 +73,7 @@ const affectCatalog = {
   "affect-context-menu": {
     "title": "Context Menu",
     "description": "Menu yang dibuka dari item lewat klik kanan.",
-    "source": "\"use client\";\n\nimport { ContextMenu } from \"@haluvatech/design-system/affect/context-menu\";\n\nexport default function Example() {\n  return <ContextMenu items={[{ label: \"Salin nama\", onSelect: () => {} }, { label: \"Ubah nama\" }]}><button type=\"button\">Klik kanan pada folder</button></ContextMenu>;\n}\n",
+    "source": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ContextMenu } from \"@haluvatech/design-system/affect/context-menu\";\nimport { Button } from \"@haluvatech/design-system/affect/button\";\n\nexport default function Example() {\n  const [status, setStatus] = useState(\"\");\n  return <div style={{ textAlign: \"center\" }}><ContextMenu items={[\n    { label: \"Tandai sebagai favorit\", onSelect: () => setStatus(\"Folder ditandai sebagai favorit.\") },\n    { label: \"Arsipkan\", onSelect: () => setStatus(\"Folder diarsipkan.\") }\n  ]}><Button variant=\"secondary\" aria-describedby=\"context-menu-hint\">Folder Operasional</Button></ContextMenu><p id=\"context-menu-hint\" style={{ margin: \"10px 0 0\", fontSize: 12 }}>Klik kanan atau tekan Shift + F10.</p><p role=\"status\" style={{ minHeight: \"1.5em\", margin: \"8px 0 0\", fontSize: 12 }}>{status}</p></div>;\n}\n",
     "file": "context-menu-clean.tsx",
     "primary": "ContextMenu"
   },
@@ -94,14 +94,14 @@ const affectCatalog = {
   "affect-dialog": {
     "title": "Dialog",
     "description": "Dialog untuk keputusan atau tugas yang memerlukan fokus.",
-    "source": "\"use client\";\n\nimport { Dialog } from \"@haluvatech/design-system/affect/dialog\";\n\nexport default function Example() {\n  return <Dialog title=\"Undang anggota\" description=\"Tambahkan satu anggota ke workspace.\" trigger={<button type=\"button\">Buka dialog</button>}><label>Email <input type=\"email\" placeholder=\"nama@contoh.test\" /></label></Dialog>;\n}\n",
+    "source": "\"use client\";\n\nimport { Dialog } from \"@haluvatech/design-system/affect/dialog\";\nimport { Button } from \"@haluvatech/design-system/affect/button\";\nimport { TextField } from \"@haluvatech/design-system/affect/text-field\";\n\nexport default function Example() {\n  return <Dialog title=\"Undang anggota\" description=\"Tambahkan satu anggota ke workspace.\" trigger={<Button>Buka dialog</Button>}><TextField label=\"Email\" type=\"email\" placeholder=\"nama@contoh.test\" /></Dialog>;\n}\n",
     "file": "dialog-clean.tsx",
     "primary": "Dialog"
   },
   "affect-dropdown-menu": {
     "title": "Dropdown Menu",
     "description": "Menu tindakan dari tombol pemicu.",
-    "source": "\"use client\";\n\nimport { DropdownMenu } from \"@haluvatech/design-system/affect/dropdown-menu\";\n\nexport default function Example() {\n  return <DropdownMenu trigger={({ triggerProps }) => <button type=\"button\" {...triggerProps}>Tindakan</button>} items={[{ label: \"Ubah nama\" }, { label: \"Duplikat\" }, { label: \"Hapus\", danger: true }]} />;\n}\n",
+    "source": "\"use client\";\n\nimport { useState } from \"react\";\nimport { DropdownMenu } from \"@haluvatech/design-system/affect/dropdown-menu\";\nimport { Button } from \"@haluvatech/design-system/affect/button\";\n\nexport default function Example() {\n  const [status, setStatus] = useState(\"\");\n  return <div style={{ textAlign: \"center\" }}><DropdownMenu\n    trigger={({ triggerProps }) => <Button variant=\"secondary\" {...triggerProps}\n      iconRight={<svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\"><path d=\"m6 9 6 6 6-6\" /></svg>}\n    >Tindakan</Button>}\n    items={[\n      { label: \"Tandai untuk ditinjau\", onSelect: () => setStatus(\"Item ditandai untuk ditinjau.\") },\n      { label: \"Duplikat\", onSelect: () => setStatus(\"Salinan item dibuat.\") },\n      { label: \"Hapus\", danger: true, onSelect: () => setStatus(\"Item contoh dihapus.\") }\n    ]}\n  /><p role=\"status\" style={{ minHeight: \"1.5em\", margin: \"8px 0 0\", fontSize: 12 }}>{status}</p></div>;\n}\n",
     "file": "dropdown-menu-clean.tsx",
     "primary": "DropdownMenu"
   },
@@ -129,14 +129,14 @@ const affectCatalog = {
   "affect-form-field": {
     "title": "Form Field",
     "description": "Label, petunjuk dan validasi di sekitar input.",
-    "source": "\"use client\";\n\nimport { FormField } from \"@haluvatech/design-system/affect/form-field\";\n\nexport default function Example() {\n  return <FormField label=\"Nama workspace\" hint=\"Nama ini ditampilkan ke anggota tim.\" required><input placeholder=\"Operasional\" /></FormField>;\n}\n",
+    "source": "\"use client\";\n\nimport { FormField } from \"@haluvatech/design-system/affect/form-field\";\nimport { TextField } from \"@haluvatech/design-system/affect/text-field\";\n\nexport default function Example() {\n  return <FormField label=\"Nama workspace\" hint=\"Nama ini ditampilkan ke anggota tim.\" required><TextField placeholder=\"Operasional\" /></FormField>;\n}\n",
     "file": "form-field-clean.tsx",
     "primary": "FormField"
   },
   "affect-hover-card": {
     "title": "Hover Card",
     "description": "Pratinjau tambahan saat fokus atau hover.",
-    "source": "\"use client\";\n\nimport { HoverCard } from \"@haluvatech/design-system/affect/hover-card\";\n\nexport default function Example() {\n  return <HoverCard content={<><strong>Ayu Rahma</strong><p>Tim Operasional</p></>}><button type=\"button\">Ayu Rahma</button></HoverCard>;\n}\n",
+    "source": "\"use client\";\n\nimport { HoverCard } from \"@haluvatech/design-system/affect/hover-card\";\nimport { Button } from \"@haluvatech/design-system/affect/button\";\n\nexport default function Example() {\n  return <HoverCard content={<><strong>Ayu Rahma</strong><p>Tim Operasional</p></>}><Button variant=\"secondary\">Ayu Rahma</Button></HoverCard>;\n}\n",
     "file": "hover-card-clean.tsx",
     "primary": "HoverCard"
   },
@@ -192,14 +192,14 @@ const affectCatalog = {
   "affect-popover": {
     "title": "Popover",
     "description": "Panel ringan yang menempel pada elemen pemicu.",
-    "source": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Popover } from \"@haluvatech/design-system/affect/popover\";\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return <div><button type=\"button\" onClick={() => setOpen(!open)}>Buka pengaturan</button><Popover open={open} onClose={() => setOpen(false)} title=\"Pengaturan tampilan\"><label><input type=\"checkbox\" defaultChecked /> Tampilkan status</label></Popover></div>;\n}\n",
+    "source": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button } from \"@haluvatech/design-system/affect/button\";\nimport { Popover } from \"@haluvatech/design-system/affect/popover\";\nimport { Checkbox } from \"@haluvatech/design-system/affect/checkbox\";\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return <div><Button variant=\"secondary\" aria-expanded={open} onClick={() => setOpen(!open)}>Buka pengaturan</Button><Popover open={open} onClose={() => setOpen(false)} title=\"Pengaturan tampilan\"><Checkbox label=\"Tampilkan status\" defaultChecked /></Popover></div>;\n}\n",
     "file": "popover-clean.tsx",
     "primary": "Popover"
   },
   "affect-profile-menu": {
     "title": "Profile Menu",
     "description": "Ringkasan akun dan akses pengaturan profil.",
-    "source": "\"use client\";\n\nimport { ProfileMenu } from \"@haluvatech/design-system/affect/profile-menu\";\n\nexport default function Example() {\n  return <ProfileMenu name=\"Ayu Rahma\" email=\"ayu@haluva.tech\" />;\n}\n",
+    "source": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ProfileMenu, SettingsIcon, LanguageIcon, LogoutIcon } from \"@haluvatech/design-system/affect/profile-menu\";\n\nexport default function Example() {\n  const [status, setStatus] = useState(\"\");\n  return <div style={{ textAlign: \"start\" }}><div style={{ width: 260, maxWidth: \"100%\" }}>\n    <ProfileMenu name=\"Ayu Rahma\" email=\"ayu@contoh.test\"\n      items={[\n        { id: \"profile\", label: \"Pengaturan profil\", icon: <SettingsIcon />, onSelect: () => setStatus(\"Pengaturan profil dipilih.\") },\n        { id: \"language\", label: \"Bahasa\", icon: <LanguageIcon />, onSelect: () => setStatus(\"Pengaturan bahasa dipilih.\") },\n        { id: \"logout\", label: \"Keluar\", icon: <LogoutIcon />, onSelect: () => setStatus(\"Aksi keluar dipilih.\") }\n      ]}\n    />\n  </div><p role=\"status\" style={{ minHeight: \"1.5em\", margin: \"8px 0 0\", fontSize: 12 }}>{status}</p></div>;\n}\n",
     "file": "profile-menu-clean.tsx",
     "primary": "ProfileMenu"
   },
@@ -227,7 +227,7 @@ const affectCatalog = {
   "affect-resizable": {
     "title": "Resizable",
     "description": "Panel berdampingan yang dapat diubah ukurannya.",
-    "source": "\"use client\";\n\nimport { ResizablePanelGroup, ResizablePanel, ResizableHandle } from \"@haluvatech/design-system/affect/resizable\";\n\nexport default function Example() {\n  return <ResizablePanelGroup style={{ height: 150 }}><ResizablePanel defaultSize={35} minSize={20}>Navigasi</ResizablePanel><ResizableHandle withHandle /><ResizablePanel minSize={30}>Konten</ResizablePanel></ResizablePanelGroup>;\n}\n",
+    "source": "\"use client\";\n\nimport { ResizablePanelGroup, ResizablePanel, ResizableHandle } from \"@haluvatech/design-system/affect/resizable\";\n\nexport default function Example() {\n  return <div style={{ width: \"100%\" }}>\n    <p style={{ margin: \"0 0 12px\", textAlign: \"center\", fontSize: 12 }}>Geser pemisah atau gunakan tombol panah.</p>\n    <ResizablePanelGroup style={{ height: 210, border: \"1px solid color-mix(in srgb, currentColor 18%, transparent)\", borderRadius: 10 }}>\n      <ResizablePanel defaultSize={35} minSize={22} style={{ padding: 16, background: \"color-mix(in srgb, currentColor 5%, transparent)\" }}>\n        <strong>Workspace</strong>\n        <ul style={{ listStyle: \"none\", padding: 0, lineHeight: 2 }}>\n          <li>Ringkasan</li><li>Tiket</li><li>Anggota</li>\n        </ul>\n      </ResizablePanel>\n      <ResizableHandle withHandle aria-label=\"Ubah lebar panel navigasi\" style={{ borderColor: \"color-mix(in srgb, currentColor 34%, transparent)\" }} />\n      <ResizablePanel minSize={35} style={{ padding: 16 }}>\n        <strong>Ringkasan tiket</strong>\n        <p>3 tiket menunggu balasan.</p>\n        <p style={{ borderTop: \"1px solid color-mix(in srgb, currentColor 14%, transparent)\", paddingTop: 10 }}>#HT-1042 · Penagihan</p>\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  </div>;\n}\n",
     "file": "resizable-clean.tsx",
     "primary": "ResizablePanelGroup"
   },
@@ -346,7 +346,7 @@ const affectCatalog = {
   "affect-tooltip": {
     "title": "Tooltip",
     "description": "Penjelasan singkat yang muncul saat hover atau fokus.",
-    "source": "\"use client\";\n\nimport { Tooltip } from \"@haluvatech/design-system/affect/tooltip\";\n\nexport default function Example() {\n  return <Tooltip content=\"Tambahkan anggota tim\"><button type=\"button\">Undang</button></Tooltip>;\n}\n",
+    "source": "\"use client\";\n\nimport { Tooltip } from \"@haluvatech/design-system/affect/tooltip\";\nimport { Button } from \"@haluvatech/design-system/affect/button\";\n\nexport default function Example() {\n  return <Tooltip content=\"Tambahkan anggota tim\"><Button variant=\"secondary\">Undang</Button></Tooltip>;\n}\n",
     "file": "tooltip-clean.tsx",
     "primary": "Tooltip"
   },

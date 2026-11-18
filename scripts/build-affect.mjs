@@ -14,15 +14,28 @@ const previewManifest = {};
 const previews = [];
 for (const id of ids) {
   const [primary, description, markup] = examples[id];
-  const names = [...new Set(markup.match(/<[A-Z]\w*/g)?.map(tag => tag.slice(1)))];
-  const components = 'import { ' + names.join(', ') + ' } from ';
+  const names = [...new Set(((id === 'popover' ? '<Button />' : '') + markup).match(/<[A-Z]\w*/g)?.map(tag => tag.slice(1)))];
+  const extraModules = { Button: 'button', Checkbox: 'checkbox', TextField: 'text-field' };
+  const imports = base => {
+    const modules = new Map();
+    for (const name of names) {
+      const module = extraModules[name] ?? id;
+      if (!modules.has(module)) modules.set(module, []);
+      modules.get(module).push(name);
+    }
+    return [...modules].map(([module, symbols]) =>
+      'import { ' + symbols.join(', ') + ' } from ' + JSON.stringify(base(module)) + ';\n').join('');
+  };
+  const withStatus = ['context-menu', 'dropdown-menu', 'profile-menu'].includes(id);
   const state = {
     popover: '  const [open, setOpen] = useState(false);\n',
     pagination: '  const [page, setPage] = useState(1);\n'
-  }[id] ?? '';
+  }[id] ?? (withStatus ? '  const [status, setStatus] = useState("");\n' : '');
+  const hint = id === 'context-menu' ? '<p id="context-menu-hint" style={{ margin: "10px 0 0", fontSize: 12 }}>Klik kanan atau tekan Shift + F10.</p>' : '';
+  const feedback = '<p role="status" style={{ minHeight: "1.5em", margin: "8px 0 0", fontSize: 12 }}>{status}</p>';
   const content = id === 'popover'
-    ? '<div><button type="button" onClick={() => setOpen(!open)}>Buka pengaturan</button>' + markup + '</div>'
-    : markup;
+    ? '<div><Button variant="secondary" aria-expanded={open} onClick={() => setOpen(!open)}>Buka pengaturan</Button>' + markup + '</div>'
+    : withStatus ? '<div style={{ textAlign: "' + (id === 'profile-menu' ? 'start' : 'center') + '" }}>' + markup + hint + feedback + '</div>' : markup;
   const jsx = state + '  return ' + content + ';';
   const body = 'export default function Example() {\n' + jsx + '\n}\n';
   const stateImport = state ? 'import { useState } from "react";\n' : '';
@@ -31,11 +44,11 @@ for (const id of ids) {
   previewManifest['affect-' + id] = {
     title,
     description,
-    source: '"use client";\n\n' + stateImport + components + JSON.stringify('@haluvatech/design-system/affect/' + id) + ';\n\n' + body,
+    source: '"use client";\n\n' + stateImport + imports(module => '@haluvatech/design-system/affect/' + module) + '\n' + body,
     file: id + '-clean.tsx',
     primary
   };
-  previews.push({ id, code: stateImport + components + JSON.stringify(resolve('affect/source', id + '-clean.tsx')) + ';\n' + body });
+  previews.push({ id, code: stateImport + imports(module => resolve('affect/source', module + '-clean.tsx')) + body });
 }
 
 await build({
