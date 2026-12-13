@@ -236,8 +236,10 @@ export function DataGridTabs({
     ariaLabel = 'Filter tabs',
     tabMaxWidth,
     maxVisibleTabs,
+    maxWidth,
     labels = {},
     className,
+    style,
     ...props
 }) {
     const [expanded, setExpanded] = useState(false);
@@ -272,6 +274,11 @@ export function DataGridTabs({
             ? { maxWidth: typeof tabMaxWidth === 'number' ? `${tabMaxWidth}px` : tabMaxWidth }
             : undefined;
 
+    const trayStyle =
+        maxWidth != null
+            ? { ...style, maxWidth: typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth }
+            : style;
+
     const moreTooltip =
         typeof labels.more === 'function' ? labels.more(hiddenCount) : `Show ${hiddenCount} more tabs`;
     const collapseTooltip = labels.collapse || 'Collapse tabs';
@@ -284,6 +291,7 @@ export function DataGridTabs({
             'aria-label': ariaLabel,
             'data-expanded': expanded ? 'true' : undefined,
             className: cls('haluva-data-grid__tabs', className),
+            style: trayStyle,
         },
         displayedTabs.map((tab, idx) => {
             const selected = tab.value === value;
@@ -302,6 +310,12 @@ export function DataGridTabs({
                     onClick: () => onChange?.(tab.value),
                     onKeyDown: (e) => handleKeyDown(e, idx),
                 },
+                tab.dot != null &&
+                    createElement('span', {
+                        className: 'haluva-data-grid__tab-dot',
+                        'data-variant': tab.dot,
+                        'aria-hidden': true,
+                    }),
                 createElement('span', { className: 'haluva-data-grid__tab-label', style: labelMaxStyle }, tab.label),
                 tab.count != null &&
                     createElement('span', { className: 'haluva-data-grid__tab-count' }, tab.count),

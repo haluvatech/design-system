@@ -127,7 +127,32 @@
     vertical-align: bottom;
 }
 
+.haluva-data-grid__tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex: none;
+    background: var(--haluva-muted-text, #6b7280);
+}
+
+.haluva-data-grid__tab-dot[data-variant='success'] {
+    background: var(--haluva-success-text, #047857);
+}
+
+.haluva-data-grid__tab-dot[data-variant='info'] {
+    background: var(--haluva-info-text, #1d4ed8);
+}
+
+.haluva-data-grid__tab-dot[data-variant='warning'] {
+    background: var(--haluva-warning-text, #a16207);
+}
+
+.haluva-data-grid__tab-dot[data-variant='danger'] {
+    background: var(--haluva-danger-text, #b91c1c);
+}
+
 .haluva-data-grid__tabs[data-expanded='true'] {
+    max-width: min(100%, 540px);
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
