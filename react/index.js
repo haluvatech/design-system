@@ -1,4 +1,4 @@
-import { createElement, useId } from 'react';
+import { createElement, useEffect, useId } from 'react';
 import { SelectEnhancement } from './select-enhancement.js';
 
 export function Button({
@@ -32,9 +32,13 @@ export function Text({ as = 'p', variant = 'body', muted = false, className, ...
         'data-variant': variant, 'data-muted': muted || undefined });
 }
 
-export function Badge({ variant = 'neutral', className, ...props }) {
-    return createElement('span', { ...props, className: classes('haluva-badge', className),
-        'data-variant': variant });
+export function Badge({ variant = 'neutral', appearance = 'soft', className, ...props }) {
+    return createElement('span', {
+        ...props,
+        className: classes('haluva-badge', className),
+        'data-variant': variant,
+        'data-appearance': appearance !== 'soft' ? appearance : undefined,
+    });
 }
 
 export function Card({ header, footer, children, className, ...props }) {
@@ -44,7 +48,7 @@ export function Card({ header, footer, children, className, ...props }) {
         footer != null && createElement('footer', { className: 'haluva-card__footer' }, footer));
 }
 
-function Field({ as, label, hint, error, id, className, leading, trailing, ...props }) {
+function Field({ as, label, hint, error, id, className, fieldClassName, leading, trailing, ...props }) {
     const generatedId = useId();
     const controlId = id ?? generatedId;
     const describedBy = [props['aria-describedby'], hint && controlId + '-hint',
@@ -53,9 +57,9 @@ function Field({ as, label, hint, error, id, className, leading, trailing, ...pr
         'aria-describedby': describedBy || undefined,
         'aria-invalid': error ? true : props['aria-invalid'] });
     const control = as === 'select' ? createElement(SelectEnhancement, null, native) : native;
-    const affix = content => createElement('span', { className: 'haluva-control-affix' }, content);
-    return createElement('div', { className: 'haluva-field' },
-        createElement(Text, { as: 'label', variant: 'label', htmlFor: controlId }, label),
+    const affix = content => createElement('span', { className: 'haluva-control-affix', 'aria-hidden': true }, content);
+    return createElement('div', { className: classes('haluva-field', fieldClassName) },
+        label != null && label !== '' && createElement(Text, { as: 'label', variant: 'label', htmlFor: controlId }, label),
         leading != null || trailing != null
             ? createElement('div', { className: 'haluva-control-group' },
                 leading != null && affix(leading), control, trailing != null && affix(trailing))
@@ -73,10 +77,32 @@ export function AppShell({
     brand, actions, navigation, contextNavigation, mobileNavigation, heading, children,
     contentId = 'haluva-content', navigationLabel = 'Navigasi utama',
     contextLabel = 'Navigasi bagian', menuLabel = 'Menu', skipLabel = 'Langsung ke konten',
-    variant, workArea, workAreaLabel = 'Panel kerja', className, ...props
+    variant, workArea, workAreaLabel = 'Panel kerja',
+    sidebarCollapsed = false, mobileOpen = false, onMobileOpenChange, drawerHeader,
+    className, ...props
 }) {
+    const hasMobileDrawer = onMobileOpenChange != null;
+
+    useEffect(() => {
+        if (!hasMobileDrawer || !mobileOpen) return undefined;
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                onMobileOpenChange(false);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [hasMobileDrawer, mobileOpen, onMobileOpenChange]);
+
     if (variant === 'flat' || variant === 'inset') {
-        return createElement('div', { ...props, className: classes('haluva-app-shell', className), 'data-variant': variant },
+        const drawerNav = mobileNavigation ?? navigation;
+        return createElement('div', {
+            ...props,
+            className: classes('haluva-app-shell', className),
+            'data-variant': variant,
+            'data-sidebar-collapsed': sidebarCollapsed ? 'true' : undefined,
+            'data-mobile-drawer': hasMobileDrawer ? 'true' : undefined,
+        },
             createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),
             createElement('div', { className: 'haluva-shell__workspace' },
                 (brand != null || navigation != null) && createElement('aside', { className: 'haluva-shell__sidebar' },
@@ -90,7 +116,26 @@ export function AppShell({
                         'aria-label': contextLabel }, contextNavigation),
                     createElement('main', { className: 'haluva-shell__main', id: contentId, tabIndex: -1 }, children)),
                 workArea != null && createElement('aside', { className: 'haluva-shell__work-area',
-                    'aria-label': workAreaLabel }, workArea)));
+                    'aria-label': workAreaLabel }, workArea)),
+            hasMobileDrawer && mobileOpen && createElement('div', {
+                className: 'haluva-shell__drawer-backdrop',
+                onClick: (event) => {
+                    if (event.target === event.currentTarget) {
+                        onMobileOpenChange(false);
+                    }
+                },
+            },
+                createElement('aside', {
+                    className: 'haluva-shell__drawer',
+                    role: 'dialog',
+                    'aria-modal': 'true',
+                    'aria-label': navigationLabel,
+                },
+                    (drawerHeader ?? brand) != null && createElement('div', { className: 'haluva-shell__brand' }, drawerHeader ?? brand),
+                    drawerNav != null && createElement('nav', {
+                        className: 'haluva-shell__drawer-body',
+                        'aria-label': navigationLabel,
+                    }, drawerNav))));
     }
     return createElement('div', { ...props, className: classes('haluva-app-shell', className) },
         createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),
@@ -118,6 +163,12 @@ export function NavItem({ icon, active = false, children, className, ...props })
         'aria-current': active ? 'page' : props['aria-current'] },
         icon != null && createElement('span', { className: 'haluva-nav-item__icon', 'aria-hidden': true }, icon),
         createElement('span', { className: 'haluva-nav-item__label' }, children));
+}
+
+export function NavGroup({ label, children, className, ...props }) {
+    return createElement('div', { ...props, className: classes('haluva-nav-group', className) },
+        label != null && createElement('div', { className: 'haluva-nav-group__label' }, label),
+        children);
 }
 
 export { Checkbox } from './checkbox.js';

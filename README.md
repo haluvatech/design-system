@@ -71,21 +71,21 @@ Library menyediakan ukuran, line height, letter spacing, bobot, spacing, radius,
 | `--haluva-text-color`, `--haluva-muted-text`, `--haluva-border` | Teks, teks sekunder, garis |
 | `--haluva-hover-surface`, `--haluva-nav-active-surface`, `--haluva-focus` | Interaksi dan navigasi |
 | `--haluva-badge-surface`, `--haluva-badge-text` | Badge netral |
-| `--haluva-{success,warning,danger,info}-{surface,text}`, `--haluva-danger-hover` | Status dan aksi berisiko |
+| `--haluva-{success,warning,caution,danger,info}-{surface,text}`, `--haluva-danger-hover` | Status dan aksi berisiko |
 
-Definisikan token tema pada wrapper produk atau root aplikasi. `@haluvatech/design-system/tokens.css` menyediakan skala dasar tanpa stylesheet komponen. Untuk memakai token skala di markup sendiri, tambahkan kelas `haluva-theme` di wrapper.
+Definisikan token tema pada wrapper produk, atribut `[data-haluva-theme="produk"]` pada elemen root (`<html>`) agar portal seperti modal/dropdown/popover tetap mewarisi token tema secara terisolasi, atau kelas `haluva-theme`. Keluarga font bawaan menggunakan `Inter, ui-sans-serif, system-ui, -apple-system, sans-serif`. Hindari gaya full uppercase dekoratif pada label antarmuka dan navigasi; gunakan kapitalisasi natural yang konsisten.
 
 ## Katalog komponen
 
 | Blade | React / Next.js | Perilaku |
 | --- | --- | --- |
-| `x-haluva::app-shell` | `AppShell` | Topbar dengan rail, atau layout tiga kolom Flat dan Inset dengan panel kerja opsional |
-| `x-haluva::nav-item` | `NavItem` | Tautan navigasi dengan state halaman aktif dan slot ikon |
+| `x-haluva::app-shell` | `AppShell` | Topbar dengan rail, atau layout Flat dan Inset dengan sidebar lipat (`sidebarCollapsed`), mobile drawer (`mobileOpen`/`onMobileOpenChange`), dan panel kerja opsional |
+| `x-haluva::nav-item` | `NavItem`, `NavGroup` | Tautan navigasi dengan state halaman aktif, slot ikon, dan pengelompokan label berkapitalisasi natural |
 | `x-haluva::text` | `Text` | Body 14 px, caption 12 px, label 13 px, title 20 px, display 24 px pada root 16 px. Pilih tag semantik lewat `as`. |
 | `x-haluva::button` | `Button` | Primary, secondary, ghost, destructive. Ukuran 24/28/32 px. |
-| `x-haluva::badge` | `Badge` | Neutral, success, warning, danger, info. Gunakan teks status yang bermakna. |
+| `x-haluva::badge` | `Badge` | Neutral, success, warning, caution, danger, info dengan tampilan `soft` (bawaan), `solid`, atau `outline`. Gunakan teks status yang bermakna. |
 | `x-haluva::card` | `Card` | Header dan footer opsional, isi utama |
-| `x-haluva::input`, `select`, `textarea` | `Input`, `Select`, `Textarea` | Kontrol native dengan label, hint, error dan dukungan atribut HTML |
+| `x-haluva::input`, `select`, `textarea` | `Input`, `Select`, `Textarea` | Kontrol native dengan label opsional, hint, error, `leading`/`trailing` ikon, `fieldClassName`, dan dukungan atribut HTML |
 | `x-haluva::switch` | `Switch` | Pengaturan on/off menggunakan kontrol native dengan role switch |
 | `x-haluva::separator` | `Separator` | Garis horizontal atau vertikal, dengan label horizontal opsional |
 | `x-haluva::skeleton` | `Skeleton` | Placeholder dekoratif untuk baris teks atau lingkaran |
@@ -155,7 +155,7 @@ import { DataGrid } from '@haluvatech/design-system/react';
 </x-haluva::data-grid>
 ```
 
-Komponen menyediakan area scroll horizontal yang bisa difokuskan, gaya header dan baris, serta footer di luar area scroll. Aplikasi menyediakan data, kontrol urut dan filter, state pilihan, dan navigasi halaman. Gunakan `is-selected` pada baris terpilih, `haluva-data-grid__number` pada kolom angka, dan `--haluva-grid-min-width` untuk mengatur lebar minimum tabel.
+Komponen menyediakan area scroll horizontal yang bisa difokuskan, gaya header dan baris, serta footer di luar area scroll. Aplikasi menyediakan data, kontrol urut dan filter, state pilihan, dan navigasi halaman. Gunakan `is-selected` pada baris terpilih, `haluva-data-grid__start`, `haluva-data-grid__center`, `haluva-data-grid__end`, `haluva-data-grid__actions`, dan `haluva-data-grid__number` untuk perataan kolom, `--haluva-grid-cell-border` untuk garis antar kolom, serta `--haluva-grid-min-width` untuk mengatur lebar minimum tabel.
 
 ## Pengaturan dan status daftar
 

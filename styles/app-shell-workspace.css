@@ -13,17 +13,33 @@
     min-width: 0;
     overflow: auto;
 }
-.haluva-shell__sidebar { flex: 0 0 var(--haluva-workspace-sidebar, clamp(132px, 19%, 240px)); }
+.haluva-shell__sidebar {
+    flex: 0 0 var(--haluva-workspace-sidebar, clamp(132px, 19%, 240px));
+    transition: flex-basis var(--haluva-duration, 150ms ease), width var(--haluva-duration, 150ms ease);
+}
+.haluva-app-shell[data-sidebar-collapsed='true'] .haluva-shell__sidebar {
+    flex: 0 0 var(--haluva-workspace-sidebar-collapsed, 56px);
+}
+.haluva-app-shell[data-sidebar-collapsed='true'] .haluva-shell__sidebar .haluva-nav-item {
+    justify-content: center;
+    padding-inline: 0;
+}
+.haluva-app-shell[data-sidebar-collapsed='true'] .haluva-shell__sidebar :is(.haluva-nav-item__label, .haluva-nav-group__label, .haluva-shell__brand-text, .haluva-shell__sidebar-footer-expanded) {
+    display: none;
+}
 .haluva-shell__work-area { flex: 0 0 var(--haluva-workspace-panel, clamp(155px, 25%, 320px)); }
 .haluva-shell__brand, .haluva-shell__workspace-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    min-height: 34px;
-    padding: 8px 12px;
+    min-height: 48px;
+    padding: 8px 16px;
 }
-.haluva-shell__navigation { display: flex; flex-direction: column; flex: 1; padding: 0 6px 6px; }
+.haluva-shell__workspace-heading {
+    border-block-end: 1px solid var(--haluva-workspace-border);
+}
+.haluva-shell__navigation { display: flex; flex-direction: column; flex: 1; padding: 8px 8px 12px; }
 .haluva-shell__workspace-context { padding: 8px 12px; border-block-end: 1px solid var(--haluva-workspace-border); }
 .haluva-shell__workspace > :is(.haluva-shell__page, .haluva-shell__work-area) {
     background: var(--haluva-surface, Canvas);
@@ -38,13 +54,49 @@
     overflow: hidden;
 }
 [data-variant='inset'] > .haluva-shell__workspace > .haluva-shell__work-area { overflow: auto; }
-.haluva-shell__workspace .haluva-nav-item { min-height: 28px; }
+.haluva-shell__workspace .haluva-nav-item { min-height: 32px; }
 .haluva-app-shell:is([data-variant='flat'], [data-variant='inset']) > .haluva-shell__skip { position: absolute; }
 
+/* Reusable mobile drawer for flat/inset workspace shells when drawer mode is enabled */
+.haluva-shell__drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    background: rgb(0 0 0 / 0.4);
+}
+.haluva-shell__drawer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(280px, 85vw);
+    height: 100dvh;
+    background: var(--haluva-shell-surface, Canvas);
+    border-inline-end: 1px solid var(--haluva-workspace-border);
+    overflow: hidden;
+}
+.haluva-shell__drawer-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 10px 24px;
+}
+
+@media (max-width: 1023px) {
+    .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__sidebar {
+        display: none;
+    }
+    .haluva-app-shell[data-mobile-drawer='true'] [data-variant='flat'] > .haluva-shell__workspace > .haluva-shell__page,
+    .haluva-app-shell[data-mobile-drawer='true'][data-variant='flat'] > .haluva-shell__workspace > .haluva-shell__page {
+        border-inline-start: 0;
+    }
+}
+
 @container (max-width: 560px) {
-    .haluva-shell__workspace { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-    .haluva-shell__workspace > .haluva-shell__page { grid-row: 2; }
-    .haluva-shell__sidebar { grid-row: 1; max-height: 26cqh; border-block-end: 1px solid var(--haluva-workspace-border); }
-    .haluva-shell__work-area { grid-row: 3; max-height: 26cqh; border-block-start: 1px solid var(--haluva-workspace-border); }
-    [data-variant='flat'] > .haluva-shell__workspace > :is(.haluva-shell__page, .haluva-shell__work-area):not(:first-child) { border-inline-start: 0; }
+    .haluva-app-shell:not([data-mobile-drawer='true']) .haluva-shell__workspace { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .haluva-app-shell:not([data-mobile-drawer='true']) .haluva-shell__workspace > .haluva-shell__page { grid-row: 2; }
+    .haluva-app-shell:not([data-mobile-drawer='true']) .haluva-shell__sidebar { grid-row: 1; max-height: 26cqh; border-block-end: 1px solid var(--haluva-workspace-border); }
+    .haluva-app-shell:not([data-mobile-drawer='true']) .haluva-shell__work-area { grid-row: 3; max-height: 26cqh; border-block-start: 1px solid var(--haluva-workspace-border); }
+    .haluva-app-shell:not([data-mobile-drawer='true'])[data-variant='flat'] > .haluva-shell__workspace > :is(.haluva-shell__page, .haluva-shell__work-area):not(:first-child) { border-inline-start: 0; }
 }
