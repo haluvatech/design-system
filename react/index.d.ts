@@ -352,3 +352,20 @@ export function EmptyState(props: Omit<ComponentPropsWithoutRef<'div'>, 'title' 
     framed?: boolean;
     heading?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }): ReactElement;
+
+export interface TabItem {
+    value: string;
+    label: ReactNode;
+    count?: number;
+    icon?: ReactNode;
+    href?: string;
+    disabled?: boolean;
+}
+
+export function Tabs(props: Omit<ComponentPropsWithoutRef<'div'>, 'onChange' | 'children'> & {
+    tabs: TabItem[];
+    value: string;
+    onChange?: (value: string) => void;
+    trailing?: ReactNode;
+    ariaLabel?: string;
+}): ReactElement;

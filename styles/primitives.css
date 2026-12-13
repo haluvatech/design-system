@@ -219,7 +219,80 @@ textarea.haluva-control { padding-block: 6px; resize: vertical; }
 .haluva-control[aria-invalid='true'] { border-color: var(--haluva-danger-text, FieldText); }
 .haluva-control:focus-visible { outline: 2px solid var(--haluva-focus, Highlight); outline-offset: -1px; }
 .haluva-field__error { color: var(--haluva-danger-text, inherit); }
+.haluva-field__required { margin-inline-start: 2px; color: var(--haluva-danger-text, #ef4444); font-weight: 600; }
 
 @media (max-width: 640px) {
     .haluva-control { font-size: 1rem; }
+}
+
+.haluva-tabs {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--haluva-border, #e5e7eb);
+}
+.haluva-tabs__list {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: -1px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.haluva-tabs__list::-webkit-scrollbar { display: none; }
+.haluva-tabs__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 0 0 10px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--haluva-muted-text, #6b7280);
+    font-family: inherit;
+    font-size: var(--haluva-text-sm, 0.8125rem);
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+}
+.haluva-tabs__item:hover:not(:disabled):not([aria-disabled='true']) {
+    color: var(--haluva-text-color, #111827);
+}
+.haluva-tabs__item:focus-visible {
+    outline: 2px solid var(--haluva-focus, Highlight);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+.haluva-tabs__item[aria-selected='true'],
+.haluva-tabs__item[aria-current='page'] {
+    color: var(--haluva-text-color, #111827);
+    border-bottom-color: var(--haluva-text-color, #111827);
+}
+.haluva-tabs__item:disabled,
+.haluva-tabs__item[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.haluva-tabs__count {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--haluva-muted-text, #9ca3af);
+    font-variant-numeric: tabular-nums;
+}
+.haluva-tabs__item[aria-selected='true'] .haluva-tabs__count,
+.haluva-tabs__item[aria-current='page'] .haluva-tabs__count {
+    color: var(--haluva-muted-text, #6b7280);
+}
+.haluva-tabs__trailing {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    flex-shrink: 0;
 }

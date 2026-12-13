@@ -59,7 +59,12 @@ function Field({ as, label, hint, error, id, className, fieldClassName, leading,
     const control = as === 'select' ? createElement(SelectEnhancement, null, native) : native;
     const affix = content => createElement('span', { className: 'haluva-control-affix', 'aria-hidden': true }, content);
     return createElement('div', { className: classes('haluva-field', fieldClassName) },
-        label != null && label !== '' && createElement(Text, { as: 'label', variant: 'label', htmlFor: controlId }, label),
+        label != null && label !== '' && createElement(
+            Text,
+            { as: 'label', variant: 'label', htmlFor: controlId },
+            label,
+            props.required && createElement('span', { className: 'haluva-field__required', 'aria-hidden': true }, '*'),
+        ),
         leading != null || trailing != null
             ? createElement('div', { className: 'haluva-control-group' },
                 leading != null && affix(leading), control, trailing != null && affix(trailing))
@@ -313,4 +318,75 @@ export function EmptyState({
         createElement(heading, { className: 'haluva-empty-state__title' }, title),
         description != null && createElement('p', { className: 'haluva-empty-state__description' }, description),
         action);
+}
+
+export function Tabs({
+    tabs = [], value, onChange, trailing, ariaLabel = 'Navigasi tab', className, ...props
+}) {
+    const isLinkNav = tabs.some(tab => Boolean(tab.href));
+    const enabledTabs = tabs.filter(tab => !tab.disabled);
+    const handleKeyDown = (event, currentValue) => {
+        if (!onChange || enabledTabs.length < 2) return;
+        const idx = enabledTabs.findIndex(t => t.value === currentValue);
+        if (idx === -1) return;
+        let nextIdx = -1;
+        if (event.key === 'ArrowRight') nextIdx = (idx + 1) % enabledTabs.length;
+        else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + enabledTabs.length) % enabledTabs.length;
+        else if (event.key === 'Home') nextIdx = 0;
+        else if (event.key === 'End') nextIdx = enabledTabs.length - 1;
+        if (nextIdx >= 0) {
+            event.preventDefault();
+            onChange(enabledTabs[nextIdx].value);
+        }
+    };
+
+    const listProps = isLinkNav
+        ? { className: 'haluva-tabs__list', 'aria-label': ariaLabel }
+        : { className: 'haluva-tabs__list', role: 'tablist', 'aria-label': ariaLabel };
+
+    return createElement('div', { ...props, className: classes('haluva-tabs', className) },
+        createElement(isLinkNav ? 'nav' : 'div', listProps,
+            tabs.map(tab => {
+                const isActive = tab.value === value;
+                const content = [
+                    tab.icon != null && createElement('span', { key: 'icon', 'aria-hidden': true }, tab.icon),
+                    createElement('span', { key: 'label' }, tab.label),
+                    tab.count != null && createElement('span', { key: 'count', className: 'haluva-tabs__count' }, tab.count),
+                ];
+
+                if (tab.href) {
+                    return createElement('a', {
+                        key: tab.value,
+                        href: tab.disabled ? undefined : tab.href,
+                        className: 'haluva-tabs__item',
+                        'aria-current': isActive ? 'page' : undefined,
+                        'aria-disabled': tab.disabled || undefined,
+                        onClick: event => {
+                            if (tab.disabled) {
+                                event.preventDefault();
+                                return;
+                            }
+                            if (onChange) {
+                                event.preventDefault();
+                                if (!isActive) onChange(tab.value);
+                            }
+                        },
+                        onKeyDown: event => handleKeyDown(event, tab.value),
+                    }, ...content);
+                }
+
+                return createElement('button', {
+                    key: tab.value,
+                    type: 'button',
+                    role: 'tab',
+                    className: 'haluva-tabs__item',
+                    'aria-selected': isActive,
+                    disabled: Boolean(tab.disabled),
+                    onClick: () => !tab.disabled && onChange?.(tab.value),
+                    onKeyDown: event => handleKeyDown(event, tab.value),
+                }, ...content);
+            }),
+        ),
+        trailing != null && createElement('div', { className: 'haluva-tabs__trailing' }, trailing),
+    );
 }
