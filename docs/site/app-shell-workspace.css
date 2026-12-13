@@ -35,8 +35,13 @@
 .haluva-app-shell[data-sidebar-collapsed='true'][data-sidebar-collapsible='true'] .haluva-shell__sidebar .haluva-shell__brand-content {
     display: none;
 }
-.haluva-shell__work-area { flex: 0 0 var(--haluva-workspace-panel, clamp(155px, 25%, 320px)); }
-.haluva-shell__brand, .haluva-shell__workspace-heading {
+.haluva-shell__work-area {
+    flex: 0 0 var(--haluva-workspace-panel, clamp(280px, 28%, 380px));
+    overflow: hidden;
+}
+.haluva-shell__brand,
+.haluva-shell__workspace-heading,
+.haluva-shell__work-area-header {
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -46,6 +51,21 @@
     height: var(--haluva-workspace-header-height, 56px);
     padding: 0 14px;
     border-block-end: 1px solid var(--haluva-workspace-border);
+}
+.haluva-shell__work-area-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+}
+.haluva-shell__work-area-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: none;
+    padding: 12px 14px;
+    border-block-start: 1px solid var(--haluva-workspace-border);
 }
 .haluva-shell__workspace-heading {
     padding-inline: 24px;
@@ -156,6 +176,15 @@
 @media (max-width: 1023px) {
     .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__sidebar {
         display: none;
+    }
+    .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__work-area {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-end: 0;
+        z-index: 45;
+        width: min(400px, 92vw);
+        border-inline-start: 1px solid var(--haluva-workspace-border);
+        box-shadow: -8px 0 24px rgb(0 0 0 / 0.12);
     }
     .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__mobile-trigger {
         display: inline-flex;

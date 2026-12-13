@@ -68,8 +68,10 @@
 .workspace-empty-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; margin-bottom: 5px; background: var(--catalog-soft); color: var(--catalog-text-secondary); }
 .workspace-empty p { max-width: 220px; margin: 0; color: var(--catalog-text-secondary); }
 .workspace-panel-heading {
-    display: flex; justify-content: space-between; align-items: center; gap: 5px;
-    padding: 8px; min-height: 34px; border-bottom: 1px solid var(--catalog-border);
+    box-sizing: border-box;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    height: var(--haluva-workspace-header-height, 56px);
+    padding: 0 14px; border-bottom: 1px solid var(--catalog-border);
     background: var(--catalog-soft);
 }
 .workspace-panel-content { padding: 10px; }
