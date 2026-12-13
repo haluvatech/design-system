@@ -393,8 +393,11 @@ ${bladeHeading}  <x-slot:navigation><a href="/percakapan">Percakapan</a></x-slot
             : 'Workspace yang memerlukan batas visual yang jelas di sekitar konten dan panel kerja.'],
         'Gunakan layout yang lebih sederhana untuk halaman publik dengan satu fokus.',
         'Beri nama yang spesifik pada navigasi dan panel kerja. Pada layar sempit, panel tersusun vertikal.',
-        ['variant · flat atau inset', 'brand, navigation · Identitas dan navigasi sidebar',
-            'heading, actions · Header area utama', 'workArea, workAreaLabel · Isi dan nama panel kerja']
+        ['variant · flat atau inset', 'brand, navigation, sidebarFooter · Identitas, navigasi mandiri-scroll, dan footer profil di bawah sidebar',
+            'sidebarCollapsed, onSidebarCollapsedChange · Kontrol ciutkan/perluas sidebar di area brand',
+            'breadcrumbs, heading, actions · Breadcrumb/header sejajar 56px dan aksi global area utama',
+            'mobileOpen, onMobileOpenChange · Drawer navigasi mobile (< 1024px)',
+            'workArea, workAreaLabel · Isi dan nama panel kerja']
     ];
 }
 

@@ -79,7 +79,7 @@ Definisikan token tema pada wrapper produk, atribut `[data-haluva-theme="produk"
 
 | Blade | React / Next.js | Perilaku |
 | --- | --- | --- |
-| `x-haluva::app-shell` | `AppShell` | Topbar dengan rail, atau layout Flat dan Inset dengan sidebar lipat (`sidebarCollapsed`), mobile drawer (`mobileOpen`/`onMobileOpenChange`), dan panel kerja opsional |
+| `x-haluva::app-shell` | `AppShell` | Topbar dengan rail, atau layout Flat dan Inset dengan tinggi header sejajar (`--haluva-workspace-header-height`), tombol lipat sidebar di area brand (`sidebarCollapsed`/`onSidebarCollapsedChange`), slot `breadcrumbs`, footer sidebar tetap di bawah (`sidebarFooter`/`mobileSidebarFooter`), mobile drawer (`mobileOpen`/`onMobileOpenChange`), dan panel kerja opsional |
 | `x-haluva::nav-item` | `NavItem`, `NavGroup` | Tautan navigasi dengan state halaman aktif, slot ikon, dan pengelompokan label berkapitalisasi natural |
 | `x-haluva::text` | `Text` | Body 14 px, caption 12 px, label 13 px, title 20 px, display 24 px pada root 16 px. Pilih tag semantik lewat `as`. |
 | `x-haluva::button` | `Button` | Primary, secondary, ghost, destructive. Ukuran 24/28/32 px. |
