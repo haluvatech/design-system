@@ -11,10 +11,10 @@ Library UI internal Haluvatech. App shell dan komponen bersama diadaptasi dari O
 
 ## React
 
-Pasang package dari repo GitHub private dengan commit SHA hasil rilis. Mesin developer dan CI perlu akses baca GitHub melalui SSH.
+Pasang package dari repo GitHub public dengan commit SHA hasil rilis melalui HTTPS (tanpa SSH key atau token khusus).
 
 ```sh
-npm install "git+ssh://git@github.com/haluvatech/design-system.git#<commit-sha>"
+npm install "git+https://github.com/haluvatech/design-system.git#<commit-sha>"
 ```
 
 Muat CSS sekali dari entry point aplikasi.
