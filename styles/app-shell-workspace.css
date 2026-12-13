@@ -27,17 +27,69 @@
 .haluva-app-shell[data-sidebar-collapsed='true'] .haluva-shell__sidebar :is(.haluva-nav-item__label, .haluva-nav-group__label, .haluva-shell__brand-text, .haluva-shell__sidebar-footer-expanded) {
     display: none;
 }
+.haluva-app-shell[data-sidebar-collapsed='true'][data-sidebar-collapsible='true'] .haluva-shell__sidebar .haluva-shell__brand {
+    justify-content: center;
+    padding-inline: 0;
+}
+.haluva-app-shell[data-sidebar-collapsed='true'][data-sidebar-collapsible='true'] .haluva-shell__sidebar .haluva-shell__brand-content {
+    display: none;
+}
 .haluva-shell__work-area { flex: 0 0 var(--haluva-workspace-panel, clamp(155px, 25%, 320px)); }
 .haluva-shell__brand, .haluva-shell__workspace-heading {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    min-height: 48px;
-    padding: 8px 16px;
+    flex: none;
+    height: var(--haluva-workspace-header-height, 56px);
+    padding: 0 14px;
+    border-block-end: 1px solid var(--haluva-workspace-border);
 }
 .haluva-shell__workspace-heading {
-    border-block-end: 1px solid var(--haluva-workspace-border);
+    padding-inline: 24px;
+}
+.haluva-shell__brand-content {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+}
+.haluva-shell__header-start {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+.haluva-shell__sidebar-toggle,
+.haluva-shell__mobile-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--haluva-radius, 6px);
+    background: transparent;
+    color: var(--haluva-muted-text, GrayText);
+    cursor: pointer;
+    transition: background var(--haluva-duration, 150ms ease), color var(--haluva-duration, 150ms ease);
+}
+.haluva-shell__sidebar-toggle:hover,
+.haluva-shell__mobile-trigger:hover {
+    background: var(--haluva-hover-surface, color-mix(in srgb, CanvasText 6%, transparent));
+    color: var(--haluva-text-color, CanvasText);
+}
+.haluva-shell__sidebar-toggle:focus-visible,
+.haluva-shell__mobile-trigger:focus-visible {
+    outline: 2px solid var(--haluva-focus, Highlight);
+    outline-offset: 2px;
+}
+.haluva-shell__mobile-trigger {
+    display: none;
 }
 .haluva-shell__navigation { display: flex; flex-direction: column; flex: 1; padding: 8px 8px 12px; }
 .haluva-shell__workspace-context { padding: 8px 12px; border-block-end: 1px solid var(--haluva-workspace-border); }
@@ -86,6 +138,12 @@
 @media (max-width: 1023px) {
     .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__sidebar {
         display: none;
+    }
+    .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__mobile-trigger {
+        display: inline-flex;
+    }
+    .haluva-app-shell[data-mobile-drawer='true'] .haluva-shell__workspace-heading {
+        padding-inline: 16px;
     }
     .haluva-app-shell[data-mobile-drawer='true'] [data-variant='flat'] > .haluva-shell__workspace > .haluva-shell__page,
     .haluva-app-shell[data-mobile-drawer='true'][data-variant='flat'] > .haluva-shell__workspace > .haluva-shell__page {

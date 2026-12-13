@@ -73,15 +73,52 @@ export function Input(props) { return createElement(Field, { ...props, as: 'inpu
 export function Select(props) { return createElement(Field, { ...props, as: 'select' }); }
 export function Textarea(props) { return createElement(Field, { rows: 3, ...props, as: 'textarea' }); }
 
+function SidebarToggleIcon({ collapsed }) {
+    return createElement('svg', {
+        width: 16,
+        height: 16,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.8,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        'aria-hidden': true,
+    },
+        createElement('rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }),
+        createElement('path', { d: 'M9 3v18' }),
+        createElement('path', { d: collapsed ? 'm14 9 3 3-3 3' : 'm16 15-3-3 3-3' }));
+}
+
+function MobileMenuIcon() {
+    return createElement('svg', {
+        width: 16,
+        height: 16,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.8,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        'aria-hidden': true,
+    },
+        createElement('path', { d: 'M4 6h16' }),
+        createElement('path', { d: 'M4 12h16' }),
+        createElement('path', { d: 'M4 18h16' }));
+}
+
 export function AppShell({
-    brand, actions, navigation, contextNavigation, mobileNavigation, heading, children,
+    brand, brandActions, actions, navigation, contextNavigation, mobileNavigation, heading, breadcrumbs, children,
     contentId = 'haluva-content', navigationLabel = 'Navigasi utama',
-    contextLabel = 'Navigasi bagian', menuLabel = 'Menu', skipLabel = 'Langsung ke konten',
+    contextLabel = 'Navigasi bagian', menuLabel = 'Buka menu navigasi', skipLabel = 'Langsung ke konten',
     variant, workArea, workAreaLabel = 'Panel kerja',
-    sidebarCollapsed = false, mobileOpen = false, onMobileOpenChange, drawerHeader,
+    sidebarCollapsed = false, onSidebarCollapsedChange,
+    sidebarCollapseLabel = 'Ciutkan sidebar', sidebarExpandLabel = 'Perluas sidebar',
+    mobileOpen = false, onMobileOpenChange, drawerHeader,
     className, ...props
 }) {
     const hasMobileDrawer = onMobileOpenChange != null;
+    const isCollapsible = onSidebarCollapsedChange != null;
 
     useEffect(() => {
         if (!hasMobileDrawer || !mobileOpen) return undefined;
@@ -96,22 +133,49 @@ export function AppShell({
 
     if (variant === 'flat' || variant === 'inset') {
         const drawerNav = mobileNavigation ?? navigation;
+        const headerStart = breadcrumbs ?? heading;
+        const toggleLabel = sidebarCollapsed ? sidebarExpandLabel : sidebarCollapseLabel;
+        const sidebarToggleButton = isCollapsible
+            ? createElement('button', {
+                type: 'button',
+                className: 'haluva-shell__sidebar-toggle',
+                onClick: () => onSidebarCollapsedChange(!sidebarCollapsed),
+                'aria-label': toggleLabel,
+                'aria-expanded': !sidebarCollapsed,
+                title: toggleLabel,
+            }, createElement(SidebarToggleIcon, { collapsed: sidebarCollapsed }))
+            : null;
+        const mobileTriggerButton = hasMobileDrawer
+            ? createElement('button', {
+                type: 'button',
+                className: 'haluva-shell__mobile-trigger',
+                onClick: () => onMobileOpenChange(true),
+                'aria-label': menuLabel,
+                title: menuLabel,
+            }, createElement(MobileMenuIcon))
+            : null;
+
         return createElement('div', {
             ...props,
             className: classes('haluva-app-shell', className),
             'data-variant': variant,
             'data-sidebar-collapsed': sidebarCollapsed ? 'true' : undefined,
+            'data-sidebar-collapsible': isCollapsible ? 'true' : undefined,
             'data-mobile-drawer': hasMobileDrawer ? 'true' : undefined,
         },
             createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),
             createElement('div', { className: 'haluva-shell__workspace' },
-                (brand != null || navigation != null) && createElement('aside', { className: 'haluva-shell__sidebar' },
-                    brand != null && createElement('div', { className: 'haluva-shell__brand' }, brand),
+                (brand != null || isCollapsible || navigation != null) && createElement('aside', { className: 'haluva-shell__sidebar' },
+                    (brand != null || brandActions != null || isCollapsible) && createElement('div', { className: 'haluva-shell__brand' },
+                        brand != null && createElement('div', { className: 'haluva-shell__brand-content' }, brand),
+                        brandActions,
+                        sidebarToggleButton),
                     navigation != null && createElement('nav', { className: 'haluva-shell__navigation',
                         'aria-label': navigationLabel }, navigation)),
                 createElement('div', { className: 'haluva-shell__page' },
-                    (heading != null || actions != null) && createElement('header', { className: 'haluva-shell__workspace-heading' },
-                        heading, createElement('div', { className: 'haluva-shell__actions' }, actions)),
+                    (headerStart != null || actions != null || mobileTriggerButton != null) && createElement('header', { className: 'haluva-shell__workspace-heading' },
+                        createElement('div', { className: 'haluva-shell__header-start' }, mobileTriggerButton, headerStart),
+                        actions != null && createElement('div', { className: 'haluva-shell__actions' }, actions)),
                     contextNavigation != null && createElement('nav', { className: 'haluva-shell__workspace-context',
                         'aria-label': contextLabel }, contextNavigation),
                     createElement('main', { className: 'haluva-shell__main', id: contentId, tabIndex: -1 }, children)),
