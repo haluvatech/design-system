@@ -242,13 +242,28 @@ export function NavGroup({ label, children, className, ...props }) {
 
 export { Checkbox } from './checkbox.js';
 
-export function DataGrid({ label, footer, children, className, ...props }) {
-    return createElement('div', { ...props, className: classes('haluva-data-grid', className) },
-        createElement('div', {
-            className: 'haluva-data-grid__scroll', role: 'region', 'aria-label': label, tabIndex: 0,
-        }, createElement('table', { 'aria-label': label }, children)),
-        footer != null && createElement('footer', { className: 'haluva-data-grid__footer' }, footer));
-}
+export {
+    DataGrid,
+    DataGridActions,
+    DataGridActiveFilters,
+    DataGridColumnVisibility,
+    DataGridEmptyRow,
+    DataGridErrorRow,
+    DataGridFilter,
+    DataGridIconButton,
+    DataGridLoadingRows,
+    DataGridPagination,
+    DataGridRowActions,
+    DataGridSearch,
+    DataGridSelectionBar,
+    DataGridSort,
+    DataGridSortHeader,
+    DataGridTabs,
+    DataGridTitle,
+    DataGridToolbar,
+    DataGridToolbarSeparator,
+    useDataGridColumnVisibility,
+} from './data-grid.js';
 
 export function Switch({
     label, description, placement = 'start', className,

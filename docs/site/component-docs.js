@@ -159,18 +159,22 @@ const componentDocumentation = {
   ],
   "data-grid": [
     "DataGrid",
-    "<DataGrid label=\"Tiket\" footer={<span>1 tiket</span>}>\n  <thead><tr><th scope=\"col\">Kontak</th><th scope=\"col\">Status</th></tr></thead>\n  <tbody><tr><td>Ayu</td><td>Terbuka</td></tr></tbody>\n</DataGrid>",
+    "<DataGrid\n  label=\"Daftar Templat\"\n  toolbar={\n    <DataGridToolbar\n      left={<DataGridTabs tabs={tabs} value={tab} onChange={setTab} />}\n      right={\n        <>\n          <DataGridFilter groups={filterGroups} value={filters} onChange={setFilters} />\n          <DataGridColumnVisibility columns={columns} visibleColumns={visible} onChange={setVisible} />\n          <DataGridSort options={sortOptions} value={sort} onChange={setSort} />\n          <DataGridSearch value={query} onChange={setQuery} placeholder=\"Cari...\" />\n          <Button variant=\"primary\">Buat baru</Button>\n        </>\n      }\n    />\n  }\n  footer={<DataGridPagination page={page} pageSize={pageSize} totalItems={total} onPageChange={setPage} onPageSizeChange={setPageSize} />}\n>\n  <thead><tr><DataGridSortHeader sortKey=\"name\" sort={sort} onSortChange={setSort}>Nama</DataGridSortHeader><th scope=\"col\" className=\"haluva-data-grid__actions\">Aksi</th></tr></thead>\n  <tbody><tr><td>Templat v1</td><td className=\"haluva-data-grid__actions\"><DataGridRowActions items={rowActions} /></td></tr></tbody>\n</DataGrid>",
     "<x-haluva::data-grid label=\"Tiket\">\n    <thead><tr><th scope=\"col\">Kontak</th><th scope=\"col\">Status</th></tr></thead>\n    <tbody><tr><td>Ayu</td><td>Terbuka</td></tr></tbody>\n    <x-slot:footer>1 tiket</x-slot:footer>\n</x-haluva::data-grid>",
     [
-      "Daftar yang perlu dibandingkan lintas kolom.",
-      "Tabel operasional dengan kontrol urut, filter, atau pagination."
+      "Daftar operasional yang perlu dibandingkan lintas kolom.",
+      "Tabel dengan toolbar terstruktur: tab/judul, filter bertingkat, atur kolom, pengurutan, pencarian ekspansif, aksi baris, dan pagination."
     ],
     "Pilih daftar sederhana untuk konten yang hanya punya satu atau dua atribut.",
-    "Gunakan header kolom native. Aplikasi menyediakan data dan mengelola sort, filter, seleksi, dan pagination.",
+    "Gunakan header kolom native, tombol ikon ber-tooltip, dan portal dropdown agar tidak terpotong scroll horizontal. Seluruh label dapat dilokalkan.",
     [
-      "label · Nama area tabel",
-      "footer · Konten di luar area scroll horizontal",
-      "children / slot · thead dan tbody native"
+      "label · Nama area tabel untuk screen reader",
+      "toolbar · Slot toolbar di atas border tabel (DataGridToolbar)",
+      "activeFilters, selectionBar · Baris chip filter aktif dan seleksi massal opsional",
+      "density · compact, default, atau comfortable",
+      "stickyHeader · Menjaga header tabel tetap terlihat saat scroll vertikal",
+      "footer · Footer dan DataGridPagination terintegrasi di dalam border tabel",
+      "Komponen pendukung · DataGridTabs, DataGridTitle, DataGridFilter, DataGridColumnVisibility, DataGridSort, DataGridSortHeader, DataGridSearch, DataGridRowActions, DataGridEmptyRow, DataGridLoadingRows, DataGridErrorRow, DataGridPagination"
     ]
   ],
   "badge": [
@@ -527,10 +531,13 @@ function renderComponentDetail(item, revision) {
             sample.replaceChildren(frame);
             return;
         }
-        sample.innerHTML = shellVariant === 'wide' ? wideAppShellPreview() : shellVariant ? appShellPreview(shellVariant) : examples ? renderFieldExamples(examples, 'html') : preview;
+        sample.innerHTML = shellVariant === 'wide' ? wideAppShellPreview() : shellVariant ? appShellPreview(shellVariant) : componentSlug === 'data-grid' && typeof window.dataGridPreview === 'function' ? window.dataGridPreview() : examples ? renderFieldExamples(examples, 'html') : preview;
         if (shellVariant) {
             clearWorkspacePreview?.();
             clearWorkspacePreview = bindAppShellPreview(sample);
+        } else if (componentSlug === 'data-grid' && typeof window.bindDataGridPreview === 'function') {
+            clearWorkspacePreview?.();
+            clearWorkspacePreview = window.bindDataGridPreview(sample);
         }
         import('/select.js').then(({ initSelects, destroySelects }) => {
             if (!sample.isConnected) return;
