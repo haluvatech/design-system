@@ -243,6 +243,8 @@ export function DataGridTabs({
     ...props
 }) {
     const [expanded, setExpanded] = useState(false);
+    const listRef = useRef(null);
+    const [scrollState, setScrollState] = useState({ canLeft: false, canRight: false, overflows: false });
 
     const hasOverflow = typeof maxVisibleTabs === 'number' && maxVisibleTabs > 0 && tabs.length > maxVisibleTabs;
 
@@ -256,6 +258,42 @@ export function DataGridTabs({
     }, [tabs, value, hasOverflow, expanded, maxVisibleTabs]);
 
     const hiddenCount = hasOverflow && !expanded ? Math.max(0, tabs.length - displayedTabs.length) : 0;
+
+    const updateScrollState = useCallback(() => {
+        const el = listRef.current;
+        if (!el) return;
+        const overflows = el.scrollWidth - el.clientWidth > 2;
+        const canLeft = el.scrollLeft > 1;
+        const canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+        setScrollState((prev) =>
+            prev.canLeft === canLeft && prev.canRight === canRight && prev.overflows === overflows
+                ? prev
+                : { canLeft, canRight, overflows },
+        );
+    }, []);
+
+    useLayoutEffect(() => {
+        updateScrollState();
+        const el = listRef.current;
+        if (!el) return;
+        let ro;
+        if (typeof ResizeObserver !== 'undefined') {
+            ro = new ResizeObserver(updateScrollState);
+            ro.observe(el);
+        }
+        window.addEventListener('resize', updateScrollState);
+        return () => {
+            ro?.disconnect();
+            window.removeEventListener('resize', updateScrollState);
+        };
+    }, [updateScrollState, displayedTabs, expanded]);
+
+    const scrollByStep = (dir) => {
+        const el = listRef.current;
+        if (!el) return;
+        const step = Math.max(140, Math.round(el.clientWidth * 0.6));
+        el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
 
     const handleKeyDown = (e, idx) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -274,66 +312,107 @@ export function DataGridTabs({
             ? { maxWidth: typeof tabMaxWidth === 'number' ? `${tabMaxWidth}px` : tabMaxWidth }
             : undefined;
 
-    const trayStyle =
+    const resolvedMaxWidth =
         maxWidth != null
-            ? { ...style, maxWidth: typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth }
-            : style;
+            ? typeof maxWidth === 'number'
+                ? `${maxWidth}px`
+                : maxWidth
+            : expanded
+              ? 'min(100%, 540px)'
+              : undefined;
+
+    const wrapStyle = resolvedMaxWidth ? { ...style, maxWidth: resolvedMaxWidth } : style;
 
     const moreTooltip =
         typeof labels.more === 'function' ? labels.more(hiddenCount) : `Show ${hiddenCount} more tabs`;
     const collapseTooltip = labels.collapse || 'Collapse tabs';
+    const scrollLeftLabel = labels.scrollLeft || 'Scroll tabs left';
+    const scrollRightLabel = labels.scrollRight || 'Scroll tabs right';
+
+    const showArrows = scrollState.overflows;
 
     return createElement(
         'div',
-        {
-            ...props,
-            role: 'tablist',
-            'aria-label': ariaLabel,
-            'data-expanded': expanded ? 'true' : undefined,
-            className: cls('haluva-data-grid__tabs', className),
-            style: trayStyle,
-        },
-        displayedTabs.map((tab, idx) => {
-            const selected = tab.value === value;
-            const tooltipText =
-                tab.tooltip || (typeof tab.label === 'string' && tabMaxWidth != null ? tab.label : undefined);
-            return createElement(
-                'button',
-                {
-                    key: tab.value,
-                    type: 'button',
-                    role: 'tab',
-                    'aria-selected': selected,
-                    tabIndex: selected ? 0 : -1,
-                    title: tooltipText,
-                    className: 'haluva-data-grid__tab',
-                    onClick: () => onChange?.(tab.value),
-                    onKeyDown: (e) => handleKeyDown(e, idx),
-                },
-                tab.dot != null &&
-                    createElement('span', {
-                        className: 'haluva-data-grid__tab-dot',
-                        'data-variant': tab.dot,
-                        'aria-hidden': true,
-                    }),
-                createElement('span', { className: 'haluva-data-grid__tab-label', style: labelMaxStyle }, tab.label),
-                tab.count != null &&
-                    createElement('span', { className: 'haluva-data-grid__tab-count' }, tab.count),
-            );
-        }),
-        hasOverflow &&
-            !expanded &&
-            hiddenCount > 0 &&
+        { className: cls('haluva-data-grid__tabs-wrap', className), style: wrapStyle },
+        showArrows &&
             createElement(
                 'button',
                 {
                     type: 'button',
-                    className: 'haluva-data-grid__tab-more',
-                    title: moreTooltip,
-                    'aria-label': moreTooltip,
-                    onClick: () => setExpanded(true),
+                    className: 'haluva-data-grid__tab-nav',
+                    disabled: !scrollState.canLeft,
+                    title: scrollLeftLabel,
+                    'aria-label': scrollLeftLabel,
+                    onClick: () => scrollByStep(-1),
                 },
-                `+${hiddenCount}`,
+                ICONS.chevLeft(),
+            ),
+        createElement(
+            'div',
+            {
+                ...props,
+                ref: listRef,
+                role: 'tablist',
+                'aria-label': ariaLabel,
+                'data-expanded': expanded ? 'true' : undefined,
+                className: 'haluva-data-grid__tabs',
+                onScroll: updateScrollState,
+            },
+            displayedTabs.map((tab, idx) => {
+                const selected = tab.value === value;
+                const tooltipText =
+                    tab.tooltip || (typeof tab.label === 'string' && tabMaxWidth != null ? tab.label : undefined);
+                return createElement(
+                    'button',
+                    {
+                        key: tab.value,
+                        type: 'button',
+                        role: 'tab',
+                        'aria-selected': selected,
+                        tabIndex: selected ? 0 : -1,
+                        title: tooltipText,
+                        className: 'haluva-data-grid__tab',
+                        onClick: () => onChange?.(tab.value),
+                        onKeyDown: (e) => handleKeyDown(e, idx),
+                    },
+                    tab.dot != null &&
+                        createElement('span', {
+                            className: 'haluva-data-grid__tab-dot',
+                            'data-variant': tab.dot,
+                            'aria-hidden': true,
+                        }),
+                    createElement('span', { className: 'haluva-data-grid__tab-label', style: labelMaxStyle }, tab.label),
+                    tab.count != null &&
+                        createElement('span', { className: 'haluva-data-grid__tab-count' }, tab.count),
+                );
+            }),
+            hasOverflow &&
+                !expanded &&
+                hiddenCount > 0 &&
+                createElement(
+                    'button',
+                    {
+                        type: 'button',
+                        className: 'haluva-data-grid__tab-more',
+                        title: moreTooltip,
+                        'aria-label': moreTooltip,
+                        onClick: () => setExpanded(true),
+                    },
+                    `+${hiddenCount}`,
+                ),
+        ),
+        showArrows &&
+            createElement(
+                'button',
+                {
+                    type: 'button',
+                    className: 'haluva-data-grid__tab-nav',
+                    disabled: !scrollState.canRight,
+                    title: scrollRightLabel,
+                    'aria-label': scrollRightLabel,
+                    onClick: () => scrollByStep(1),
+                },
+                ICONS.chevRight(),
             ),
         hasOverflow &&
             expanded &&
@@ -341,7 +420,7 @@ export function DataGridTabs({
                 'button',
                 {
                     type: 'button',
-                    className: 'haluva-data-grid__tab-more',
+                    className: 'haluva-data-grid__tab-nav',
                     title: collapseTooltip,
                     'aria-label': collapseTooltip,
                     onClick: () => setExpanded(false),

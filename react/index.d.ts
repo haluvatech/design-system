@@ -177,6 +177,8 @@ export function DataGridTabs(props: Omit<ComponentPropsWithoutRef<'div'>, 'onCha
     labels?: {
         more?: (hiddenCount: number) => string;
         collapse?: string;
+        scrollLeft?: string;
+        scrollRight?: string;
     };
 }): ReactElement;
 

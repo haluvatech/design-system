@@ -84,6 +84,14 @@
 }
 
 /* ---------- Segmented Tabs (toolbar left — matches Haluva UI tray height & tokens) ---------- */
+.haluva-data-grid__tabs-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+}
+
 .haluva-data-grid__tabs {
     box-sizing: border-box;
     display: inline-flex;
@@ -95,7 +103,51 @@
     background: var(--haluva-hover-surface, #f3f4f6);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--haluva-border, #e5e7eb) 75%, transparent);
     max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.haluva-data-grid__tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.haluva-data-grid__tab-nav {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: var(--haluva-button-height-md, 28px);
+    padding: 0;
+    border: 1px solid var(--haluva-border, #e5e7eb);
+    border-radius: var(--haluva-radius-sm, 6px);
+    background: var(--haluva-surface, #ffffff);
+    color: var(--haluva-text-color, CanvasText);
+    font-family: inherit;
+    font-size: var(--haluva-font-size-caption, 0.75rem);
+    font-weight: 600;
+    cursor: pointer;
+    flex: none;
+    box-shadow: var(--haluva-shadow-input);
+    transition: background var(--haluva-duration, 150ms ease), color var(--haluva-duration, 150ms ease), opacity var(--haluva-duration, 150ms ease);
+}
+
+.haluva-data-grid__tab-nav:hover:not(:disabled) {
+    background: var(--haluva-hover-surface, #f3f4f6);
+}
+
+.haluva-data-grid__tab-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.haluva-data-grid__tab-nav:focus-visible {
+    outline: 2px solid var(--haluva-focus, Highlight);
+    outline-offset: 1px;
 }
 
 .haluva-data-grid__tab {
@@ -152,10 +204,7 @@
 }
 
 .haluva-data-grid__tabs[data-expanded='true'] {
-    max-width: min(100%, 540px);
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: thin;
+    flex: 1 1 auto;
 }
 
 .haluva-data-grid__tab-more {
