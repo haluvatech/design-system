@@ -229,15 +229,52 @@ export function DataGridTitle({ title, count, description, className, ...props }
     );
 }
 
-export function DataGridTabs({ tabs = [], value, onChange, ariaLabel = 'Filter tabs', className, ...props }) {
+export function DataGridTabs({
+    tabs = [],
+    value,
+    onChange,
+    ariaLabel = 'Filter tabs',
+    tabMaxWidth,
+    maxVisibleTabs,
+    labels = {},
+    className,
+    ...props
+}) {
+    const [expanded, setExpanded] = useState(false);
+
+    const hasOverflow = typeof maxVisibleTabs === 'number' && maxVisibleTabs > 0 && tabs.length > maxVisibleTabs;
+
+    const displayedTabs = useMemo(() => {
+        if (!hasOverflow || expanded) return tabs;
+        const head = tabs.slice(0, maxVisibleTabs);
+        if (head.some((t) => t.value === value)) return head;
+        const activeTab = tabs.find((t) => t.value === value);
+        if (!activeTab) return head;
+        return [...tabs.slice(0, Math.max(1, maxVisibleTabs - 1)), activeTab];
+    }, [tabs, value, hasOverflow, expanded, maxVisibleTabs]);
+
+    const hiddenCount = hasOverflow && !expanded ? Math.max(0, tabs.length - displayedTabs.length) : 0;
+
     const handleKeyDown = (e, idx) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        const next = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
-        onChange?.(tabs[next].value);
+        const next =
+            e.key === 'ArrowRight'
+                ? (idx + 1) % displayedTabs.length
+                : (idx - 1 + displayedTabs.length) % displayedTabs.length;
+        onChange?.(displayedTabs[next].value);
         const btn = e.currentTarget.parentElement?.children[next];
         btn?.focus();
     };
+
+    const labelMaxStyle =
+        tabMaxWidth != null
+            ? { maxWidth: typeof tabMaxWidth === 'number' ? `${tabMaxWidth}px` : tabMaxWidth }
+            : undefined;
+
+    const moreTooltip =
+        typeof labels.more === 'function' ? labels.more(hiddenCount) : `Show ${hiddenCount} more tabs`;
+    const collapseTooltip = labels.collapse || 'Collapse tabs';
 
     return createElement(
         'div',
@@ -245,10 +282,13 @@ export function DataGridTabs({ tabs = [], value, onChange, ariaLabel = 'Filter t
             ...props,
             role: 'tablist',
             'aria-label': ariaLabel,
+            'data-expanded': expanded ? 'true' : undefined,
             className: cls('haluva-data-grid__tabs', className),
         },
-        tabs.map((tab, idx) => {
+        displayedTabs.map((tab, idx) => {
             const selected = tab.value === value;
+            const tooltipText =
+                tab.tooltip || (typeof tab.label === 'string' && tabMaxWidth != null ? tab.label : undefined);
             return createElement(
                 'button',
                 {
@@ -257,15 +297,43 @@ export function DataGridTabs({ tabs = [], value, onChange, ariaLabel = 'Filter t
                     role: 'tab',
                     'aria-selected': selected,
                     tabIndex: selected ? 0 : -1,
+                    title: tooltipText,
                     className: 'haluva-data-grid__tab',
                     onClick: () => onChange?.(tab.value),
                     onKeyDown: (e) => handleKeyDown(e, idx),
                 },
-                createElement('span', null, tab.label),
+                createElement('span', { className: 'haluva-data-grid__tab-label', style: labelMaxStyle }, tab.label),
                 tab.count != null &&
                     createElement('span', { className: 'haluva-data-grid__tab-count' }, tab.count),
             );
         }),
+        hasOverflow &&
+            !expanded &&
+            hiddenCount > 0 &&
+            createElement(
+                'button',
+                {
+                    type: 'button',
+                    className: 'haluva-data-grid__tab-more',
+                    title: moreTooltip,
+                    'aria-label': moreTooltip,
+                    onClick: () => setExpanded(true),
+                },
+                `+${hiddenCount}`,
+            ),
+        hasOverflow &&
+            expanded &&
+            createElement(
+                'button',
+                {
+                    type: 'button',
+                    className: 'haluva-data-grid__tab-more',
+                    title: collapseTooltip,
+                    'aria-label': collapseTooltip,
+                    onClick: () => setExpanded(false),
+                },
+                '−',
+            ),
     );
 }
 

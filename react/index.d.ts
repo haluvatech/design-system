@@ -92,6 +92,7 @@ export interface DataGridTabItem {
     value: string;
     label: ReactNode;
     count?: number;
+    tooltip?: string;
 }
 
 export interface DataGridFilterOption {
@@ -169,6 +170,12 @@ export function DataGridTabs(props: Omit<ComponentPropsWithoutRef<'div'>, 'onCha
     value: string;
     onChange?: (value: string) => void;
     ariaLabel?: string;
+    tabMaxWidth?: number | string;
+    maxVisibleTabs?: number;
+    labels?: {
+        more?: (hiddenCount: number) => string;
+        collapse?: string;
+    };
 }): ReactElement;
 
 export function DataGridActions(props: ComponentPropsWithoutRef<'div'>): ReactElement;
