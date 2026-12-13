@@ -236,6 +236,24 @@ const componentDocumentation = {
       "framed · Tambahkan wadah bergaris"
     ]
   ],
+  "tabs": [
+    "Tabs",
+    "<Tabs\n    value={activeTab}\n    onChange={setActiveTab}\n    tabs={[\n        { value: 'all', label: 'Semua', count: 58 },\n        { value: 'active', label: 'Aktif', count: 12 },\n        { value: 'archived', label: 'Arsip', count: 46 },\n    ]}\n/>",
+    "<div class=\"haluva-tabs\">\n    <div class=\"haluva-tabs__list\" role=\"tablist\">\n        <button type=\"button\" class=\"haluva-tabs__item\" role=\"tab\" aria-selected=\"true\">Semua <span class=\"haluva-tabs__count\">58</span></button>\n        <button type=\"button\" class=\"haluva-tabs__item\" role=\"tab\" aria-selected=\"false\">Aktif <span class=\"haluva-tabs__count\">12</span></button>\n    </div>\n</div>",
+    [
+      "Navigasi antar sub-halaman atau bagian utama di atas konten.",
+      "Pemisah hierarki dari filter segmented di dalam DataGrid."
+    ],
+    "Untuk filter cepat di dalam toolbar tabel, gunakan DataGridTabs.",
+    "Mendukung navigasi keyboard (ArrowLeft, ArrowRight, Home, End), mode tautan (href), serta slot trailing opsional.",
+    [
+      "tabs · Daftar { value, label, count?, icon?, href?, disabled? }",
+      "value · Nilai tab aktif",
+      "onChange · Handler pergantian tab",
+      "trailing · Konten opsional di sisi kanan (misal badge status)",
+      "ariaLabel · Label aksesibilitas navigasi"
+    ]
+  ],
   "card": [
     "Card",
     "<Card header=\"Profil workspace\">Kelola informasi workspace.</Card>",
