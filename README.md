@@ -90,6 +90,7 @@ Definisikan token tema pada wrapper produk, atribut `[data-haluva-theme="produk"
 | `x-haluva::separator` | `Separator` | Garis horizontal atau vertikal, dengan label horizontal opsional |
 | `x-haluva::skeleton` | `Skeleton` | Placeholder dekoratif untuk baris teks atau lingkaran |
 | `x-haluva::empty-state` | `EmptyState` | Pesan untuk daftar kosong, dengan ikon dan aksi opsional |
+| `x-haluva::data-grid` | `DataGrid`, `DataGridToolbar`, `DataGridTabs`, `DataGridTitle`, `DataGridFilter`, `DataGridActiveFilters`, `DataGridColumnVisibility`, `DataGridSort`, `DataGridSortHeader`, `DataGridSearch`, `DataGridRowActions`, `DataGridSelectionBar`, `DataGridEmptyRow`, `DataGridLoadingRows`, `DataGridErrorRow`, `DataGridPagination` | Tabel data modular dengan toolbar di atas border tabel, tab/judul, filter bertingkat (flyout), atur kolom (dengan persistensi opsional), pengurutan sinkron toolbar & header, pencarian ekspansif, aksi baris portal, seleksi massal opsional, state kosong/memuat/gagal, serta pagination terintegrasi yang dapat dilokalkan |
 
 Gunakan `variant="flat"` untuk sidebar, konten, dan panel kerja yang dipisah garis tipis. Gunakan `variant="inset"` untuk membingkai area konten dan panel kerja secara terpisah. Teruskan panel kanan melalui prop atau slot `workArea`. Opsi ini menggunakan `navigation` di sidebar dan menumpuk panel pada container sempit. Tanpa `variant`, AppShell menggunakan layout topbar dan rail yang sudah tersedia.
 
