@@ -1,4 +1,4 @@
-import { createElement, useEffect, useId } from 'react';
+import { createElement, useEffect, useId, useRef, useState } from 'react';
 import { SelectEnhancement } from './select-enhancement.js';
 
 export function Button({
@@ -117,6 +117,8 @@ export function AppShell({
     contentId = 'haluva-content', navigationLabel = 'Navigasi utama',
     contextLabel = 'Navigasi bagian', menuLabel = 'Buka menu navigasi', skipLabel = 'Langsung ke konten',
     variant, workArea, workAreaLabel = 'Panel kerja',
+    workAreaResizable = false, workAreaDefaultWidth = 440, workAreaMinWidth = 300, workAreaMaxWidth = 860,
+    workAreaResizeLabel = 'Ubah lebar panel kerja',
     sidebarCollapsed = false, onSidebarCollapsedChange,
     sidebarCollapseLabel = 'Ciutkan sidebar', sidebarExpandLabel = 'Perluas sidebar',
     sidebarFooter, mobileSidebarFooter,
@@ -125,6 +127,40 @@ export function AppShell({
 }) {
     const hasMobileDrawer = onMobileOpenChange != null;
     const isCollapsible = onSidebarCollapsedChange != null;
+    const [workAreaWidth, setWorkAreaWidth] = useState(workAreaDefaultWidth);
+    const [isResizingWorkArea, setIsResizingWorkArea] = useState(false);
+    const dragRef = useRef(null);
+
+    useEffect(() => {
+        setWorkAreaWidth(workAreaDefaultWidth);
+    }, [workAreaDefaultWidth]);
+
+    useEffect(() => {
+        if (!isResizingWorkArea) return undefined;
+        const onPointerMove = (event) => {
+            if (!dragRef.current) return;
+            const delta = dragRef.current.startX - event.clientX;
+            const maxAllowed = Math.min(workAreaMaxWidth, Math.max(workAreaMinWidth, window.innerWidth - 360));
+            const next = Math.max(workAreaMinWidth, Math.min(maxAllowed, dragRef.current.startWidth + delta));
+            setWorkAreaWidth(Math.round(next));
+        };
+        const onPointerUp = () => {
+            dragRef.current = null;
+            setIsResizingWorkArea(false);
+        };
+        document.body.style.userSelect = 'none';
+        document.body.style.cursor = 'col-resize';
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        return () => {
+            document.body.style.userSelect = '';
+            document.body.style.cursor = '';
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+            window.removeEventListener('pointercancel', onPointerUp);
+        };
+    }, [isResizingWorkArea, workAreaMinWidth, workAreaMaxWidth]);
 
     useEffect(() => {
         if (!hasMobileDrawer || !mobileOpen) return undefined;
@@ -186,8 +222,41 @@ export function AppShell({
                     contextNavigation != null && createElement('nav', { className: 'haluva-shell__workspace-context',
                         'aria-label': contextLabel }, contextNavigation),
                     createElement('main', { className: 'haluva-shell__main', id: contentId, tabIndex: -1 }, children)),
-                workArea != null && createElement('aside', { className: 'haluva-shell__work-area',
-                    'aria-label': workAreaLabel }, workArea)),
+                workArea != null && createElement('aside', {
+                    className: classes('haluva-shell__work-area', isResizingWorkArea && 'is-resizing'),
+                    'aria-label': workAreaLabel,
+                    style: workAreaResizable ? { flexBasis: `${workAreaWidth}px` } : undefined,
+                },
+                    workAreaResizable && createElement('div', {
+                        role: 'separator',
+                        'aria-orientation': 'vertical',
+                        'aria-label': workAreaResizeLabel,
+                        'aria-valuemin': workAreaMinWidth,
+                        'aria-valuemax': workAreaMaxWidth,
+                        'aria-valuenow': workAreaWidth,
+                        tabIndex: 0,
+                        title: 'Seret untuk mengubah lebar panel (klik ganda untuk reset)',
+                        className: classes('haluva-shell__work-area-resizer', isResizingWorkArea && 'is-dragging'),
+                        onPointerDown: (event) => {
+                            event.preventDefault();
+                            dragRef.current = { startX: event.clientX, startWidth: workAreaWidth };
+                            setIsResizingWorkArea(true);
+                        },
+                        onDoubleClick: () => setWorkAreaWidth(workAreaDefaultWidth),
+                        onKeyDown: (event) => {
+                            if (event.key === 'ArrowLeft') {
+                                event.preventDefault();
+                                setWorkAreaWidth((w) => Math.min(workAreaMaxWidth, w + 24));
+                            } else if (event.key === 'ArrowRight') {
+                                event.preventDefault();
+                                setWorkAreaWidth((w) => Math.max(workAreaMinWidth, w - 24));
+                            } else if (event.key === 'Home') {
+                                event.preventDefault();
+                                setWorkAreaWidth(workAreaDefaultWidth);
+                            }
+                        },
+                    }),
+                    workArea)),
             hasMobileDrawer && mobileOpen && createElement('div', {
                 className: 'haluva-shell__drawer-backdrop',
                 onClick: (event) => {

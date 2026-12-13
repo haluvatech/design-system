@@ -41,6 +41,11 @@ export function AppShell(props: ComponentPropsWithoutRef<'div'> & {
     variant?: 'flat' | 'inset';
     workArea?: ReactNode;
     workAreaLabel?: string;
+    workAreaResizable?: boolean;
+    workAreaDefaultWidth?: number;
+    workAreaMinWidth?: number;
+    workAreaMaxWidth?: number;
+    workAreaResizeLabel?: string;
     brand?: ReactNode;
     brandActions?: ReactNode;
     actions?: ReactNode;
