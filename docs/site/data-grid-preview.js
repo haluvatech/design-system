@@ -174,7 +174,7 @@
                                 <button type="button" class="haluva-data-grid__search-clear" title="Tutup pencarian" aria-label="Tutup pencarian" data-dg-search-clear>×</button>
                             </div>
                         </div>
-                        <button type="button" class="haluva-button" data-variant="primary" data-size="md" style="height:32px;">+ Buat versi baru</button>
+                        <button type="button" class="haluva-button" data-variant="primary" data-size="md">+ Buat versi baru</button>
                     </div>
                 </div>
                 ${
