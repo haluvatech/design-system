@@ -114,6 +114,7 @@ export function AppShell({
     variant, workArea, workAreaLabel = 'Panel kerja',
     sidebarCollapsed = false, onSidebarCollapsedChange,
     sidebarCollapseLabel = 'Ciutkan sidebar', sidebarExpandLabel = 'Perluas sidebar',
+    sidebarFooter, mobileSidebarFooter,
     mobileOpen = false, onMobileOpenChange, drawerHeader,
     className, ...props
 }) {
@@ -165,13 +166,14 @@ export function AppShell({
         },
             createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),
             createElement('div', { className: 'haluva-shell__workspace' },
-                (brand != null || isCollapsible || navigation != null) && createElement('aside', { className: 'haluva-shell__sidebar' },
+                (brand != null || isCollapsible || navigation != null || sidebarFooter != null) && createElement('aside', { className: 'haluva-shell__sidebar' },
                     (brand != null || brandActions != null || isCollapsible) && createElement('div', { className: 'haluva-shell__brand' },
                         brand != null && createElement('div', { className: 'haluva-shell__brand-content' }, brand),
                         brandActions,
                         sidebarToggleButton),
                     navigation != null && createElement('nav', { className: 'haluva-shell__navigation',
-                        'aria-label': navigationLabel }, navigation)),
+                        'aria-label': navigationLabel }, navigation),
+                    sidebarFooter != null && createElement('div', { className: 'haluva-shell__sidebar-footer' }, sidebarFooter)),
                 createElement('div', { className: 'haluva-shell__page' },
                     (headerStart != null || actions != null || mobileTriggerButton != null) && createElement('header', { className: 'haluva-shell__workspace-heading' },
                         createElement('div', { className: 'haluva-shell__header-start' }, mobileTriggerButton, headerStart),
@@ -199,7 +201,10 @@ export function AppShell({
                     drawerNav != null && createElement('nav', {
                         className: 'haluva-shell__drawer-body',
                         'aria-label': navigationLabel,
-                    }, drawerNav))));
+                    }, drawerNav),
+                    (mobileSidebarFooter ?? sidebarFooter) != null && createElement('div', {
+                        className: 'haluva-shell__sidebar-footer',
+                    }, mobileSidebarFooter ?? sidebarFooter))));
     }
     return createElement('div', { ...props, className: classes('haluva-app-shell', className) },
         createElement('a', { href: '#' + contentId, className: 'haluva-shell__skip' }, skipLabel),

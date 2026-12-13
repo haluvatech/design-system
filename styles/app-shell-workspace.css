@@ -15,6 +15,7 @@
 }
 .haluva-shell__sidebar {
     flex: 0 0 var(--haluva-workspace-sidebar, clamp(132px, 19%, 240px));
+    overflow: hidden;
     transition: flex-basis var(--haluva-duration, 150ms ease), width var(--haluva-duration, 150ms ease);
 }
 .haluva-app-shell[data-sidebar-collapsed='true'] .haluva-shell__sidebar {
@@ -91,7 +92,24 @@
 .haluva-shell__mobile-trigger {
     display: none;
 }
-.haluva-shell__navigation { display: flex; flex-direction: column; flex: 1; padding: 8px 8px 12px; }
+.haluva-shell__navigation {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 8px 12px;
+}
+.haluva-shell__sidebar-footer {
+    flex: none;
+    padding: 8px;
+    border-block-start: 1px solid var(--haluva-workspace-border);
+}
+.haluva-app-shell[data-sidebar-collapsed='true'] .haluva-shell__sidebar .haluva-shell__sidebar-footer {
+    display: flex;
+    justify-content: center;
+    padding: 8px 6px;
+}
 .haluva-shell__workspace-context { padding: 8px 12px; border-block-end: 1px solid var(--haluva-workspace-border); }
 .haluva-shell__workspace > :is(.haluva-shell__page, .haluva-shell__work-area) {
     background: var(--haluva-surface, Canvas);

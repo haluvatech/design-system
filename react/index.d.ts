@@ -58,6 +58,8 @@ export function AppShell(props: ComponentPropsWithoutRef<'div'> & {
     onSidebarCollapsedChange?: (collapsed: boolean) => void;
     sidebarCollapseLabel?: string;
     sidebarExpandLabel?: string;
+    sidebarFooter?: ReactNode;
+    mobileSidebarFooter?: ReactNode;
     mobileOpen?: boolean;
     onMobileOpenChange?: (open: boolean) => void;
     drawerHeader?: ReactNode;

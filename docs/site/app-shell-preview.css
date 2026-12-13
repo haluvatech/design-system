@@ -88,7 +88,7 @@
 .workspace-thumbnail .haluva-shell__work-area { flex-basis: 31%; }
 .workspace-thumbnail :is(.haluva-shell__sidebar, .haluva-shell__work-area) { max-height: none; overflow: hidden; }
 .workspace-thumbnail :is(.workspace-sidebar-footer, .workspace-empty p, .workspace-source small, .workspace-group-label, .haluva-shell__navigation > button:nth-of-type(n+4)) { display: none; }
-.workspace-thumbnail :is(.haluva-shell__brand, .haluva-shell__workspace-heading, .workspace-panel-heading) { min-height: 28px; padding: 4px; font-size: 8px; }
+.workspace-thumbnail :is(.haluva-shell__brand, .haluva-shell__workspace-heading, .workspace-panel-heading) { height: 28px; min-height: 28px; padding: 4px; font-size: 8px; }
 .workspace-thumbnail :is(.haluva-shell__main, .workspace-panel-content, .haluva-shell__navigation) { padding: 4px; }
 .workspace-thumbnail :is(.workspace-search, .haluva-nav-item, .workspace-list) { font-size: 8px; line-height: 1.2; }
 .workspace-thumbnail .haluva-nav-item { padding-inline: 4px; gap: 3px; min-height: 18px; }
