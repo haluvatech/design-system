@@ -1,4 +1,5 @@
-:where(.haluva-theme, .haluva-button, .haluva-app-shell, .haluva-text, .haluva-card, .haluva-badge, .haluva-field, .haluva-nav-item) {
+:where([data-haluva-theme], .haluva-theme, .haluva-button, .haluva-app-shell, .haluva-text, .haluva-card, .haluva-badge, .haluva-field, .haluva-nav-item, .haluva-data-grid) {
+    --haluva-font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
     --haluva-font-size-body: .875rem;
     --haluva-font-size-title: 1.25rem;
     --haluva-font-size-display: 1.5rem;
@@ -11,6 +12,7 @@
     --haluva-shell-header: 48px;
     --haluva-shell-rail: 56px;
     --haluva-shell-context: 280px;
+    --haluva-workspace-sidebar-collapsed: 56px;
     --haluva-radius-sm: 6px;
     --haluva-radius: 8px;
     --haluva-space-1: 2px;

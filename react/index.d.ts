@@ -17,7 +17,8 @@ export function Text(props: ComponentPropsWithoutRef<'p'> & {
 }): ReactElement;
 
 export function Badge(props: ComponentPropsWithoutRef<'span'> & {
-    variant?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+    variant?: 'neutral' | 'success' | 'warning' | 'caution' | 'danger' | 'info';
+    appearance?: 'soft' | 'solid' | 'outline';
 }): ReactElement;
 
 export function Card(props: ComponentPropsWithoutRef<'section'> & {
@@ -26,9 +27,10 @@ export function Card(props: ComponentPropsWithoutRef<'section'> & {
 }): ReactElement;
 
 interface FieldProps {
-    label: string;
+    label?: string;
     hint?: string;
     error?: string;
+    fieldClassName?: string;
 }
 
 export function Input(props: Omit<ComponentPropsWithoutRef<'input'>, 'children'> & FieldProps & { leading?: ReactNode; trailing?: ReactNode }): ReactElement;
@@ -50,12 +52,20 @@ export function AppShell(props: ComponentPropsWithoutRef<'div'> & {
     contextLabel?: string;
     menuLabel?: string;
     skipLabel?: string;
+    sidebarCollapsed?: boolean;
+    mobileOpen?: boolean;
+    onMobileOpenChange?: (open: boolean) => void;
+    drawerHeader?: ReactNode;
 }): ReactElement;
 
 export function NavItem(props: ComponentPropsWithoutRef<'a'> & {
     href: string;
     icon?: ReactNode;
     active?: boolean;
+}): ReactElement;
+
+export function NavGroup(props: ComponentPropsWithoutRef<'div'> & {
+    label?: ReactNode;
 }): ReactElement;
 
 export function Checkbox(props: Omit<ComponentPropsWithoutRef<'input'>, 'children' | 'type'> & {
